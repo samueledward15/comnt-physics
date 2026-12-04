@@ -198,7 +198,9 @@
     }
     u.steps.forEach(x => x.el.classList.toggle('cn-off', x !== s));
     const i = s.i, n = u.steps.length;
-    crumbs([homeCrumb].concat(f ? folderChain(f).map(folderCrumb) : [], [{ label: (u.num ? u.num + ' ' : '') + u.title }]));
+    // In a single-unit folder (basics, games) the folder already names the unit, so show the step instead
+    const lastLabel = f && f.unit === u.id ? s.title : (u.num ? u.num + ' ' : '') + u.title;
+    crumbs([homeCrumb].concat(f ? folderChain(f).map(folderCrumb) : [], [{ label: lastLabel }]));
     headEl.classList.remove('cn-off');
     headEl.innerHTML = `<div class="cn-stephead__t"><small>${T.steps} ${i + 1} ${T.of} ${n}</small><b>${esc(s.title)}</b><div class="cn-progress"><i style="width:${Math.round(100 * (i + 1) / n)}%"></i></div></div><button class="cn-idxbtn" type="button" data-cn-index>${ICO.list}<span>${T.index}</span></button>`;
     // Bottom bar
