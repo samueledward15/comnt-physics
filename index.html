@@ -4,7 +4,8 @@
 <meta name="theme-color" content="#013869"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="فيزياء كومنت"></head><body style="margin:0;background:#FFF6E8"><title>فيزياء كومنت · الفصل الأول</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="فيزياء كومنت"><link rel="stylesheet" href="comnt-nav/comnt-nav.css">
+</head><body style="margin:0;background:#FFF6E8"><title>فيزياء كومنت · الفصل الأول</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6292,4 +6293,40 @@ document.addEventListener('DOMContentLoaded',()=>{
   initFullscreen();initNav();
 });
 })();
-</script><script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+<!-- Comnt Nav v1: folders → chapter → lesson step by step (content untouched) -->
+<script>
+window.COMNT_NAV = (function(){
+  var tabTitle = function(n){ var t=document.querySelector('.tab[data-tab="'+n+'"]'); if(!t) return ''; var c=t.cloneNode(true); var m=c.querySelector('.m'); if(m) m.remove(); return c.textContent.trim(); };
+  var units = [1,2,3,4,5,6,7,8].map(function(n){ return { id:String(n), container:'#lesson-'+n, steps:':scope > main > section', num:'1-'+n, title:tabTitle(n), teaser:'$.qbox p', tab:String(n) }; });
+  units.push({ id:'games', container:'#lesson-games', steps:':scope > main > section', mode:'raw', title:'ألعاب', tab:'games' });
+  units.push({ id:'basics', container:'#lesson-basics', steps:':scope > main > section', title:'الأساسيات', tab:'basics' });
+  var alias = { 'tab-games':'f-games', 'g-intro':'f-games', 'tab-basics':'f-basics' };
+  for (var i=1;i<=8;i++) alias['tab-'+i] = 'u-'+i;
+  return {
+    title: 'فيزياء كومنت',
+    storeKey: 'comnt-nav:physics',
+    hubUrl: 'https://comnt-academy.vercel.app/',
+    fabIcon: 'icons/icon-192.png',
+    mountAfter: '.topbar',
+    hide: ['.topbar .tabs', '.topbar .chips'],
+    theme: { bg:'#FFF6E8', surface:'#FFFFFF', ink:'#013869', muted:'#3E5C82', accent:'#EFD349', 'accent-ink':'#013869', line:'#013869', head:'#013869', 'head-ink':'#FFFFFF', soft:'#C9E6FF', done:'#2C9B5E', font:'var(--f-ar)', brand:'var(--f-brand)' },
+    home: { eyebrow:'تانية ثانوي · البكالوريا المصرية', title:'فيزياء كومنت', lead:'افتح الفصل، اختار الدرس، وامشي فيه خطوة خطوة. كل خطوة فيها حاجة تجرّبها بإيدك.', foldersTitle:'اختار هتذاكر إيه', art:'#l1-cover img[data-img="mint-wave"]' },
+    folders: [
+      { id:'ch1', big:true, icon:'📂', title:'الفصل الأول: الميكانيكا', sub:'القوى والحركة · 8 دروس، كل درس فيه شرح وتجارب وكويز', lead:'كل درس بيفتح خطوة خطوة، وتقدّمك بيتحفظ لوحده.', units:['1','2','3','4','5','6','7','8'] },
+      { id:'games', icon:'🎮', title:'الألعاب', sub:'9 ألعاب، لعبة لكل درس + لعبة مفاهيم', lead:'كل لعبة فيها 3 مستويات ونجوم.', unit:'games', skip:['g-intro'] },
+      { id:'basics', icon:'🧱', title:'الأساسيات', sub:'الوحدات والمتجهات وحساب المثلثات وقاموس المصطلحات', lead:'ارجع لها في أي وقت تحتاج تفتكر حاجة.', unit:'basics', skip:['b-intro'] },
+      { id:'ch2', icon:'📁', title:'الفصل التاني', sub:'قريبًا', soon:true }
+    ],
+    units: units,
+    alias: alias,
+    titles: { 'g-river':'اوصل للمرسى', 'g-drop':'وقّع الصندوق', 'g-cannon':'اضرب الهدف', 'g-seesaw':'وازن السيسو', 'g-sign':'علّق اليافطة', 'g-eff':'مين الأكفأ؟', 'g-egg':'أنقذ البيضة', 'g-crash':'تصادم العربيات', 'g-tf':'صح ولا غلط؟' },
+    badges: { 'g-river':'1-1', 'g-drop':'1-2', 'g-cannon':'1-3', 'g-seesaw':'1-4', 'g-sign':'1-5', 'g-eff':'1-6', 'g-egg':'1-7', 'g-crash':'1-8', 'g-tf':'✦' },
+    titlesBySuffix: { cover:'سؤال الدرس', goals:'الأهداف', predict:'توقّع الأول', explore:'استكشف بإيدك', concept:'المفهوم', eq:'كل القوانين', example:'مثال محلول', 'try':'جرّب!', irl:'Physics IRL', nos:'في الخمسينة', trap:'فخ امتحان!', answer:'إجابة سؤال الدرس', summary:'الملخص', chal:'تحدّي!', comment:'سيب كومنت', quiz:'الكويز' },
+    // Redraw canvases of the shown lesson using the app's own tab logic (silent: no scroll, no hash change)
+    onShow: function(u){ var t=document.querySelector('.tab[data-tab="'+u.tab+'"]'); if(t){ t._silent=true; t.click(); t._silent=false; } }
+  };
+})();
+</script>
+<script src="comnt-nav/comnt-nav.js"></script>
+</body></html>
