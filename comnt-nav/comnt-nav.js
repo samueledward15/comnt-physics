@@ -131,7 +131,7 @@
 
   // ---------- Rendering helpers ----------
   // In Arabic pages, "الكميات الأساسية SI Base Quantities" → "الكميات الأساسية" for short crumb labels
-  const short = t => (document.documentElement.dir === 'rtl' && /[\u0600-\u06FF]/.test(t)) ? t.replace(/\s+[A-Za-z(][A-Za-z0-9 &'’()\-–:]*$/, '').trim() || t : t;
+  const short = t => (document.documentElement.dir === 'rtl' && /[\u0600-\u06FF]/.test(t)) ? t.replace(/\s+[A-Za-z(][A-Za-z0-9&'’()\-–:]*\s[A-Za-z0-9 &'’()\-–:]*$/, '').trim() || t : t;
   function crumbs(list) {
     list = list.map(c => Object.assign({}, c, { label: short(c.label) }));
     // list: [{label, href}] — last one is current
@@ -230,7 +230,11 @@
     else {
       const sib = f && f.units ? unitById(f.units[f.units.indexOf(u.id) + 1]) : null;
       if (sib && sib.steps[0]) { next.href = '#' + sib.steps[0].id; $('span', next).textContent = T.nextUnit; }
-      else { next.href = f ? '#f-' + f.id : '#home'; $('span', next).textContent = `${T.backTo} ${f ? f.title : T.home}`; }
+      else {
+        next.href = f ? '#f-' + f.id : '#home';
+        const back = `${T.backTo} ${f ? f.title : T.home}`;
+        $('span', next).textContent = back.length > 16 ? (T.finished || 'خلصت ✓') : back;
+      }
     }
     mark(u, s);
     if (C.onShow) try { C.onShow(u, s); } catch (e) {}
