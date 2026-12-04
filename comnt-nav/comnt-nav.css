@@ -106,7 +106,7 @@ html.cn-has-bar body { padding-bottom: calc(var(--cn-bar-h) + 24px + env(safe-ar
 .cn-sheet a .cn-dot.on { background: var(--cn-done); color: #fff; }
 
 /* Floating Comnt button */
-#cn-fab { position: fixed; z-index: 60; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 18px; border: 3px solid var(--cn-line); background: #22375C; display: grid; place-items: center; box-sizing: border-box; text-decoration: none; transition: transform .15s ease; }
+#cn-fab { position: fixed; z-index: 60; inset-inline-end: 16px; bottom: calc(var(--cn-fab-bottom, 16px) + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 18px; border: 3px solid var(--cn-line); background: #22375C; display: grid; place-items: center; box-sizing: border-box; text-decoration: none; transition: transform .15s ease; }
 #cn-fab:hover { transform: scale(1.06); }
 #cn-fab img { width: 100%; height: 100%; border-radius: 14px; display: block; }
 #cn-fab .cn-fab__tip { position: absolute; inset-inline-end: calc(100% + 8px); white-space: nowrap; background: #22375C; color: #FFFBF3; font: 700 13px/1 var(--cn-font); padding: 8px 12px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }

@@ -7,6 +7,15 @@
   'use strict';
   const C = window.COMNT_NAV;
   if (!C) return;
+  // Button-only mode: apps that already have good navigation just get the floating Comnt button.
+  if (C.fabOnly) {
+    if (C.fabBottom) document.documentElement.style.setProperty('--cn-fab-bottom', C.fabBottom);
+    const fab = document.createElement('a');
+    fab.id = 'cn-fab'; fab.href = C.hubUrl || 'https://comnt-academy.vercel.app/'; fab.setAttribute('aria-label', (C.text && C.text.hub) || 'كل تطبيقات Comnt');
+    fab.innerHTML = `<img src="${C.fabIcon || 'icons/icon-192.png'}" alt="" width="54" height="54"><span class="cn-fab__tip">${(C.text && C.text.hub) || 'كل تطبيقات Comnt'}</span>`;
+    document.body.appendChild(fab);
+    return;
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -27,13 +36,16 @@
   const units = (C.units || []).map(u => {
     const el = $(u.container);
     if (!el) return null;
-    const stepEls = $$(u.steps, el).filter(s => s.id);
+    const stepEls = $$(u.steps, el);
+    stepEls.forEach((s, i) => { if (!s.id) s.id = 'cn-' + u.id + '-' + (i + 1); });
     const steps = stepEls.map((s, i) => ({ id: s.id, el: s, i, title: stepTitle(s, u) }));
     return Object.assign({}, u, { el, steps, mode: u.mode || 'steps' });
   }).filter(Boolean);
   const unitById = id => units.find(u => u.id === id);
   const folders = C.folders || [];
+  const folderById = id => folders.find(f => f.id === id);
   const folderOf = u => folders.find(f => (f.units || []).includes(u.id) || f.unit === u.id);
+  const folderChain = f => { const out = []; while (f) { out.unshift(f); f = f.parent ? folderById(f.parent) : null; } return out; };
   const stepIndex = new Map();
   units.forEach(u => u.steps.forEach(s => stepIndex.set(s.id, { u, s })));
 
@@ -41,7 +53,7 @@
     if (C.titles && C.titles[el.id]) return C.titles[el.id];
     const suffix = el.id.replace(/^[^-]+-/, '');
     if (C.titlesBySuffix && C.titlesBySuffix[suffix]) return C.titlesBySuffix[suffix];
-    const h = el.querySelector('h1,h2,h3,.h2,.h3,.seg');
+    const h = el.querySelector('h1,h2,h3,h4,.h2,.h3,.seg');
     let t = h ? h.textContent.replace(/\s+/g, ' ').trim().replace(/^\d+\s*·\s*/, '') : el.id;
     return t.length > 60 ? t.slice(0, 58) + '…' : t;
   }
@@ -52,8 +64,9 @@
     const done = u.steps.length > 0 && v.has(u.steps[u.steps.length - 1].id);
     return { n, total, pct: Math.round(100 * n / total), done };
   };
+  const folderUnits = f => (f.units || []).map(unitById).filter(Boolean).concat(...(f.children || []).map(id => folderById(id)).filter(Boolean).map(folderUnits));
   const folderProgress = f => {
-    const us = (f.units || []).map(unitById).filter(Boolean);
+    const us = folderUnits(f);
     if (us.length) { const d = us.filter(u => unitProgress(u).done).length; return { n: d, total: us.length, pct: Math.round(100 * d / us.length) }; }
     if (f.unit) {
       const u = unitById(f.unit); if (!u) return null;
@@ -132,7 +145,7 @@
       </section>
       ${last ? `<a class="cn-resume" href="#${last.s.id}"><span><small>${T.resume}</small><b>${esc(last.u.title)} · ${esc(last.s.title)}</b></span>${ICO.arrow}</a>` : ''}
       <h2 class="cn-h2">${esc(H.foldersTitle || 'افتح فولدر')}</h2>
-      <div class="cn-folders">${folders.map(f => {
+      <div class="cn-folders">${folders.filter(f => !f.parent).map(f => {
         const p = f.soon ? null : folderProgress(f);
         return `<a class="cn-folder ${f.big ? 'cn-folder--big' : ''} ${f.soon ? 'cn-folder--soon' : ''}" href="#f-${f.id}" ${f.soon ? 'aria-disabled="true" tabindex="-1"' : ''}>
           ${f.soon ? `<span class="cn-tag">${T.soon}</span>` : ''}
@@ -144,16 +157,22 @@
 
   function viewFolder(f) {
     showOnly(null); setBar(false); headEl.classList.add('cn-off');
-    crumbs([homeCrumb, { label: f.title }]); toTop();
+    const chain = folderChain(f);
+    crumbs([homeCrumb].concat(chain.slice(0, -1).map(folderCrumb), [{ label: f.title }])); toTop();
     let rows = '';
-    if (f.units) {
-      rows = f.units.map((id, i) => {
+    if (f.units || f.children) {
+      rows = (f.units || []).map((id, i) => {
         const u = unitById(id);
         if (!u) return '';
         const p = unitProgress(u);
         const st = p.done ? `<span class="cn-state cn-state--done" aria-label="${T.done}">${ICO.check}</span>` : p.n ? `<span class="cn-state cn-state--go">${ICO.play}</span>` : '<span class="cn-state"></span>';
         const target = S.lastStep[u.id] && stepIndex.get(S.lastStep[u.id]) ? S.lastStep[u.id] : (u.steps[0] && u.steps[0].id);
         return `<li><a class="cn-row" href="#${target}"><span class="cn-num">${esc(u.num || i + 1)}</span><span><b>${esc(u.title)}</b>${u.teaser ? `<small>${esc(teaser(u))}</small>` : ''}${p.n ? meter({ n: p.n, total: p.total, pct: p.pct }) : ''}</span>${st}</a></li>`;
+      }).join('') + (f.children || []).map((cid, i) => {
+        const c = folderById(cid); if (!c) return '';
+        const p = folderProgress(c);
+        const st = p && p.n === p.total && p.total ? `<span class="cn-state cn-state--done">${ICO.check}</span>` : p && p.n ? `<span class="cn-state cn-state--go">${ICO.play}</span>` : '<span class="cn-state"></span>';
+        return `<li><a class="cn-row" href="#f-${c.id}"><span class="cn-num">${c.icon || '📂'}</span><span><b>${esc(c.title)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${p && p.total ? meter(p) : ''}</span>${st}</a></li>`;
       }).join('') + (f.soonRows || []).map(r => `<li><span class="cn-row cn-row--soon"><span class="cn-num">${esc(r.num || '')}</span><span><b>${esc(r.title)}</b><small>${T.soon}</small></span><span class="cn-state"></span></span></li>`).join('');
     } else if (f.unit) {
       const u = unitById(f.unit);
@@ -172,14 +191,14 @@
     if (u.mode === 'raw') {
       // The app drives which section shows (e.g. games); we just frame it.
       headEl.classList.add('cn-off'); setBar(false);
-      crumbs([homeCrumb, f ? folderCrumb(f) : null, { label: s ? s.title : u.title }].filter(Boolean));
+      crumbs([homeCrumb].concat(f ? folderChain(f).map(folderCrumb) : [], [{ label: s ? s.title : u.title }]));
       mark(u, s); if (C.onShow) try { C.onShow(u, s); } catch (e) {}
       toTop();
       return;
     }
     u.steps.forEach(x => x.el.classList.toggle('cn-off', x !== s));
     const i = s.i, n = u.steps.length;
-    crumbs([homeCrumb, f ? folderCrumb(f) : null, { label: (u.num ? u.num + ' ' : '') + u.title }].filter(Boolean));
+    crumbs([homeCrumb].concat(f ? folderChain(f).map(folderCrumb) : [], [{ label: (u.num ? u.num + ' ' : '') + u.title }]));
     headEl.classList.remove('cn-off');
     headEl.innerHTML = `<div class="cn-stephead__t"><small>${T.steps} ${i + 1} ${T.of} ${n}</small><b>${esc(s.title)}</b><div class="cn-progress"><i style="width:${Math.round(100 * (i + 1) / n)}%"></i></div></div><button class="cn-idxbtn" type="button" data-cn-index>${ICO.list}<span>${T.index}</span></button>`;
     // Bottom bar
@@ -221,7 +240,9 @@
 
   // ---------- Router ----------
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
+  let routed = null;
   function route() {
+    routed = location.hash;
     sheet.hidden = true;
     let h = decodeURIComponent(location.hash.slice(1));
     if (C.alias && C.alias[h] !== undefined) h = C.alias[h];
@@ -258,6 +279,9 @@
   });
   // Run after the app's own hashchange handlers so our view wins
   window.addEventListener('hashchange', () => setTimeout(route, 0));
+  // Some apps handle #links themselves and update the address with replaceState (no hashchange).
+  // After any click, if the hash moved without us routing, route now.
+  document.addEventListener('click', () => setTimeout(() => { if (location.hash !== routed) route(); }, 0));
   window.CN = { route, go, state: S, units, folders };
   route();
 })();
