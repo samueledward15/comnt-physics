@@ -7,13 +7,26 @@
   'use strict';
   const C = window.COMNT_NAV;
   if (!C) return;
+  // Floating button: hide while the reader scrolls down (so it never covers text), show on scroll up
+  function autoHideFab(fab) {
+    let lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, dy = y - lastY;
+        if (Math.abs(dy) > 6) { fab.classList.toggle('cn-fab--away', dy > 0 && y > 120); lastY = y; }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   // Button-only mode: apps that already have good navigation just get the floating Comnt button.
   if (C.fabOnly) {
     if (C.fabBottom) document.documentElement.style.setProperty('--cn-fab-bottom', C.fabBottom);
     const fab = document.createElement('a');
     fab.id = 'cn-fab'; fab.href = C.hubUrl || 'https://comnt-academy.vercel.app/'; fab.setAttribute('aria-label', (C.text && C.text.hub) || 'كل تطبيقات Comnt');
     fab.innerHTML = `<img src="${C.fabIcon || 'icons/icon-192.png'}" alt="" width="54" height="54"><span class="cn-fab__tip">${(C.text && C.text.hub) || 'كل تطبيقات Comnt'}</span>`;
-    document.body.appendChild(fab);
+    document.body.appendChild(fab); autoHideFab(fab);
     return;
   }
   const $ = (s, r = document) => r.querySelector(s);
@@ -113,16 +126,20 @@
     const fab = document.createElement('a');
     fab.id = 'cn-fab'; fab.href = C.hubUrl; fab.setAttribute('aria-label', T.hub);
     fab.innerHTML = `<img src="${esc(C.fabIcon || 'icons/icon-192.png')}" alt="" width="54" height="54"><span class="cn-fab__tip">${T.hub}</span>`;
-    document.body.appendChild(fab);
+    document.body.appendChild(fab); autoHideFab(fab);
   }
 
   // ---------- Rendering helpers ----------
+  // In Arabic pages, "الكميات الأساسية SI Base Quantities" → "الكميات الأساسية" for short crumb labels
+  const short = t => (document.documentElement.dir === 'rtl' && /[\u0600-\u06FF]/.test(t)) ? t.replace(/\s+[A-Za-z(][A-Za-z0-9 &'’()\-–:]*$/, '').trim() || t : t;
   function crumbs(list) {
+    list = list.map(c => Object.assign({}, c, { label: short(c.label) }));
     // list: [{label, href}] — last one is current
     const back = list.length > 1 ? `<a class="cn-back" href="${list[list.length - 2].href}" aria-label="رجوع">${ICO.back}</a>` : '';
+    // On phones only the nearest parent + current stay visible (.cn-mid hides the rest)
     crumbsEl.innerHTML = back + list.map((c, i) => i === list.length - 1
       ? `<span aria-current="page">${esc(c.label)}</span>`
-      : `<a href="${c.href}">${esc(c.label)}</a><i>›</i>`).join('');
+      : `<a href="${c.href}" class="${i < list.length - 2 ? 'cn-mid' : ''}">${esc(c.label)}</a><i class="${i < list.length - 2 ? 'cn-mid' : ''}">›</i>`).join('');
   }
   const homeCrumb = { label: C.title || T.home, href: '#home' };
   const folderCrumb = f => ({ label: f.title, href: '#f-' + f.id });

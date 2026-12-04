@@ -26,6 +26,7 @@
 
 /* Views */
 .cn-view { padding-block: 10px 40px; }
+.cn-view:empty { display: none; }
 .cn-hero { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; background: var(--cn-head); color: var(--cn-head-ink); border: 3px solid var(--cn-line); border-radius: 30px; padding: 26px 28px 0; overflow: hidden; }
 .cn-hero__t { padding-bottom: 26px; }
 .cn-hero small { font: 700 13.5px/1.4 var(--cn-font); opacity: .85; }
@@ -73,7 +74,7 @@
 /* Step header (inside lessons) */
 .cn-stephead { display: flex; align-items: center; gap: 12px; padding-block: 6px 14px; }
 .cn-stephead__t { flex: 1; min-width: 0; }
-.cn-stephead__t b { display: block; font: 800 16px/1.3 var(--cn-brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-stephead__t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 800 16px/1.35 var(--cn-brand); }
 .cn-stephead__t small { color: var(--cn-muted); font: 700 13px/1.3 var(--cn-font); }
 .cn-progress { height: 8px; border-radius: 999px; background: var(--cn-soft); border: 2px solid var(--cn-line); overflow: hidden; margin-top: 6px; }
 .cn-progress i { display: block; height: 100%; background: var(--cn-accent); transition: width .25s ease; }
@@ -108,12 +109,24 @@ html.cn-has-bar body { padding-bottom: calc(var(--cn-bar-h) + 24px + env(safe-ar
 /* Floating Comnt button */
 #cn-fab { position: fixed; z-index: 60; inset-inline-end: 16px; bottom: calc(var(--cn-fab-bottom, 16px) + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 18px; border: 3px solid var(--cn-line); background: #22375C; display: grid; place-items: center; box-sizing: border-box; text-decoration: none; transition: transform .15s ease; }
 #cn-fab:hover { transform: scale(1.06); }
+#cn-fab { transition: transform .2s ease, opacity .2s ease; }
+#cn-fab.cn-fab--away { opacity: 0; transform: translateY(24px) scale(.8); pointer-events: none; }
 #cn-fab img { width: 100%; height: 100%; border-radius: 14px; display: block; }
 #cn-fab .cn-fab__tip { position: absolute; inset-inline-end: calc(100% + 8px); white-space: nowrap; background: #22375C; color: #FFFBF3; font: 700 13px/1 var(--cn-font); padding: 8px 12px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
 #cn-fab:hover .cn-fab__tip, #cn-fab:focus-visible .cn-fab__tip { opacity: 1; }
 html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 15px; }
 
 @media (max-width: 640px) {
+  .cn-crumbs { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding-block: 10px 2px; font-size: 13.5px; }
+  .cn-crumbs .cn-mid { display: none; }
+  .cn-crumbs a, .cn-crumbs span[aria-current] { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .cn-crumbs a { flex: 0 1 auto; max-width: 45%; }
+  .cn-crumbs span[aria-current] { flex: 1 1 auto; }
+  .cn-back { width: 34px; height: 34px; }
+  .cn-stephead { padding-block: 4px 10px; gap: 10px; }
+  .cn-idxbtn { height: 40px; padding: 0 12px; }
+  html.cn-has-bar #cn-fab { display: none; }
+  html:not(.cn-has-bar) body { padding-bottom: 84px; }
   .cn-hero { grid-template-columns: 1fr 84px; padding: 20px 18px 0; border-radius: 24px; }
   .cn-hero__t { padding-bottom: 20px; }
   .cn-folders { grid-template-columns: 1fr 1fr; gap: 10px; }
