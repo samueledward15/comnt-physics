@@ -1,4 +1,4 @@
-# فيزياء كومنت · Comnt Physics
+# Comnt فيزياء · تانية ثانوي (Comnt Physics · Grade 11)
 
 Interactive physics lessons for Egyptian Baccalaureate grade 11 (الصف الثاني الثانوي), Chapter 1:
 Lessons 1-1 to 1-8: velocity vectors, projectiles, torque, equilibrium of forces, power and efficiency, momentum and impulse, conservation of momentum. Plus a games tab and a basics tab.
