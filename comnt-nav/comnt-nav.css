@@ -138,3 +138,6 @@ html.cn-has-bar #cn-fab { bottom: calc(var(--cn-bar-h) + 30px + env(safe-area-in
   .cn-num { min-width: 46px; height: 46px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .cn-folder, .cn-row, #cn-fab, .cn-progress i { transition: none; } .cn-sheet__box { animation: none; } }
+
+/* Room under the last card so the floating Comnt button never sits on top of it */
+.cn-view:not(:empty) { padding-bottom: 84px; }
