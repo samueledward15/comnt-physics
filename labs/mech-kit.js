@@ -56,7 +56,9 @@
    *   { id, type:'angle', at:[x,y], a1:0, a2:53, label:'θ', r:1 },
    *   { type:'right', at:[x,y], a:0 },                 right-angle mark, a = direction of the first leg
    *   { id, type:'text', at:[x,y], text:'…', color }
-   *   { type:'line', from:[x,y], to:[x,y], dash:true } ],
+   *   { type:'line', from:[x,y], to:[x,y], dash:true }
+   *   { id, type:'path', v0, angle, h, x0, every:0.5 }  a real trajectory from the engine, a dot every 0.5 s
+   *   { id, type:'dim', from, to, label, off }          a dimension arrow · { type:'box', from, to, color } a tower/table ],
    *   pad: 1 (world units), aria: '…' } — world units, y up */
   function mountDiagram(n) {
     const def = MK.diagrams[n.dataset.d]; if (!def) { n.textContent = 'missing diagram ' + n.dataset.d; return; }
@@ -70,7 +72,8 @@
     const pts = [];
     def.items.forEach(it => {
       if (it.type === 'vec') { pts.push(it.from, [it.from[0] + it.v[0], it.from[1] + it.v[1]]); }
-      else if (it.type === 'line') pts.push(it.from, it.to);
+      else if (it.type === 'line' || it.type === 'dim' || it.type === 'box') pts.push(it.from, it.to);
+      else if (it.type === 'path') { const r = M.projectile(it); pts.push([it.x0 || 0, it.h || 0], [(it.x0 || 0) + r.vx * r.tTop, r.hMax], [(it.x0 || 0) + r.range, 0]); }
       else if (it.at) pts.push(it.at);
     });
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = def.pad != null ? def.pad : 1;
@@ -94,6 +97,19 @@
       } else if (it.type === 'line') {
         const a = P(it.from), b = P(it.to);
         el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': it.w || 2, 'stroke-dasharray': it.dash ? '6 6' : null, opacity: it.dash ? .8 : 1 }, g);
+      } else if (it.type === 'path') {                                                // a real trajectory; dots = equal time steps
+        const r = M.projectile(it), N = 60, x0w = it.x0 || 0, q = [];
+        for (let i = 0; i <= N; i++) { const a = r.at(r.T * i / N); q.push(P([x0w + a.x, a.y]).map(v => v.toFixed(1)).join(',')); }
+        el('polyline', { points: q.join(' '), fill: 'none', stroke: c, 'stroke-width': it.w || 3, 'stroke-dasharray': it.dash === false ? null : '2 7', 'stroke-linecap': 'round' }, g);
+        for (let t = 0; it.every && t <= r.T + 1e-6; t += it.every) { const a = r.at(t), k = P([x0w + a.x, a.y]); el('circle', { cx: k[0], cy: k[1], r: it.r || 5, fill: c }, g); }
+      } else if (it.type === 'dim') {                                                // a dimension: ↔ with its value
+        const a = P(it.from), b = P(it.to), col = arrowHead(svg, c);
+        el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': 2, 'marker-start': col, 'marker-end': col }, g);
+        const v = Math.abs(a[0] - b[0]) < 1;
+        label(g, (a[0] + b[0]) / 2 + (v ? (it.off || -10) : 0), (a[1] + b[1]) / 2 + (v ? 0 : (it.off || 16)), it.label, c, it.size || 15, v ? ((it.off || -10) < 0 ? 'end' : 'start') : 'middle');
+      } else if (it.type === 'box') {
+        const a = P(it.from), b = P(it.to);
+        el('rect', { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), fill: c, opacity: it.o || .45, rx: 2 }, g);
       } else if (it.type === 'angle') {
         const o = P(it.at), r = (it.r || 0.9) * S, a1 = it.a1 * M.RAD, a2 = it.a2 * M.RAD;
         const p1 = [o[0] + r * Math.cos(a1), o[1] - r * Math.sin(a1)], p2 = [o[0] + r * Math.cos(a2), o[1] - r * Math.sin(a2)];
@@ -337,5 +353,5 @@
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (!s) return;
     requestAnimationFrame(() => requestAnimationFrame(() => { const li = [...s.querySelectorAll('.cl-steps > li:not(.is-hidden)')].pop(); if (li) hlFor(li); })); });
 
-  window.MechKit = { mountIn, drawDiagram };
+  window.MechKit = { mountIn, drawDiagram, MOUNT, el, h, arrow, label, tr, exam, COL };   // other kit files add their labs to MOUNT
 })();

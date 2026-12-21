@@ -66,3 +66,6 @@ body.mk-noscroll { overflow: hidden; }
 .vec { position: relative; display: inline-block; }
 .vec::before { content: ""; position: absolute; left: 8%; right: 0; top: -.08em; height: 2px; background: currentColor; border-radius: 2px; }
 .vec::after { content: ""; position: absolute; right: -.05em; top: -.25em; border: .2em solid transparent; border-left: .32em solid currentColor; border-right: 0; }
+
+/* phones: the full-screen button sits on the right, away from launch points on the left */
+@media (max-width: 520px) { .cl-lab:not(.mk-fs) > .mk-fsbtn { left: auto; right: 10px; } }

@@ -17,3 +17,10 @@ html[data-exam="en"] .cl-q > p, html[data-exam="en"] .cl-q .cl-why { direction: 
 .cl-langbtn small { font: 700 11px/1 "IBM Plex Sans Arabic", sans-serif; opacity: .8; padding-inline: 6px 2px; }
 html[data-exam="ar"] .cl-langbtn .l-ar, html[data-exam="en"] .cl-langbtn .l-en { background: #EFD349; color: #013869; }
 @media (max-width: 420px) { .cl-langbtn small { display: none; } }
+
+/* a formula inside Arabic text moves to the next line as one piece (and, if it is wider than the line, wraps left to right) */
+.ar .en, .ar .cl-ltr, .ar.ex-ar .cl-ltr { display: inline-block; max-width: 100%; }
+.cl-steps .cl-math, .cl-reveal .cl-math { white-space: normal; }
+.cl-step .cl-table, section[data-step] .cl-table { width: 100%; }
+/* an English question reads as a left-aligned paragraph */
+html[data-exam="en"] section[data-step] p > .ex-en { display: block; text-align: left; font-family: "DM Sans", system-ui, sans-serif; }

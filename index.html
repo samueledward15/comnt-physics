@@ -20,8 +20,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=2">
-  <link rel="stylesheet" href="comnt/comnt-lang.css?v=2">
-  <link rel="stylesheet" href="labs/mech-kit.css?v=3">
+  <link rel="stylesheet" href="comnt/comnt-lang.css?v=3">
+  <link rel="stylesheet" href="labs/mech-kit.css?v=4">
 </head>
 <body data-kit="physics">
 
@@ -295,8 +295,471 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l12" data-num="1-2" data-title="حركة المقذوفات الأفقية" data-soon></article>
-    <article class="cl-unit" data-id="l13" data-num="1-3" data-title="حركة المقذوفات بزاوية" data-soon></article>
+    <!-- ===================== LESSON 1-2 · book p.8–13 ===================== -->
+    <article class="cl-unit" data-id="l12" data-num="1-2" data-title="حركة المقذوفات الأفقية"
+             data-teaser="عملة اتقذفت وعملة وقعت: مين توصل الأرض الأول؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-2</span>
+        <h1>حركة المقذوفات الأفقية</h1>
+        <div class="cl-mint ar" data-pose="think">حط عملتين على حرف الترابيزة. انقر واحدة لقدّام بكل قوتك، وسيب التانية تقع جنبها في نفس اللحظة.</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">أنهي عملة هتوصل الأرض الأول؟ وإيه اللي <b>بيحدد</b> النتيجة؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">جرّبها بجد لو قدامك ترابيزة: اسمع كويس، خبطة واحدة ولا اتنين؟</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تشرح ليه الحركة الأفقية والرأسية لـ <span class="cl-term" data-ar="المقذوف" data-en="projectile"></span> بيحصلوا <b>مستقلين</b> عن بعض.</li>
+          <li class="ar">تحسب <span class="cl-term" data-ar="زمن الطيران" data-en="time of flight"></span> و<span class="cl-term" data-ar="المدى الأفقي" data-en="horizontal range"></span> لجسم اتقذف أفقيًا.</li>
+          <li class="ar">تجيب سرعة المقذوف في أي لحظة بتركيب المركبتين.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">إذا قُذفت العملة الأولى بقوة ضعف السابقة من فوق نفس الطاولة، فإنها تبقى في الهواء:</span><span class="ex-en">If the first coin is flicked twice as hard off the same table, it stays in the air for:</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">زمن أطول</span><span class="ex-en">a longer time</span></button>
+            <button class="cl-opt"><span class="ex-ar">زمن أقصر</span><span class="ex-en">a shorter time</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">نفس الزمن</span><span class="ex-en">the same time</span></button>
+          </div>
+          <div class="cl-why ar">النقرة بتدّيها سرعة <b>أفقية</b> بس. الجاذبية بتشد لتحت، ومش فارق معاها العملة ماشية لقدّام بكام. فالاتنين بينزلوا بنفس المعدل بالظبط، والأقوى بس بتقع <b>أبعد</b>.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل العملتين">
+        <h2>معمل العملتين</h2>
+        <p class="ar">نفس تجربة الكتاب (ص 9) بالحركة البطيئة. راقب الخط المنقّط بين العملتين: دايمًا <b>أفقي</b>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Two Coins Lab</div>
+          <div data-mk="coins"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="حركتين في جسم واحد">
+        <h2>حركتين في جسم واحد</h2>
+        <p class="ar">حرّك الزمن. <b style="color:#FF8A7A">v<sub>x</sub></b> ثابتة (مفيش قوة أفقية)، و<b style="color:#8FD3FF">v<sub>y</sub></b> بتزيد (سقوط حر). النقط على الأرض <b>متساوية البعد</b>، والنقط على الجنب <b>بتبعد عن بعض</b>.</p>
+        <div data-mk="flight" data-v0="14.7" data-h="19.6" data-every="0.4"></div>
+        <p class="ar">الحركتين <span class="cl-term" data-ar="مستقلتين" data-en="independent"></span>، والحاجة الوحيدة المشتركة بينهم هي <b>الزمن t</b>. ولما بيتركّبوا بيطلع <span class="cl-term" data-ar="قطع مكافئ" data-en="parabola"></span>.</p>
+      </section>
+
+      <section data-step="concept" data-title="القوانين">
+        <h2>القوانين: عمود لكل اتجاه</h2>
+        <table class="cl-table">
+          <tr><th class="ar">أفقي (حركة منتظمة)</th><th class="ar">رأسي (سقوط حر)</th></tr>
+          <tr><td><span class="cl-math">a = 0</span></td><td><span class="cl-math">a = g = 9.8 m s⁻²</span></td></tr>
+          <tr><td><span class="cl-math">v<sub>x</sub> = v<sub>0</sub></span></td><td><span class="cl-math">v<sub>y</sub> = g t</span></td></tr>
+          <tr><td><span class="cl-math">x = v<sub>0</sub> t</span></td><td><span class="cl-math">y = ½ g t²</span></td></tr>
+        </table>
+        <div class="cl-formula"><span class="cl-math">t = √(2y / g)</span><small class="ar">زمن الطيران: الارتفاع بس هو اللي بيحدده، مفيش v₀ في القانون</small></div>
+        <div class="cl-formula"><span class="cl-math">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span><small class="ar">السرعة في أي لحظة: محصلة المركبتين</small></div>
+      </section>
+
+      <section data-step="explore" data-title="معمل القذف">
+        <h2>معمل القذف الأفقي</h2>
+        <p class="ar">غيّر السرعة والارتفاع. النقط على المسار كل <span class="en">0.25 s</span>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Projectile Lab</div>
+          <div data-mk="launch" data-mode="flat"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: الزمن والمدى">
+        <h2>مثال محلول · 1 <span class="cl-muted" style="font-size:.6em">ص 11</span></h2>
+        <p><span class="ex-ar">قُذف جسم أفقيًا بسرعة <b>14.7 m s⁻¹</b> من ارتفاع <b>19.6 m</b> فوق الأرض. (أ) أوجد الزمن اللازم ليصل إلى الأرض. (ب) أوجد المدى الأفقي.</span><span class="ex-en">An object is thrown horizontally at <b>14.7 m s⁻¹</b> from <b>19.6 m</b> above the ground. (a) Find the time to reach the ground. (b) Find the horizontal range.</span></p>
+        <div data-mk="diagram" data-d="l12-ex"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="قسّم" data-hl="v0,y"><span class="ar">أفقي:</span> <span class="cl-math">v<sub>0</sub> = 14.7</span> · <span class="ar">رأسي:</span> <span class="cl-math">y = 19.6 m, g = 9.8</span></li>
+          <li data-label="الزمن" data-hl="y"><span class="cl-math">19.6 = ½ × 9.8 × t² → t² = 4 → t = </span><span class="cl-answer">2.0 s</span></li>
+          <li data-label="المدى" data-hl="v0,x"><span class="cl-math">x = v<sub>0</sub> t = 14.7 × 2.0 = 29.4 ≈ </span><span class="cl-answer">29 m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: سرعة الارتطام">
+        <h2>مثال محلول · 1 (جـ) <span class="cl-muted" style="font-size:.6em">ص 11</span></h2>
+        <p><span class="ex-ar">في المثال السابق، أوجد سرعة الجسم قُبيل ارتطامه بالأرض.</span><span class="ex-en">In the previous example, find the object's speed just before it hits the ground.</span></p>
+        <div data-mk="diagram" data-d="l12-land"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الأفقية" data-hl="vx"><span class="cl-math">v<sub>x</sub> = v<sub>0</sub> = 14.7 m s⁻¹</span> <span class="ar">(ما اتغيرتش)</span></li>
+          <li data-label="الرأسية" data-hl="vy"><span class="cl-math">v<sub>y</sub> = g t = 9.8 × 2.0 = 19.6 m s⁻¹</span></li>
+          <li data-label="المحصلة" data-hl="vx,vy,v"><span class="cl-math">v = √(14.7² + 19.6²) = 24.5 ≈ </span><span class="cl-answer">25 m s⁻¹</span></li>
+          <li data-label="منطقي؟" data-hl="v"><span class="ar">أكبر من 14.7 لأن الجاذبية زوّدت المركبة الرأسية بس.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: الزمن معلوم">
+        <h2>مثال محلول · 2 <span class="cl-muted" style="font-size:.6em">ص 12</span></h2>
+        <p><span class="ex-ar">يُقذف جسم أفقيًا بسرعة <b>3.0 m s⁻¹</b> من ارتفاع معيّن، فيصل إلى الأرض خلال <b>3.0 s</b>. أوجد الارتفاع الابتدائي والمدى الأفقي.</span><span class="ex-en">An object is thrown horizontally at <b>3.0 m s⁻¹</b> and reaches the ground in <b>3.0 s</b>. Find its initial height and horizontal range.</span></p>
+        <div data-mk="diagram" data-d="l12-rev"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الفكرة" data-hl="t"><span class="ar">الزمن هو الجسر بين الاتجاهين، وهو معانا جاهز.</span></li>
+          <li data-label="الارتفاع" data-hl="y,t"><span class="cl-math">h = ½ g t² = ½ × 9.8 × 3.0² = 44.1 ≈ </span><span class="cl-answer">44 m</span></li>
+          <li data-label="المدى" data-hl="v0,x,t"><span class="cl-math">x = v<sub>0</sub> t = 3.0 × 3.0 = </span><span class="cl-answer">9.0 m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: من A إلى B">
+        <h2>مثال محلول · 3 <span class="cl-muted" style="font-size:.6em">ص 13 (جـ)</span></h2>
+        <p><span class="ex-ar">يُقذف جسم أفقيًا من ارتفاع <b>0.40 m</b> فيهبط عند A على مسافة أفقية <b>0.40 m</b>. أوجد (i) الزمن، (ii) السرعة الابتدائية، (iii) الارتفاع اللازم ليهبط عند B على مسافة <b>0.80 m</b> بنفس السرعة.</span><span class="ex-en">An object thrown horizontally from <b>0.40 m</b> lands at A, <b>0.40 m</b> away. Find (i) the time, (ii) the initial speed, (iii) the height needed to land at B, <b>0.80 m</b> away, at the same speed.</span></p>
+        <div data-mk="diagram" data-d="l12-ab"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i)" data-hl="hA,A"><span class="cl-math">t = √(2 × 0.40 / 9.8) = 0.2857 ≈ </span><span class="cl-answer">0.29 s</span></li>
+          <li data-label="(ii)" data-hl="A"><span class="cl-math">v<sub>0</sub> = x / t = 0.40 / 0.2857 = </span><span class="cl-answer">1.4 m s⁻¹</span></li>
+          <li data-label="(iii)" data-hl="hB,B"><span class="cl-math">t<sub>B</sub> = 0.80 / 1.4 = 0.571 s → h = ½ g t² = </span><span class="cl-answer">1.6 m</span></li>
+          <li data-label="لاحظ" data-hl="hA,hB"><span class="ar">ضعف المسافة = ضعف الزمن = <b>4 أضعاف</b> الارتفاع، لأن <span class="en">y ∝ t²</span>.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 11 و12</span></h2>
+        <p><span class="ex-ar"><b>1)</b> ينزلق هاتف من حافة نافذة على ارتفاع <b>4.9 m</b> فوق الرصيف. أوجد زمن سقوطه.</span><span class="ex-en"><b>1)</b> A phone slides off a window ledge <b>4.9 m</b> above the pavement. Find how long it falls.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary><p><span class="cl-math">t = √(2 × 4.9 / 9.8) = √1 = <b>1.0 s</b></span> <span class="ar">مهما كانت سرعة انزلاقه.</span></p></details>
+        <p style="margin-top:10px"><span class="ex-ar"><b>2)</b> قُذف جسم أفقيًا بسرعة <b>19.6 m s⁻¹</b> من ارتفاع <b>58.8 m</b>. أوجد (i) الزمن ليصل إلى الأرض، (ii) المدى الأفقي، (iii) سرعته قبل ارتطامه بالأرض.</span><span class="ex-en"><b>2)</b> An object is thrown horizontally at <b>19.6 m s⁻¹</b> from <b>58.8 m</b>. Find (i) the time to reach the ground, (ii) the range, (iii) its speed just before landing.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">t = √(2 × 58.8 / 9.8) = √12 = <b>3.5 s</b></span> <span class="ar">(3.464)</span></p>
+          <p><b>(ii)</b> <span class="cl-math">x = 19.6 × 3.464 = <b>68 m</b></span></p>
+          <p><b>(iii)</b> <span class="cl-math">v<sub>y</sub> = 9.8 × 3.464 = 33.9 → v = √(19.6² + 33.9²) = <b>39 m s⁻¹</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="irl" data-title="طيارة الإغاثة">
+        <h2>في حياتك · ارمي قبل الهدف</h2>
+        <p class="ar">طيارة إغاثة على ارتفاع <span class="en">80 m</span> بسرعة <span class="en">60 m s⁻¹</span> بترمي أكياس حبوب لقرية غرقانة. الكيس بيسقط في <span class="en">√(2 × 80 / 9.8) ≈ 4.0 s</span>، وفي الوقت ده بيمشي لقدّام <span class="en">60 × 4.0 ≈ 240 m</span>. فالطيار لازم يرمي <b>قبل الهدف بـ 240 m</b>.</p>
+        <div data-mk="diagram" data-d="l12-plane"></div>
+        <p class="ar">ولأن الكيس محتفظ بسرعة الطيارة الأفقية، هو دايمًا <b>تحتها بالظبط</b> وهو نازل (الخطوط المنقّطة).</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">السقوط الحر كان أسرع من إن جاليليو يقيسه، فعمل حيلة: <b>بطّأ الجاذبية</b>! دحرج كور على لوح مايل ميل بسيط، وقاس الزمن بـ <b>ساعة مائية</b> (ماية بتنزل في إناء وهو يوزنها). ونشر النتيجة سنة <b>1638</b>: المقذوف = حركة أفقية منتظمة + سقوط حر = قطع مكافئ. نفس تجربة العملتين.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="peS-XX8EJ7M" data-title="إيه هو المقذوف؟"></div><figcaption class="ar">بالمصري · أكاديمية التحرير: يعني إيه مقذوف؟ (7 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="w3BhzYI6zXU" data-title="Vectors and 2D Motion: Crash Course Physics #4"></div><figcaption class="ar">إنجليزي · Crash Course: الحركة في بعدين (10 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="lw8zbFP50Qo" data-title="Fired bullet vs dropped bullet | MythBusters"></div><figcaption class="ar">إنجليزي · MythBusters جرّبوها برصاصة بجد (23 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان!</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تحط السرعة الأفقية في القانون الرأسي: <span class="en">y = v<sub>0</sub> t + ½ g t²</span> بـ <span class="en">v<sub>0</sub> = 14.7</span>.</div>
+          <div class="ar"><b>✓ الصح</b>السرعة <strong>الرأسية</strong> الابتدائية = <strong>صفر</strong> لأن القذف أفقي. فـ <span class="en">y = ½ g t²</span> بس، والـ <span class="en">v<sub>0</sub></span> مكانها <span class="en">x = v<sub>0</sub> t</span>.</div>
+        </div>
+        <div class="cl-trapbox ar">نصيحة الكتاب (ص 13): استخدم الزمن <b>من غير تقريب</b> في الخطوات اللي بعده، وقرّب في الآخر بس. لو قرّبت <span class="en">0.2857</span> لـ <span class="en">0.3</span> بدري هتطلع السرعة <span class="en">1.33</span> بدل <span class="en">1.4</span>.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>مين توصل الأول؟</b><span class="ar" style="display:block">ولا واحدة: بيوصلوا <b>مع بعض</b>. الجاذبية بتحدد الحركة الرأسية لوحدها، والسرعة الأفقية بتزوّد المسافة بس، ما بتغيرش زمن الطيران من نفس الارتفاع (بإهمال مقاومة الهوا).</span></div>
+        <ul class="cl-summary">
+          <li class="ar">أفقي: <span class="en">v<sub>x</sub> = v<sub>0</sub> · x = v<sub>0</sub> t</span></li>
+          <li class="ar">رأسي: <span class="en">v<sub>y</sub> = g t · y = ½ g t²</span></li>
+          <li class="ar">زمن الطيران: <span class="en">t = √(2y / g)</span> ← <b>الارتفاع بس</b></li>
+          <li class="ar">سرعة الارتطام: <span class="en">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></li>
+          <li class="ar">ابدأ دايمًا بالزمن: هو الجسر بين الاتجاهين</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 13 (أ)</span></h2>
+        <p><span class="ex-ar">يُقذف جسم أفقيًا بسرعة <b>9.8 m s⁻¹</b> من ارتفاع <b>14.7 m</b> فوق الأرض. أوجد (i) الزمن اللازم ليصل إلى الأرض، (ii) المدى الأفقي، (iii) سرعته قُبيل ارتطامه بالأرض.</span><span class="ex-en">An object is thrown horizontally at <b>9.8 m s⁻¹</b> from <b>14.7 m</b> above the ground. Find (i) the time to reach the ground, (ii) the horizontal range, (iii) its speed just before landing.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">t = √(2 × 14.7 / 9.8) = √3 = <b>1.7 s</b></span> <span class="ar">(1.732)</span></p>
+          <p><b>(ii)</b> <span class="cl-math">x = 9.8 × 1.732 = <b>17 m</b></span></p>
+          <p><b>(iii)</b> <span class="cl-math">v<sub>y</sub> = 9.8√3 → v = 9.8 × √(1 + 3) = <b>19.6 ≈ 20 m s⁻¹</b></span></p>
+          <p class="ar cl-muted">لاحظ: السرعة اتضاعفت بالظبط، والاتجاه بقى 60° تحت الأفقي (<span class="en">tan θ = √3</span>).</p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">كرتان على نفس الارتفاع: الأولى تُقذف أفقيًا والثانية تُترك لتسقط في نفس اللحظة. بإهمال مقاومة الهواء، تصل إلى الأرض أولًا:</span><span class="ex-en">Two balls start at the same height: one is thrown horizontally, the other is dropped at the same moment. Ignoring air resistance, the first to land is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">المقذوفة</span><span class="ex-en">the thrown ball</span></button><button class="cl-opt"><span class="ex-ar">الساقطة</span><span class="ex-en">the dropped ball</span></button><button class="cl-opt" data-right><span class="ex-ar">تصلان معًا</span><span class="ex-en">they land together</span></button></div>
+            <div class="cl-why ar">الاتنين سرعتهم <b>الرأسية</b> الابتدائية صفر ونفس العجلة g ونفس الارتفاع.</div>
+          </div>
+          <div class="cl-q" data-hint="t = √(2y/g)">
+            <p><span class="ex-ar">تتدحرج كرة من فوق منضدة أفقية ارتفاعها <b>1.25 m</b> بسرعة <b>2.0 m s⁻¹</b>. الزمن الذي تستغرقه لتصل إلى الأرض:</span><span class="ex-en">A ball rolls off a horizontal table <b>1.25 m</b> high at <b>2.0 m s⁻¹</b>. The time it takes to reach the ground is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0.63 s</button><button class="cl-opt" data-right>0.51 s</button><button class="cl-opt">0.26 s</button><button class="cl-opt">2.5 s</button></div>
+            <div class="cl-why ar"><span class="en">t = √(2 × 1.25 / 9.8) = 0.505 s</span>. الـ 0.63 فخ: قسمة الارتفاع على السرعة الأفقية.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في السؤال السابق، المسافة الأفقية من المنضدة التي تهبط عندها الكرة:</span><span class="ex-en">In the previous question, the ball lands at a horizontal distance from the table of:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.5 m</button><button class="cl-opt">1.25 m</button><button class="cl-opt" data-right>1.0 m</button><button class="cl-opt">0.25 m</button></div>
+            <div class="cl-why ar"><span class="en">x = v<sub>0</sub> t = 2.0 × 0.505 = 1.0 m</span></div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يُقذف جسم أفقيًا بسرعة <b>6.0 m s⁻¹</b> فيصل إلى الأرض خلال <b>2.0 s</b>. ارتفاعه الابتدائي:</span><span class="ex-en">An object thrown horizontally at <b>6.0 m s⁻¹</b> reaches the ground in <b>2.0 s</b>. Its initial height is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">12 m</button><button class="cl-opt" data-right>19.6 m</button><button class="cl-opt">9.8 m</button><button class="cl-opt">31.6 m</button></div>
+            <div class="cl-why ar"><span class="en">h = ½ × 9.8 × 2.0² = 19.6 m</span>. الـ 12 ده المدى، والـ 31.6 جمعت عليهم v₀t غلط.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">إذا تضاعفت سرعة القذف الأفقية من نفس الارتفاع، فإن:</span><span class="ex-en">If the horizontal launch speed doubles from the same height, then:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">يتضاعف الزمن والمدى</span><span class="ex-en">both time and range double</span></button><button class="cl-opt" data-right><span class="ex-ar">يتضاعف المدى ولا يتغير الزمن</span><span class="ex-en">range doubles, time is unchanged</span></button><button class="cl-opt"><span class="ex-ar">يقل الزمن إلى النصف</span><span class="ex-en">time halves</span></button></div>
+            <div class="cl-why ar">الزمن من الارتفاع بس، و <span class="en">x = v<sub>0</sub> t</span> فالمدى بيتضاعف.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">أثناء حركة مقذوف أفقي (بإهمال مقاومة الهواء)، المركبة الأفقية لسرعته:</span><span class="ex-en">During the flight of a horizontal projectile (no air resistance), its horizontal velocity component:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">تزداد</span><span class="ex-en">increases</span></button><button class="cl-opt"><span class="ex-ar">تقل</span><span class="ex-en">decreases</span></button><button class="cl-opt" data-right><span class="ex-ar">تظل ثابتة</span><span class="ex-en">stays constant</span></button></div>
+            <div class="cl-why ar">مفيش قوة أفقية، يبقى مفيش عجلة أفقية.</div>
+          </div>
+          <div class="cl-q" data-hint="ركّب المركبتين بفيثاغورس.">
+            <p><span class="ex-ar">قُذف جسم أفقيًا بسرعة <b>14.7 m s⁻¹</b>. مقدار سرعته بعد <b>2.0 s</b>:</span><span class="ex-en">An object is thrown horizontally at <b>14.7 m s⁻¹</b>. Its speed after <b>2.0 s</b> is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">34.3 m s⁻¹</button><button class="cl-opt">19.6 m s⁻¹</button><button class="cl-opt" data-right>24.5 m s⁻¹</button><button class="cl-opt">14.7 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">v<sub>y</sub> = 19.6 → √(14.7² + 19.6²) = 24.5 m s⁻¹</span>. الـ 34.3 جمع عادي لمتجهين متعامدين.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">لكي يتضاعف زمن طيران مقذوف أفقي، يجب أن يصبح ارتفاعه الابتدائي:</span><span class="ex-en">To double the flight time of a horizontal projectile, its initial height must become:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">الضعف</span><span class="ex-en">2 times</span></button><button class="cl-opt" data-right><span class="ex-ar">أربعة أمثال</span><span class="ex-en">4 times</span></button><button class="cl-opt"><span class="ex-ar">√2 من قيمته</span><span class="ex-en">√2 times</span></button></div>
+            <div class="cl-why ar"><span class="en">y = ½ g t²</span>: ضعف الزمن محتاج 4 أضعاف الارتفاع (زي مثال A وB).</div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <!-- ===================== LESSON 1-3 · book p.14–20 ===================== -->
+    <article class="cl-unit" data-id="l13" data-num="1-3" data-title="حركة المقذوفات بزاوية"
+             data-teaser="في أعلى نقطة، الكورة بتقف فعلًا؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-3</span>
+        <h1>حركة المقذوفات بزاوية</h1>
+        <div class="cl-mint ar" data-pose="wow">ضربة حرة، والإعادة بالبطيء: الكورة طلعت، وفوق خالص بان كأنها وقفت في الهوا، وبعدين نزلت على المرمى.</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">في أعلى نقطة في المسار، الكورة بتكون في <b>حالة سكون لحظي</b>؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">المعلّقين بيسموها «زمن التحليق». تعالى نشوف هي واقفة بجد ولا لأ.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تحلّل حركة مقذوف اتقذف بزاوية لمركبتين مستقلتين.</li>
+          <li class="ar">تحسب <span class="cl-term" data-ar="زمن الطيران" data-en="time of flight"></span> و<span class="cl-term" data-ar="أقصى ارتفاع" data-en="maximum height"></span> و<span class="cl-term" data-ar="المدى الأفقي" data-en="horizontal range"></span>.</li>
+          <li class="ar">توصف حركة المقذوف عند أعلى نقطة: السرعة الأفقية والرأسية والعجلة.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">عند أعلى نقطة في مسار الكرة المقذوفة بزاوية، تكون سرعتها:</span><span class="ex-en">At the highest point of a ball kicked at an angle, its speed is:</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">صفرًا</span><span class="ex-en">zero</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">أقل ما يمكن لكنها ليست صفرًا</span><span class="ex-en">as small as it gets, but not zero</span></button>
+            <button class="cl-opt"><span class="ex-ar">بلا تغيير</span><span class="ex-en">unchanged</span></button>
+          </div>
+          <div class="cl-why ar">اللي بيبقى صفر هو <b>المركبة الرأسية</b> بس. الأفقية ثابتة طول الطريق، فالكورة لسه ماشية لقدّام حتى وهي فوق خالص.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل القذف بزاوية">
+        <h2>معمل القذف بزاوية</h2>
+        <p class="ar">غيّر السرعة والزاوية وشوف الزمن والارتفاع والمدى. الرميات القديمة بتفضل باهتة عشان تقارن.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Projectile Lab</div>
+          <div data-mk="launch" data-mode="angle"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="حلّل الأول">
+        <h2>حلّل الأول، وبعدين كل اتجاه لوحده</h2>
+        <p class="ar">حرّك الزمن: <b style="color:#FF8A7A">v<sub>x</sub></b> ما بتتغيرش أبدًا. <b style="color:#8FD3FF">v<sub>y</sub></b> بتقل لحد <b>صفر</b> فوق، وبعدين بتكبر لتحت (إشارة سالبة).</p>
+        <div data-mk="flight" data-v0="19.6" data-angle="60" data-every="0.3464"></div>
+        <table class="cl-table">
+          <tr><th class="ar">أفقي (منتظمة)</th><th class="ar">رأسي (زي قذف لفوق)</th></tr>
+          <tr><td><span class="cl-math">v<sub>x</sub> = v<sub>0</sub> cos θ</span></td><td><span class="cl-math">v<sub>y</sub> = v<sub>0</sub> sin θ − g t</span></td></tr>
+          <tr><td><span class="cl-math">x = v<sub>0</sub> cos θ · t</span></td><td><span class="cl-math">y = v<sub>0</sub> sin θ · t − ½ g t²</span></td></tr>
+        </table>
+      </section>
+
+      <section data-step="concept" data-title="التماثل حول أعلى نقطة">
+        <h2>التماثل حول أعلى نقطة</h2>
+        <p class="ar">فوق خالص <span class="en">v<sub>y</sub> = 0</span>، فالزمن لحد القمة:</p>
+        <div class="cl-formula"><span class="cl-math">t<sub>top</sub> = v<sub>0</sub> sin θ / g</span></div>
+        <p class="ar">لو الهبوط على <b>نفس مستوى</b> القذف: زمن الطلوع = زمن النزول.</p>
+        <div class="cl-formula"><span class="cl-math">T = 2 t<sub>top</sub> &nbsp;·&nbsp; R = v<sub>0</sub> cos θ × T</span><small class="ar">زمن التحليق والمدى</small></div>
+        <p class="ar">مثال الكتاب: وصل القمة بعد <span class="en">1.2 s</span> وكان ماشي أفقيًا <span class="en">3.0 m</span> ← يرجع لمستواه بعد <span class="en">2.4 s</span> والمدى <span class="en">6.0 m</span>.</p>
+        <div class="cl-warn ar">التماثل ده <b>ما ينفعش</b> لو نزل على مستوى تاني (زي القذف من فوق مبنى).</div>
+      </section>
+
+      <section data-step="example" data-title="مثال: 19.6 بزاوية 30°">
+        <h2>مثال محلول · 1 <span class="cl-muted" style="font-size:.6em">ص 17</span></h2>
+        <p><span class="ex-ar">تُقذف كرة صغيرة من سطح الأرض بسرعة <b>19.6 m s⁻¹</b> بزاوية <b>30°</b> على الأفقي. أوجد (أ) الزمن اللازم للوصول إلى أقصى ارتفاع (ب) المدى الأفقي.</span><span class="ex-en">A small ball is launched from the ground at <b>19.6 m s⁻¹</b>, <b>30°</b> above the horizontal. Find (a) the time to reach maximum height, (b) the horizontal range.</span></p>
+        <div data-mk="diagram" data-d="l13-ex"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="حلّل" data-hl="v0,vx,vy,th"><span class="cl-math">v<sub>0y</sub> = 19.6 sin 30° = 9.8</span><br><span class="cl-math">v<sub>0x</sub> = 19.6 cos 30° = 17.0</span></li>
+          <li data-label="القمة" data-hl="top,vy"><span class="cl-math">0 = 9.8 − 9.8 t → t = </span><span class="cl-answer">1.0 s</span></li>
+          <li data-label="الكلي" data-hl="path"><span class="cl-math">T = 2 × 1.0 = 2.0 s</span> <span class="ar">(نفس المستوى)</span></li>
+          <li data-label="المدى" data-hl="vx,R"><span class="cl-math">R = 19.6 cos 30° × 2.0 = 33.9 ≈ </span><span class="cl-answer">34 m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: نفس السرعة بزاوية 60°">
+        <h2>مثال محلول · 2 <span class="cl-muted" style="font-size:.6em">ص 18</span></h2>
+        <p><span class="ex-ar">تُقذف الكرة نفسها بسرعة <b>19.6 m s⁻¹</b> بزاوية <b>60°</b>. أوجد (أ) المركبة الأفقية (ب) زمن الوصول إلى أقصى ارتفاع (جـ) أقصى ارتفاع (د) المدى. (√3 ≈ 1.73)</span><span class="ex-en">The same ball is launched at <b>19.6 m s⁻¹</b>, <b>60°</b>. Find (a) the horizontal component, (b) the time to maximum height, (c) the maximum height, (d) the range. (√3 ≈ 1.73)</span></p>
+        <div data-mk="diagram" data-d="l13-sixty"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(أ)" data-hl="vx,v0,th"><span class="cl-math">v<sub>x</sub> = 19.6 cos 60° = </span><span class="cl-answer">9.8 m s⁻¹</span></li>
+          <li data-label="(ب)" data-hl="vy,top"><span class="cl-math">t = 19.6 sin 60° / 9.8 = √3 = </span><span class="cl-answer">1.73 s</span></li>
+          <li data-label="(جـ)" data-hl="h,top"><span class="cl-math">h = 16.97 × 1.73 − ½ × 9.8 × 1.73² = </span><span class="cl-answer">14.7 m</span></li>
+          <li data-label="(د)" data-hl="vx,R"><span class="cl-math">R = 9.8 × (2 × 1.73) = </span><span class="cl-answer">33.9 m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="زاويتين ونفس المدى">
+        <h2>لاحظت حاجة؟ نفس المدى!</h2>
+        <p class="ar">المثالين اللي فاتوا: <span class="en">30°</span> و <span class="en">60°</span> بنفس السرعة، والاتنين وقعوا عند <span class="en">34 m</span>.</p>
+        <div data-mk="diagram" data-d="l13-pair"></div>
+        <p class="ar">الـ <span class="en">30°</span> أسرع أفقيًا بس وقتها قصير، والـ <span class="en">60°</span> أبطأ بس بتفضل في الهوا أطول. أي زاويتين مجموعهم <span class="en">90°</span> ليهم نفس المدى، والـ <span class="en">45°</span> بتدّي <b>أكبر مدى</b> على أرض مستوية.</p>
+        <p class="ar cl-muted">دي معلومة زيادة عن الكتاب، بس بتساعدك تراجع إجابتك بسرعة.</p>
+      </section>
+
+      <section data-step="example" data-title="مثال: من فوق مبنى">
+        <h2>مثال محلول · 3 <span class="cl-muted" style="font-size:.6em">ص 20 (جـ)</span></h2>
+        <p><span class="ex-ar">تُقذف كرة من أعلى مبنى ارتفاعه <b>39.2 m</b> بسرعة <b>19.6 m s⁻¹</b> بزاوية <b>30°</b> على الأفقي. أوجد (i) زمن أقصى ارتفاع، (ii) أقصى ارتفاع فوق الأرض، (iii) زمن الارتطام بالأرض، (iv) المدى.</span><span class="ex-en">A ball is launched from the top of a <b>39.2 m</b> building at <b>19.6 m s⁻¹</b>, <b>30°</b> above the horizontal. Find (i) the time to maximum height, (ii) the maximum height above the ground, (iii) the time to hit the ground, (iv) the range.</span></p>
+        <div data-mk="diagram" data-d="l13-roof"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(i)" data-hl="v0,vy,top"><span class="cl-math">t = 9.8 / 9.8 = </span><span class="cl-answer">1.0 s</span></li>
+          <li data-label="(ii)" data-hl="y,h,top"><span class="cl-math">h = 39.2 + (9.8 × 1 − 4.9 × 1²) = </span><span class="cl-answer">44.1 m</span></li>
+          <li data-label="(iii)" data-hl="h,path"><span class="ar">نزول من القمة:</span> <span class="cl-math">√(2 × 44.1 / 9.8) = 3.0 s → T = 1.0 + 3.0 = </span><span class="cl-answer">4.0 s</span></li>
+          <li data-label="(iv)" data-hl="vx,R"><span class="cl-math">R = 17.0 × 4.0 = </span><span class="cl-answer">68 m</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 20</span></h2>
+        <p><span class="ex-ar"><b>1)</b> تُقذف كرة من سطح الأرض بسرعة <b>39.2 m s⁻¹</b> بزاوية <b>30°</b>. أوجد (i) المركبة الرأسية الابتدائية، (ii) المركبة الأفقية بعد <b>1.5 s</b>، (iii) زمن أقصى ارتفاع، (iv) المدى.</span><span class="ex-en"><b>1)</b> A ball is launched from the ground at <b>39.2 m s⁻¹</b>, <b>30°</b>. Find (i) the initial vertical component, (ii) the horizontal component after <b>1.5 s</b>, (iii) the time to maximum height, (iv) the range.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">39.2 sin 30° = <b>19.6 m s⁻¹</b></span></p>
+          <p><b>(ii)</b> <span class="cl-math">39.2 cos 30° = <b>33.9 m s⁻¹</b></span> <span class="ar">(الـ 1.5 s مالهاش لازمة: ثابتة طول الوقت)</span></p>
+          <p><b>(iii)</b> <span class="cl-math">19.6 / 9.8 = <b>2.0 s</b></span> · <b>(iv)</b> <span class="cl-math">33.9 × 4.0 = <b>136 m</b></span></p>
+        </details>
+        <p style="margin-top:10px"><span class="ex-ar"><b>2)</b> تُقذف كرة بسرعة <b>20 m s⁻¹</b> بزاوية <b>60°</b>. أوجد (i) المركبة الأفقية الابتدائية، (ii) المركبة الرأسية بعد <b>0.50 s</b>.</span><span class="ex-en"><b>2)</b> A ball is launched at <b>20 m s⁻¹</b>, <b>60°</b>. Find (i) the initial horizontal component, (ii) the vertical component after <b>0.50 s</b>.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">20 cos 60° = <b>10 m s⁻¹</b></span></p>
+          <p><b>(ii)</b> <span class="cl-math">20 sin 60° − 9.8 × 0.50 = 17.3 − 4.9 = <b>12.4 m s⁻¹</b></span> <span class="ar">لفوق (لسه طالعة)</span></p>
+        </details>
+      </section>
+
+      <section data-step="irl" data-title="الألعاب النارية">
+        <h2>في حياتك · ليه الألعاب النارية كروية؟</h2>
+        <p class="ar">القذيفة بتنفجر وترمي شظايا بنفس السرعة في كل الاتجاهات. كل شظية بتمشي في قطع مكافئ لوحدها (الخطوط)، بس كلهم <b>بيقعوا بنفس العجلة g</b>. فالدايرة بتكبر ومركزها بينزل، وتفضل كورة. حرّك الزمن:</p>
+        <div data-mk="fireworks"></div>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">في نفس الكتاب اللي أثبت فيه القطع المكافئ (<b>1638</b>)، جاليليو كتب بنفسه إن نموذجه <b>ليه حدود</b>: مقاومة الهوا بتبعد المسار الحقيقي عن القطع المكافئ، خصوصًا في السرعات العالية. فكّر: الكورة اللي بتلف وتلوّح في الهوا، النموذج بتاعنا يقدر يفسرها؟ (لأ، دي شغل الهوا.)</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="aY8z2qO44WA" data-title="Kinematics Part 3: Projectile Motion"></div><figcaption class="ar">إنجليزي · Professor Dave: المقذوفات من الأول (7 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="du7_itMwwT4" data-title="Projectiles: why 45° gives max range"></div><figcaption class="ar">إنجليزي · ليه الـ 45° بتدّي أكبر مدى؟ (7 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="3atY6tAQDiM" data-title="Launch Angle vs Range"></div><figcaption class="ar">14 ثانية · 5 زوايا، و30° و60° في نفس الحفرة</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان · عند القمة</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«عند أعلى نقطة السرعة = صفر، والعجلة = صفر.»</div>
+          <div class="ar"><b>✓ الصح</b><span class="en">v<sub>y</sub> = 0</span> بس. السرعة = <span class="en">v<sub>0</sub> cos θ</span> (أفقية)، والعجلة لسه <span class="en">g = 9.8 m s⁻²</span> لتحت <strong>طول الطريق</strong>.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: أنهي زمن؟">
+        <h2>فخ امتحان · أنهي زمن؟</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تحسب المدى بزمن القمة: <span class="en">R = 17.0 × 1.0 = 17 m</span>.</div>
+          <div class="ar"><b>✓ الصح</b>المدى محتاج زمن الطيران <strong>الكلي</strong>: <span class="en">R = 17.0 × 2.0 = 34 m</span>. والـ <span class="en">2 × t<sub>top</sub></span> بس لو نازل على نفس المستوى.</div>
+        </div>
+        <div class="cl-trapbox ar">وخلّي بالك من الزاوية: <span class="en">v<sub>y</sub> = v<sub>0</sub> sin θ</span> لو θ <b>مع الأفقي</b>. لو السؤال قال «مع الرأسي»، بدّل sin وcos.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>الكورة بتقف فوق؟</b><span class="ar" style="display:block">لأ، عمرها ما بتقف. المركبة الرأسية بس بتبقى صفر للحظة، والأفقية ثابتة، والعجلة لسه لتحت. بيبان إنها وقفت لأن الحركة <b>الرأسية</b> بتبطّأ قبل ما تعكس.</span></div>
+        <ul class="cl-summary">
+          <li>v<sub>x</sub> = v<sub>0</sub> cos θ <span class="ar">(ثابتة)</span> · v<sub>y</sub> = v<sub>0</sub> sin θ − g t</li>
+          <li>y = v<sub>0</sub> sin θ · t − ½ g t²</li>
+          <li class="ar">القمة: <span class="en">v<sub>y</sub> = 0 → t<sub>top</sub> = v<sub>0</sub> sin θ / g</span></li>
+          <li class="ar">نفس المستوى: <span class="en">T = 2 t<sub>top</sub> · R = v<sub>0</sub> cos θ × T</span></li>
+          <li class="ar">من فوق مبنى: قسّمها طلوع + نزول من القمة</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! ضربة ص 14</h2>
+        <p><span class="ex-ar">تستغرق كرة قدم <b>1.8 s</b> للوصول إلى أعلى نقطة في مسارها. (i) كم تستغرق للعودة إلى مستوى الإطلاق؟ (ii) أوجد المركبة الرأسية لسرعتها الابتدائية. (iii) أوجد أقصى ارتفاع لها. (iv) إذا كان المدى <b>54 m</b>، فأوجد سرعتها عند أعلى نقطة.</span><span class="ex-en">A football takes <b>1.8 s</b> to reach the top of its path. (i) How long does it take to come back to launch level? (ii) Find the vertical component of its initial velocity. (iii) Find its maximum height. (iv) If its range is <b>54 m</b>, find its speed at the top.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p class="ar"><b>(i)</b> نفس الزمن: <span class="en">1.8 s</span> (الكلي <span class="en">3.6 s</span>).</p>
+          <p><b>(ii)</b> <span class="cl-math">v<sub>0y</sub> = g t = 9.8 × 1.8 = <b>17.6 m s⁻¹</b></span></p>
+          <p><b>(iii)</b> <span class="ar">زي سقوط من القمة:</span> <span class="cl-math">h = ½ × 9.8 × 1.8² = <b>15.9 m</b></span></p>
+          <p><b>(iv)</b> <span class="cl-math">v<sub>x</sub> = R / T = 54 / 3.6 = <b>15 m s⁻¹</b></span> <span class="ar">مش صفر!</span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">تُركل كرة بسرعة <b>14 m s⁻¹</b> بزاوية <b>30°</b> على الأفقي. المركبة الرأسية لسرعتها الابتدائية:</span><span class="ex-en">A ball is kicked at <b>14 m s⁻¹</b>, <b>30°</b> above the horizontal. The vertical component of its initial velocity is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">12.1 m s⁻¹</button><button class="cl-opt" data-right>7.0 m s⁻¹</button><button class="cl-opt">14 m s⁻¹</button><button class="cl-opt">9.8 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">14 sin 30° = 7.0 m s⁻¹</span>. الـ 12.1 دي الأفقية (cos).</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يُقذف حجر من مستوى الأرض بسرعة <b>12 m s⁻¹</b> بزاوية <b>30°</b> على الأفقي. سرعته عند أعلى نقطة:</span><span class="ex-en">A stone is launched from the ground at <b>12 m s⁻¹</b>, <b>30°</b> above the horizontal. Its speed at the highest point is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0 m s⁻¹</button><button class="cl-opt">6.0 m s⁻¹</button><button class="cl-opt" data-right>10.4 m s⁻¹</button><button class="cl-opt">12 m s⁻¹</button></div>
+            <div class="cl-why ar">فوق مفيش غير الأفقية: <span class="en">12 cos 30° = 10.4 m s⁻¹</span></div>
+          </div>
+          <div class="cl-q" data-hint="الزمن الكلي = 2 × زمن القمة.">
+            <p><span class="ex-ar">في السؤال السابق، الزمن اللازم لعودة الحجر إلى الأرض:</span><span class="ex-en">In the previous question, the time for the stone to return to the ground is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0.61 s</button><button class="cl-opt" data-right>1.2 s</button><button class="cl-opt">2.1 s</button><button class="cl-opt">2.4 s</button></div>
+            <div class="cl-why ar"><span class="en">T = 2 × 6.0 / 9.8 = 1.22 s</span>. الـ 0.61 لحد القمة بس.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">عجلة المقذوف عند أعلى نقطة في مساره (بإهمال مقاومة الهواء):</span><span class="ex-en">The acceleration of a projectile at its highest point (no air resistance) is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">صفر</span><span class="ex-en">zero</span></button><button class="cl-opt" data-right><span class="ex-ar">9.8 m s⁻² لأسفل</span><span class="ex-en">9.8 m s⁻² downwards</span></button><button class="cl-opt"><span class="ex-ar">9.8 m s⁻² في اتجاه الحركة</span><span class="ex-en">9.8 m s⁻² along the motion</span></button></div>
+            <div class="cl-why ar">الجاذبية شغالة طول الوقت. لو العجلة صفر فوق، الكورة كانت هتكمل أفقي على طول وما تنزلش.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يصل مقذوف إلى أعلى نقطة بعد <b>1.2 s</b> وقد قطع أفقيًا <b>3.0 m</b>، ثم يهبط عند نفس مستوى الإطلاق. مداه الأفقي:</span><span class="ex-en">A projectile reaches its highest point after <b>1.2 s</b>, having moved <b>3.0 m</b> horizontally, then lands at launch level. Its range is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">3.0 m</button><button class="cl-opt">3.6 m</button><button class="cl-opt" data-right>6.0 m</button><button class="cl-opt">12 m</button></div>
+            <div class="cl-why ar">الحركة متماثلة والأفقية منتظمة: ضعف الزمن = ضعف المسافة.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">تُقذف كرة بسرعة <b>19.6 m s⁻¹</b> بزاوية <b>30°</b>. أقصى ارتفاع تصل إليه:</span><span class="ex-en">A ball is launched at <b>19.6 m s⁻¹</b>, <b>30°</b>. Its maximum height is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">9.8 m</button><button class="cl-opt" data-right>4.9 m</button><button class="cl-opt">14.7 m</button><button class="cl-opt">19.6 m</button></div>
+            <div class="cl-why ar"><span class="en">h = 9.8 × 1.0 − 4.9 × 1.0² = 4.9 m</span>. الـ 14.7 دي عند 60°.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">قُذفت كرتان بنفس السرعة من سطح الأرض، الأولى بزاوية <b>30°</b> والثانية بزاوية <b>60°</b>. الكرة الثانية:</span><span class="ex-en">Two balls are launched from the ground at the same speed, one at <b>30°</b> and one at <b>60°</b>. The second ball:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">لها مدى أكبر</span><span class="ex-en">has a longer range</span></button><button class="cl-opt" data-right><span class="ex-ar">تبقى في الهواء زمنًا أطول ولها نفس المدى</span><span class="ex-en">stays up longer and has the same range</span></button><button class="cl-opt"><span class="ex-ar">تبقى في الهواء نفس الزمن</span><span class="ex-en">stays up for the same time</span></button></div>
+            <div class="cl-why ar">زي المثالين: <span class="en">2.0 s</span> قصاد <span class="en">3.46 s</span>، والمدى <span class="en">34 m</span> في الاتنين.</div>
+          </div>
+          <div class="cl-q" data-hint="v_y = v₀ sin θ − g t، والإشارة بتقول الاتجاه.">
+            <p><span class="ex-ar">تُقذف كرة بسرعة <b>20 m s⁻¹</b> بزاوية <b>30°</b> على الأفقي. بعد <b>1.5 s</b> تكون الكرة:</span><span class="ex-en">A ball is launched at <b>20 m s⁻¹</b>, <b>30°</b> above the horizontal. After <b>1.5 s</b> the ball is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">ما زالت صاعدة</span><span class="ex-en">still rising</span></button><button class="cl-opt"><span class="ex-ar">عند أعلى نقطة</span><span class="ex-en">at the highest point</span></button><button class="cl-opt" data-right><span class="ex-ar">هابطة</span><span class="ex-en">falling</span></button></div>
+            <div class="cl-why ar"><span class="en">v<sub>y</sub> = 10 − 9.8 × 1.5 = −4.7 m s⁻¹</span>: سالبة، يعني عدّت القمة (عند <span class="en">1.02 s</span>) ونازلة.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l14" data-num="1-4" data-title="عزم القوة" data-soon></article>
     <article class="cl-unit" data-id="l15" data-num="1-5" data-title="اتزان القوى" data-soon></article>
     <article class="cl-unit" data-id="l16" data-num="1-6" data-title="القدرة والكفاءة" data-soon></article>
@@ -331,16 +794,17 @@
 
   <section class="cl-folder" data-id="v1" data-icon="🗂️" data-href="v1/"
            data-title="النسخة الأولى من التطبيق"
-           data-sub="الدروس 1-2 لحد 1-8 + الألعاب + الأساسيات، لحد ما نعيد بناءهم بالشكل الجديد"></section>
+           data-sub="الدروس 1-4 لحد 1-8 + الألعاب + الأساسيات، لحد ما نعيد بناءهم بالشكل الجديد"></section>
 
 </main>
 
-<script src="labs/mech-engine.js?v=2"></script>
-<script src="labs/ch1-data.js?v=2"></script>
-<script src="labs/mech-kit.js?v=3"></script>
+<script src="labs/mech-engine.js?v=3"></script>
+<script src="labs/ch1-data.js?v=3"></script>
+<script src="labs/mech-kit.js?v=4"></script>
+<script src="labs/mech-projectile.js?v=1"></script>
 <script src="comnt/comnt-lang.js?v=2"></script>
-<script src="comnt/comnt-lesson.js?v=3"></script>
+<script src="comnt/comnt-lesson.js?v=4"></script>
 <script src="comnt/comnt-nav.js?v=2"></script>
-<script src="comnt/comnt-bidi.js?v=1"></script>
+<script src="comnt/comnt-bidi.js?v=2"></script>
 </body>
 </html>

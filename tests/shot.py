@@ -39,11 +39,11 @@ def shoot(targets, modes=('m', 'd'), wait=900, full=False, actions=None):
                 name = re.sub(r'[^A-Za-z0-9-]+', '_', t)[-40:]
                 path = f'/tmp/shots/{name}_{m}.png'; pg.screenshot(path=path, full_page=full); out.append(path)
                 # layout checks: sideways scroll
-                sw = pg.evaluate('document.documentElement.scrollWidth - innerWidth')
+                sw = pg.evaluate('document.documentElement.scrollWidth') - (390 if m == 'm' else 1280)
                 if sw > 1: errs.append(f'SIDEWAYS SCROLL {sw}px on {t}')
                 ov = pg.evaluate('''() => { const s = [...document.querySelectorAll('section[data-step]')].find(x => x.offsetParent); if (!s) return 0; const bar = document.getElementById('cn-bar'); const lim = bar ? bar.getBoundingClientRect().top : innerHeight; return Math.round(s.getBoundingClientRect().bottom - lim); }''')
                 if ov > 4: errs.append(f'OVERFLOW {ov}px on {t.split("#")[-1]}')
-            print(m, 'errors:', errs[:8])
+            print(m, 'errors:', errs[:40])
             c.close()
         b.close()
     return out

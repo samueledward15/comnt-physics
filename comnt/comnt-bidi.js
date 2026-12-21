@@ -24,7 +24,11 @@
         while ((m = RUN.exec(t))) {
           if (!LAT.test(m[0])) continue;
           const lead = m[0].match(/^[\s.,:;]*/)[0], trail = m[0].match(/[\s.,:;]*$/)[0];
-          const st = m.index + lead.length, en = m.index + m[0].length - trail.length;
+          let st = m.index + lead.length, en = m.index + m[0].length - trail.length;
+          // a bracket whose partner is in the Arabic text stays with the Arabic text: "ص 13 (جـ)", "(الكلي 3.6 s)"
+          for (let go = true; go && en > st;) { const r = t.slice(st, en), o = r.split('(').length, c = r.split(')').length; go = false;
+            if (o > c && /\($/.test(r)) { en--; go = true; } else if (o > c && r[0] === '(') { st++; go = true; } else if (c > o && /\)$/.test(r)) { en--; go = true; } else if (c > o && r[0] === ')') { st++; go = true; }
+            while (en > st && /\s/.test(t[en - 1])) en--; while (en > st && /\s/.test(t[st])) st++; }
           if (en <= st) continue;
           if (st > last) out.push({ t: t.slice(last, st) });
           out.push({ t: t.slice(st, en), lat: true }); last = en;

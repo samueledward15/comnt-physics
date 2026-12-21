@@ -53,6 +53,20 @@
     return { seen, speedSeen: mag(seen), angleFromVertical: angleFromY(seen) };
   }
 
+  // ---------- 1-2 / 1-3 · projectiles (no air resistance) ----------
+  const G = 9.8;                                                                    // the book's value
+  /** v0 (m/s) at `angle` above the horizontal, launched from height h above the ground.
+   *  Returns the components, time to the top, greatest height above the ground, flight time, range, landing velocity
+   *  and at(t) → { x, y (height above the ground), vx, vy (up = +), speed }. */
+  function projectile({ v0, angle = 0, h = 0, g = G }) {
+    const { vx, vy: vy0 } = resolve(v0, angle);
+    const at = t => { const vy = vy0 - g * t; return { t, x: vx * t, y: h + vy0 * t - g * t * t / 2, vx, vy, speed: Math.hypot(vx, vy) }; };
+    const tTop = Math.max(0, vy0 / g), T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * h)) / g;
+    return { vx, vy0, tTop, hMax: h + (vy0 > 0 ? vy0 * vy0 / (2 * g) : 0), T, range: vx * T, land: at(T), at };
+  }
+  const fallTime = (y, g = G) => Math.sqrt(2 * y / g);                              // t = √(2y/g)
+  const fallHeight = (t, g = G) => g * t * t / 2;                                   // y = ½gt²
+
   // ---------- number formatting for read-outs ----------
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
@@ -62,6 +76,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

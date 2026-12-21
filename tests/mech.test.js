@@ -55,5 +55,33 @@ eq('l11 quiz: x-component of 10 m/s at 60° (m/s)', M.resolve(10, 60).vx, 5.0);
 eq('l11 quiz: y-component of 10 m/s at 60° (m/s)', M.resolve(10, 60).vy, 8.66);
 eq('p7 exam-style: swimmer 0.9 m/s across a 1.2 m/s river (m/s)', M.river({ boat: 0.9, current: 1.2 }).speed, 1.5);
 
+console.log('— 1-2 · horizontal projectiles (p. 8–13), g = 9.8');
+const P = M.projectile; let a = P({ v0: 14.7, h: 19.6 });
+eq('p11 example (a) t', a.T, 2.0); eq('p11 (b) x', a.range, 29.4); eq('p11 (c) vy', -a.land.vy, 19.6); eq('p11 (c) v', a.land.speed, 24.5);
+eq('p11 quick: phone from 4.9 m', M.fallTime(4.9), 1.0);
+a = P({ v0: 3, h: M.fallHeight(3) }); eq('p12 (b) h', M.fallHeight(3), 44.1); eq('p12 (b) x', a.range, 9.0);
+a = P({ v0: 19.6, h: 58.8 }); eq('p12 (a) t', a.T, 3.464); eq('p12 (a) x', a.range, 67.9); eq('p12 (a) vy', -a.land.vy, 33.9); eq('p12 (a) v', a.land.speed, 39.2);
+a = P({ v0: 60, h: 80 }); eq('p12 plane t', a.T, 4.04); eq('p12 plane x (book rounds to 240)', a.range, 242);
+a = P({ v0: 9.8, h: 14.7 }); eq('p13 (a) t', a.T, 1.732); eq('p13 (a) x', a.range, 17.0); eq('p13 (a) v', a.land.speed, 19.6); eq('p13 (a) direction', Math.atan2(-a.land.vy, a.vx) * M.DEG, 60);
+eq('p13 (b) h', M.fallHeight(2), 19.6); eq('p13 (b) x', 6 * 2, 12);
+const tA = M.fallTime(0.40), vA = 0.40 / tA; eq('p13 (c) i', tA, 0.2857, .001); eq('p13 (c) ii', vA, 1.4); eq('p13 (c) tB', 0.80 / vA, 0.571, .002); eq('p13 (c) iii', M.fallHeight(0.80 / vA), 1.6);
+eq('p13 rounding too early', 0.40 / 0.3, 1.33);
+a = P({ v0: 2, h: 1.25 }); eq('p13 exam-style t', a.T, 0.505, .002); eq('p13 exam-style x', a.range, 1.01);
+eq('l12 quiz distractor 0.63', 1.25 / 2, 0.625); eq('l12 quiz distractor 31.6', 6 * 2 + 19.6, 31.6);
+
+console.log('— 1-3 · projectiles at an angle (p. 14–20)');
+a = P({ v0: 14, angle: 30 }); eq('p16 quick vx', a.vx, 12.1); eq('p16 quick vy', a.vy0, 7.0);
+a = P({ v0: 19.6, angle: 30 }); eq('p18 t top', a.tTop, 1.0); eq('p18 T', a.T, 2.0); eq('p18 R', a.range, 33.948, .001); eq('l13 quiz hmax 30°', a.hMax, 4.9);
+a = P({ v0: 19.6, angle: 60 }); eq('p18 try vx', a.vx, 9.8); eq('p18 try v0y', a.vy0, 16.97); eq('p18 try t', a.tTop, 1.73); eq('p18 try h', a.hMax, 14.7); eq('p18 try R', a.range, 33.9); eq('  T at 60°', a.T, 3.46);
+eq('  book method with √3 = 1.73: R', 9.8 * 2 * 1.73, 33.9);
+a = P({ v0: 39.2, angle: 30 }); eq('p20 (a) i', a.vy0, 19.6); eq('p20 (a) ii', a.at(1.5).vx, 33.9); eq('p20 (a) iii', a.tTop, 2.0); eq('p20 (a) iv', a.range, 135.8);
+a = P({ v0: 20, angle: 60 }); eq('p20 (b) i', a.vx, 10); eq('p20 (b) ii', a.at(0.5).vy, 12.4);
+a = P({ v0: 19.6, angle: 30, h: 39.2 }); eq('p20 (c) i', a.tTop, 1.0); eq('p20 (c) ii', a.hMax, 44.1); eq('  fall from the top', M.fallTime(44.1), 3.0); eq('p20 (c) iii', a.T, 4.0); eq('p20 (c) iv', a.range, 67.9);
+a = P({ v0: 12, angle: 30 }); eq('p20 exam-style vx at top', a.at(a.tTop).speed, 10.4); eq('p20 exam-style T', a.T, 1.22);
+eq('p14 kick: v0y', 9.8 * 1.8, 17.6); eq('p14 kick: height', M.fallHeight(1.8), 15.9); eq('p14 kick: vx', 54 / 3.6, 15);
+a = P({ v0: 20, angle: 30 }); eq('l13 quiz vy after 1.5 s', a.at(1.5).vy, -4.7); eq('l13 quiz top', a.tTop, 1.02);
+const best = [...Array(17)].map((_, i) => 5 + i * 5).reduce((m, d) => P({ v0: 19.6, angle: d }).range > P({ v0: 19.6, angle: m }).range ? d : m); eq('45° goes farthest', best, 45);
+eq('lab: 3.0 s reachable (29.4 m/s, 30°)', P({ v0: 29.4, angle: 30 }).T, 3.0); eq('lab: 60 m target (20 m/s from 44.1 m)', P({ v0: 20, h: 44.1 }).range, 60);
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);
