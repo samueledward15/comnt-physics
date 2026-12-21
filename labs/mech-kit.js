@@ -322,6 +322,7 @@
     };
     lab.prepend(b);
     document.addEventListener('comnt:step', () => { if (lab.classList.contains('mk-fs')) b.onclick(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lab.classList.contains('mk-fs')) b.onclick(); });
   }
 
   // ============ worked examples: highlight parts as each line is revealed ============
