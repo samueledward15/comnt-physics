@@ -1,11 +1,13 @@
-# Comnt فيزياء · تانية ثانوي (Comnt Physics · Grade 11)
+# Comnt فيزياء · تانية ثانوي (البكالوريا المصرية)
 
-Interactive physics lessons for Egyptian Baccalaureate grade 11 (الصف الثاني الثانوي), Chapter 1:
-Lessons 1-1 to 1-8: velocity vectors, projectiles, torque, equilibrium of forces, power and efficiency, momentum and impulse, conservation of momentum. Plus a games tab and a basics tab.
+Interactive physics for Egyptian Baccalaureate grade 11 (الصف الثاني الثانوي), built on the Comnt lesson template to the same standard as Comnt Physics G12.
+Explanations in Egyptian Arabic; questions and exam terms switch between Arabic and English (the «ع | EN» button).
 
-Static site, no build step. It installs as an app (PWA) on Android, iOS, tablets and desktop and works offline after the first visit.
-
-- `index.html`: the whole app (generated from the lesson sources)
-- `manifest.webmanifest`, `sw.js`, `icons/`: install and offline support
+- `index.html` – the app shell; chapter folders are generated from `src/ch<N>-l*.html` by `python3 src/build.py`
+- `labs/mech-engine.js` – the physics (pure functions); `tests/mech.test.js` checks every number against the book
+- `labs/mech-kit.js|css`, `labs/ch1-data.js` – vector diagrams and labs
+- `comnt/` – Comnt lesson engine, navigation, exam-language switch (`comnt-lang.*`)
+- `v1/` – the first version of the app (lessons 1-2 → 1-8, games, basics), kept until each part is rebuilt; its sources are in `source/`
+- `QUALITY.md` – the checklist every lesson passes before it ships
 
 Comnt Academy · كومنت أكاديمي

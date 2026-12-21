@@ -1,23 +1,46 @@
 {
   "name": "Comnt فيزياء · تانية ثانوي",
   "short_name": "Comnt فيزياء",
-  "description": "دروس فيزياء تفاعلية لتانية ثانوي (البكالوريا): المتجهات، المقذوفات، عزم القوة، ألعاب وأساسيات.",
+  "description": "فيزياء تانية ثانوي (البكالوريا المصرية) خطوة بخطوة: شرح بالعامية، معامل بتحركها بإيدك، وأسئلة بالعربي أو بالإنجليزي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#013869",
+  "background_color": "#FFFBF3",
   "theme_color": "#013869",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "الألعاب", "url": "/#tab-games"},
-    {"name": "الأساسيات", "url": "/#tab-basics"}
+    {
+      "name": "الدرس 1-1: السرعة النسبية",
+      "url": "/#f-ch1"
+    },
+    {
+      "name": "النسخة الأولى (الألعاب والأساسيات)",
+      "url": "/v1/"
+    }
   ]
 }

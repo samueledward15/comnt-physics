@@ -1,0 +1,19 @@
+/* Comnt exam-language switch (see comnt-lang.js) */
+html[data-exam="ar"] .ex-en, html[data-exam="en"] .ex-ar { display: none !important; }
+.ex-en { direction: ltr; unicode-bidi: isolate; }
+:is(p, div, li, h2, h3, td, th, figcaption, .cl-why, .cl-hinttext).ex-en { text-align: left; font-family: "DM Sans", system-ui, sans-serif; }
+.cl-opt .ex-en, .cl-q > p .ex-en { font-family: "DM Sans", system-ui, sans-serif; }
+html[data-exam="en"] .cl-opts { direction: ltr; }
+html[data-exam="en"] .cl-q > p, html[data-exam="en"] .cl-q .cl-why { direction: ltr; text-align: left; }
+
+/* exam terms: the chosen language in bold, the other one small */
+.cl-term[data-ar] small { font-weight: 600; font-size: .78em; opacity: .75; margin-inline-start: .35em; font-family: "DM Sans", "IBM Plex Sans Arabic", sans-serif; }
+.cl-term[data-ar] small::before { content: "("; } .cl-term[data-ar] small::after { content: ")"; }
+
+/* the header switch */
+.cl-langbtn { display: inline-grid; grid-auto-flow: column; align-items: center; height: 38px; padding: 3px; gap: 2px; border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.6); background: transparent; cursor: pointer; font: 800 13px/1 "IBM Plex Sans Arabic", "DM Sans", sans-serif; color: #FFFFFF; margin-inline-end: 6px; }
+.cl-langbtn span { padding: 0 9px; height: 28px; display: grid; place-items: center; border-radius: 999px; }
+.cl-langbtn small { font: 700 11px/1 "IBM Plex Sans Arabic", sans-serif; opacity: .8; padding-inline: 6px 2px; }
+html[data-exam="ar"] .cl-langbtn .l-ar, html[data-exam="en"] .cl-langbtn .l-en { background: #EFD349; color: #013869; }
+@media (max-width: 420px) { .cl-langbtn small { display: none; } }

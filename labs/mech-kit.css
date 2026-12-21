@@ -1,0 +1,68 @@
+/* Comnt Mechanics Kit — vector boards and labs for the mechanics chapter (with mech-engine.js + mech-kit.js). */
+.mk-board {
+  background-color: #013869;
+  background-image: linear-gradient(rgba(201,230,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(201,230,255,.07) 1px, transparent 1px);
+  background-size: 30px 30px; border: 3px solid #22375C; border-radius: 20px; padding: 8px; margin: 12px 0; color: #C9E6FF;
+  direction: ltr; font-family: "DM Sans", system-ui, sans-serif; position: relative;
+}
+.mk-board svg { width: 100%; height: auto; display: block; max-height: 40vh; touch-action: manipulation; font-family: "DM Sans", system-ui, sans-serif; }
+.mk-board.mk-tall svg { max-height: 52vh; }
+.cl-lab .mk-board { margin: 0; border: 0; padding: 0; background-color: transparent; }
+.mk-cap { font: 600 14px/1.6 "IBM Plex Sans Arabic", sans-serif; direction: rtl; text-align: center; color: #C9E6FF; margin: 4px 6px 2px; }
+.mk-cap b { color: #EFD349; }
+.mk-item { transition: opacity .25s; }
+.mk-item.is-dim { opacity: .22; }
+.mk-item.is-hl line, .mk-item.is-hl path { filter: drop-shadow(0 0 0 transparent); }
+.mk-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; padding: 6px 4px 2px; }
+.mk-pill { font: 700 14px/1 "IBM Plex Sans Arabic", "DM Sans", sans-serif; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 2px solid #C9E6FF; background: transparent; color: #C9E6FF; cursor: pointer; }
+.mk-pill--y { border-color: #EFD349; color: #EFD349; }
+.mk-pill--y.is-on, .mk-pill--y:active { background: #EFD349; color: #013869; }
+.mk-read { margin: 8px 4px 2px; padding: 8px 12px; border-radius: 14px; border: 2px solid #EFD349; color: #EFD349; font: 700 15px/1.6 "DM Sans", "IBM Plex Sans Arabic", sans-serif; text-align: center; }
+.mk-read.is-ok { border-color: #7FE0A8; color: #7FE0A8; }
+.mk-sliders { display: grid; gap: 2px; margin-top: 6px; }
+.mk-slider, .cl-lab label.mk-slider { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(90px, 2fr) 74px; align-items: center; gap: 10px; padding: 3px 6px; font: 700 13.5px/1.25 "IBM Plex Sans Arabic", "DM Sans", sans-serif; color: #C9E6FF; direction: rtl; }
+.mk-slider input { accent-color: #EFD349; width: 100%; direction: ltr; }
+.mk-slider b { color: #EFD349; text-align: center; direction: ltr; font-family: "DM Sans", sans-serif; }
+.mk-tasks { margin: 8px 4px 0; padding: 8px 12px; border-radius: 14px; background: rgba(201,230,255,.08); direction: rtl; font: 600 13.5px/1.5 "IBM Plex Sans Arabic", sans-serif; color: #C9E6FF; }
+.mk-tasks > b { display: block; color: #EFD349; margin-bottom: 2px; }
+.mk-task { display: grid; grid-template-columns: 20px 1fr; gap: 6px; align-items: baseline; }
+.mk-task i { font-style: normal; color: rgba(201,230,255,.6); }
+.mk-task.is-done { color: #7FE0A8; }
+.mk-task.is-done i { color: #7FE0A8; }
+.mk-drop { animation: mk-fall .5s linear infinite; }
+@keyframes mk-fall { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+.mk-ripple { animation: mk-flow 2.4s linear infinite; }
+@keyframes mk-flow { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .mk-drop, .mk-ripple { animation: none; } }
+
+/* full-screen labs */
+.cl-lab:has(> .mk-fsbtn) { position: relative; }
+.mk-fsbtn { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; }
+.cl-lab.mk-fs { position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0; overflow: auto; background: #013869; padding: 56px 12px 20px; display: flex; flex-direction: column; justify-content: center; }
+.cl-lab.mk-fs .mk-board { margin: 0 auto; width: min(100%, 980px); }
+.cl-lab.mk-fs .mk-board svg { max-height: 56vh; }
+body.mk-noscroll { overflow: hidden; }
+
+@media (min-width: 900px) {
+  .mk-board svg { max-height: 36vh; }
+  .mk-lab .mk-sliders { grid-template-columns: 1fr 1fr 1fr; }
+  .mk-lab .mk-slider { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+}
+@media (max-width: 520px) {
+  .mk-read { font-size: 13.5px; padding: 6px 8px; }
+  .mk-slider, .cl-lab label.mk-slider { grid-template-columns: minmax(0, 1fr) minmax(80px, 1.3fr) 64px; font-size: 12.5px; gap: 6px; }
+  .mk-tasks { font-size: 12.5px; }
+}
+
+/* phones: diagrams a bit shorter so text + drawing fit one screen; three videos sit as compact rows */
+@media (max-width: 520px) {
+  .mk-board:not(.mk-lab) svg { max-height: 32vh; }
+  .cl-videos:has(> figure:nth-child(3)) figure { display: grid; grid-template-columns: 46% 1fr; gap: 10px; align-items: center; }
+  .cl-videos:has(> figure:nth-child(3)) .cl-video { width: 100%; margin: 0; }
+  .cl-videos:has(> figure:nth-child(3)) .cl-video span { font-size: 11px; padding: 5px 7px; }
+}
+
+/* vector arrow over a letter (the combining arrow U+20D7 shows as a box on many phones) */
+.vec { position: relative; display: inline-block; }
+.vec::before { content: ""; position: absolute; left: 8%; right: 0; top: -.08em; height: 2px; background: currentColor; border-radius: 2px; }
+.vec::after { content: ""; position: absolute; right: -.05em; top: -.25em; border: .2em solid transparent; border-left: .32em solid currentColor; border-right: 0; }

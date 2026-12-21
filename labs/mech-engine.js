@@ -1,0 +1,67 @@
+/* Comnt Mechanics Engine — the physics behind every lab, drawing and worked answer in Chapter 1.
+ * Pure functions, no DOM: runs in the browser (window.ComntMech) and in Node (tests/mech.test.js).
+ * Units: SI. Angles in degrees at the edges, radians inside.
+ * Axes: x = east / along the bank / horizontal, y = north / across the river / up. */
+(function (root) {
+  'use strict';
+  const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+
+  // ---------- vectors ----------
+  const vec = (x, y) => ({ x, y });
+  const polar = (mag, deg) => vec(mag * Math.cos(deg * RAD), mag * Math.sin(deg * RAD)); // angle from +x, counter-clockwise
+  const add = (...vs) => vs.reduce((s, v) => vec(s.x + v.x, s.y + v.y), vec(0, 0));
+  const sub = (a, b) => vec(a.x - b.x, a.y - b.y);
+  const scale = (v, k) => vec(v.x * k, v.y * k);
+  const mag = v => Math.hypot(v.x, v.y);
+  const angle = v => Math.atan2(v.y, v.x) * DEG;                 // from +x, (−180, 180]
+  const angleFromY = v => Math.atan2(Math.abs(v.x), Math.abs(v.y)) * DEG; // size of the angle a vector makes with the vertical / with the y axis
+  /** components of a vector of size v at angle θ from the x axis: vx = v cos θ, vy = v sin θ */
+  const resolve = (v, deg) => ({ vx: v * Math.cos(deg * RAD), vy: v * Math.sin(deg * RAD) });
+
+  // ---------- 1-1 · relative velocity ----------
+  /** velocity of B as seen by A:  v_AB = v_B − v_A */
+  const relative = (vB, vA) => sub(vB, vA);
+
+  /** compass name of a direction (8 points), y = north, x = east */
+  function compass(v, ar) {
+    const a = ((angle(v) % 360) + 360) % 360, i = Math.round(a / 45) % 8;
+    return (ar ? ['الشرق', 'الشمال الشرقي', 'الشمال', 'الشمال الغربي', 'الغرب', 'الجنوب الغربي', 'الجنوب', 'الجنوب الشرقي']
+               : ['east', 'north-east', 'north', 'north-west', 'west', 'south-west', 'south', 'south-east'])[i];
+  }
+
+  /** River crossing.
+   *  boat: speed in still water; heading: angle of the bow measured from "straight across" (0 = straight across,
+   *  + = tilted downstream, − = tilted upstream); current: river speed (downstream = +x); width: river width (m). */
+  function river({ boat, current, heading = 0, width = 60 }) {
+    const vb = vec(boat * Math.sin(heading * RAD), boat * Math.cos(heading * RAD)); // relative to the water
+    const vc = vec(current, 0);
+    const v = add(vb, vc);                                                          // relative to the bank
+    const t = vb.y > 0 ? width / vb.y : Infinity;                                   // only the across part crosses
+    return {
+      vb, vc, v, speed: mag(v), t,
+      drift: v.x * t,                                                               // how far downstream it lands
+      angleWithBank: Math.atan2(v.y, v.x) * DEG,                                    // path angle measured from the bank (downstream side)
+      angleFromAcross: Math.atan2(v.x, v.y) * DEG,                                  // path angle measured from straight across
+      upstreamForZeroDrift: current < boat ? -Math.asin(current / boat) * DEG : null,
+    };
+  }
+
+  /** Rain falls straight down at `rain` (m/s); a vehicle moves at `vehicle` (m/s).
+   *  Seen from the vehicle the rain slants back at angle θ from the vertical: tan θ = vehicle / rain. */
+  function rain({ rain, vehicle }) {
+    const vRain = vec(0, -rain), vCar = vec(vehicle, 0), seen = relative(vRain, vCar);
+    return { seen, speedSeen: mag(seen), angleFromVertical: angleFromY(seen) };
+  }
+
+  // ---------- number formatting for read-outs ----------
+  /** Round to `sig` significant figures and drop trailing zeros only when asked. */
+  function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
+  function fmt(v, unit, dp = 1) {
+    if (!isFinite(v)) return '∞' + (unit ? ' ' + unit : '');
+    const s = (Math.abs(v) < 1e-9 ? 0 : v).toFixed(dp).replace('-', '−');
+    return unit ? `${s} ${unit}` : s;
+  }
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, round, fmt };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
+})(typeof window !== 'undefined' ? window : globalThis);
