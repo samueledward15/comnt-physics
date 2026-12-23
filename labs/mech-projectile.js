@@ -67,7 +67,7 @@
     const svg = el('svg', { viewBox: `0 0 ${VW} ${VH.toFixed(0)}`, role: 'img', 'aria-label': 'Projectile lab: launch a ball and measure its flight' }, n);
     el('rect', { x: 0, y: base, width: VW, height: VH - base, fill: COL.bank, opacity: .55 }, svg);
     for (let x = 10; x < WX; x += 10) { const p = P(x, 0); el('line', { x1: p[0], y1: p[1], x2: p[0], y2: p[1] + 5, stroke: COL.ink, 'stroke-width': 1.5 }, svg); if (x % 20 === 0) label(svg, p[0], p[1] + 17, x + '', COL.ink, 12); }
-    label(svg, P(target, 0)[0], base - 12, '🎯', COL.yel, 18);
+    label(svg, P(target, 0)[0], base - 14, '@target', COL.yel, 18);
     const tower = el('rect', { x: X0 - 12, width: 12, fill: COL.org, opacity: .6 }, svg);
     const ghosts = el('g', { opacity: .4 }, svg), dots = el('g', {}, svg), top = el('g', {}, svg);
     const ui = h(`<div><div class="mk-sliders">

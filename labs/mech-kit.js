@@ -46,6 +46,7 @@
     return el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'marker-end': arrowHead(svg, color), 'stroke-dasharray': dash || null }, g);
   }
   function label(g, x, y, txt, color, size = 15, anchor = 'middle') {
+    if (txt[0] === '@' && window.ComntIcons) return ComntIcons.put(g, txt.slice(1), anchor === 'start' ? x + size * .8 : x, y, size * 1.6, color);   // '@plane' draws an icon
     const t = el('text', { x, y, fill: color, 'font-size': size, 'font-weight': 800, 'text-anchor': anchor, 'dominant-baseline': 'middle', 'paint-order': 'stroke', stroke: COL.navy, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
     t.innerHTML = txt; return t;
   }
@@ -162,7 +163,7 @@
     // target straight across + the 60 m mark
     const tg = P(0, W); el('line', { x1: tg[0], y1: P(0, 0)[1], x2: tg[0], y2: tg[1], stroke: COL.ink, 'stroke-width': 1.5, 'stroke-dasharray': '5 6', opacity: .6 }, svg);
     el('circle', { cx: tg[0], cy: tg[1] - 7, r: 7, fill: COL.yel }, svg);
-    label(svg, tg[0], tg[1] - 26, '🎯', COL.yel, 16);
+    label(svg, tg[0], tg[1] - 26, '@target', COL.yel, 16);
     const wl = P(X1 - 8, W / 2); label(svg, wl[0], wl[1], '60 m', COL.ink, 14, 'end');
     const trail = el('polyline', { points: '', fill: 'none', stroke: COL.yel, 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }, svg);
     const land = el('g', { opacity: 0 }, svg);
@@ -320,7 +321,7 @@
       if (st.bus) arrow(svg, vg, [o[0], o[1] + st.rain * k], [o[0] - st.bus * k, o[1] + st.rain * k], COL.cur, 3.5);
       arrow(svg, vg, o, [o[0] - st.bus * k, o[1] + st.rain * k], COL.yel, 4);
       arrow(svg, vg, [330, 216], [330 + Math.max(st.bus, .1) * 5, 216], COL.cur, 3);
-      label(vg, 336 + st.bus * 5 + 8, 216, '🚌', COL.cur, 14, 'start');
+      label(vg, 336 + st.bus * 5 + 8, 216, '@bus', COL.cur, 14, 'start');
       ui.querySelectorAll('input').forEach(i => { i.nextElementSibling.textContent = i.value + ' m/s'; });
       if (Math.abs(th - 45) < 0.5) st.hit45 = true;
       if (st.bus === 0) st.hit0 = true;

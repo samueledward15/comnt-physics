@@ -117,10 +117,10 @@
   D['l12-plane'] = { aria: 'A plane at 80 m and 60 m/s drops a bag about 240 m before the target; the bag stays below the plane', pad: 10, items: [
     ground(-14, 262), { id: 'path', type: 'path', v0: 60, h: 80, every: pl.T / 4, color: 'yel' },
     ...[0, 1, 2, 3, 4].map(i => { const a = pl.at(pl.T * i / 4); return { type: 'line', from: [a.x, 80], to: [a.x, a.y], dash: true }; }),
-    ...[0, 1, 2, 3, 4].map(i => ({ type: 'text', at: [pl.at(pl.T * i / 4).x, 88], text: '✈️', size: 22 })),
+    ...[0, 1, 2, 3, 4].map(i => ({ type: 'text', at: [pl.at(pl.T * i / 4).x, 88], text: '@plane', size: 22 })),
     { type: 'dim', from: [-10, 0], to: [-10, 80], label: '80 m', color: 'sky', off: 8, size: 14 },
     { type: 'dim', from: [0, -9], to: [pl.range, -9], label: '≈ 240 m', color: 'cur', off: 14 },
-    { type: 'text', at: [pl.range, 6], text: '🎯', size: 18 },
+    { type: 'text', at: [pl.range, 6], text: '@target', size: 18 },
   ] };
 
   // 1-3 · p.17 example (19.6 m/s, 30°) and p.18 (60°)
@@ -324,7 +324,7 @@
   const bar = (x, h, c, o) => ({ type: 'box', from: [x, 0], to: [x + 1, h], color: c, o: o || .75 }), tx = (x, y, t, c, z) => ({ type: 'text', at: [x, y], text: t, color: c || 'ink', size: z || 14 });
   D['l19-bars'] = { aria: 'Momentum bars are equal before and after; the kinetic energy bar is shorter after', pad: .4, items: [
     { type: 'line', from: [-.3, 0], to: [2.8, 0], color: 'ink', w: 3 }, bar(0, 2.4, 'sky'), bar(1.5, 2.4, 'sky'), tx(1.25, 2.85, 'Σp', 'sky', 18), tx(1.25, 1.2, '=', 'yel', 22),
-    { type: 'line', from: [4, 0], to: [7.1, 0], color: 'ink', w: 3 }, bar(4.3, 2.4, 'mint'), bar(5.8, 1.1, 'mint'), bar(5.8, 2.4, 'org', .22), tx(5.55, 2.85, s('E', 'k'), 'mint', 18), tx(5.55, .6, '&gt;', 'yel', 22), tx(6.3, 1.75, '♨', 'org', 18),
+    { type: 'line', from: [4, 0], to: [7.1, 0], color: 'ink', w: 3 }, bar(4.3, 2.4, 'mint'), bar(5.8, 1.1, 'mint'), bar(5.8, 2.4, 'org', .22), tx(5.55, 2.85, s('E', 'k'), 'mint', 18), tx(5.55, .6, '&gt;', 'yel', 22), tx(6.3, 1.75, '@heat', 'org', 18),
     tx(.5, -.35, '1'), tx(2, -.35, '2'), tx(4.8, -.35, '1'), tx(6.3, -.35, '2')] };
   D['l19-ex'] = two('Before: A 1.0 kg at +4.0, B 1.5 kg at rest. After: both velocities unknown', [body('A', .3, 0, 'A', '1.0 kg', 1.2, '+4.0'), body('B', 2.4, 0, 'B', '1.5 kg', 0, '0'), body('Aa', 5.2, 0, 'A', '1.0 kg', 0, 'v′ = ?'), body('Ba', 7, 0, 'B', '1.5 kg', 0, 'v′ = ?')]);
   D['l19-after'] = two('Before: A +4.0, B at rest. After: A +1.0, B +2.0', [body('b', .3, 0, 'A', '1.0 kg', 1.2, '+4.0'), body('b', 2.4, 0, 'B', '1.5 kg', 0, '0'), body('a', 5.2, 0, 'A', '1.0 kg', .45, '+1.0'), body('a', 7, 0, 'B', '1.5 kg', .8, '+2.0')]);
@@ -349,7 +349,7 @@
     { id: 'F', type: 'vec', from: [2.2, .42], v: [-1.3, 0], color: 'cur', label: 'F', side: -1, off: 14 }, { id: 'v', type: 'vec', from: [2.3, 0], v: [0, 1.6], color: 'mint', label: 'v', side: 1, off: 14 }, ball([2.3, 0], 0, 'yel')] };
   D['l110-abcd'] = { aria: 'A 3.0 kg body moves anticlockwise; at P on the left the choices are A up, B outwards, C down, D to the centre', pad: .5, items: [ring(2, { dash: false }), O, { type: 'line', from: [0, 0], to: pol(2, 40), color: '#FFFBF3' }, { type: 'text', at: [.95, .4], text: '2.0 m' }, ball(pol(2, 40)), { type: 'text', at: [2.3, 1.6], text: '3.0 kg' }, { type: 'turn', at: [0, 0], r: 2.35, a1: 60, sweep: 45, color: 'mint' },
     { type: 'vec', from: [-2, 0], v: [0, 1.2], color: 'ink' }, { type: 'text', at: [-2, 1.4], text: 'A', size: 17 }, { type: 'vec', from: [-2, 0], v: [-1.1, 0], color: 'ink' }, { type: 'text', at: [-3.3, 0], text: 'B', size: 17 }, { type: 'vec', from: [-2, 0], v: [0, -1.2], color: 'ink' }, { type: 'text', at: [-2, -1.4], text: 'C', size: 17 }, { type: 'vec', from: [-2, 0], v: [1.1, 0], color: 'ink' }, { type: 'text', at: [-.7, 0], text: 'D', size: 17 }, ball([-2, 0], 0, 'yel', 7)] };
-  D['l110-cut'] = { aria: 'When the string is cut the ball leaves along the tangent, not outwards', pad: .45, items: [ring(1.7), O, { type: 'line', from: [0, 0], to: [.75, 0], color: '#FFFBF3' }, { type: 'line', from: [1, 0], to: [1.7, 0], color: '#FFFBF3' }, { type: 'vec', from: [1.7, 0], v: [0, 2], color: 'mint' }, { type: 'text', at: [2.1, 1.8], text: '✓', color: 'mint', size: 24 }, { type: 'vec', from: [1.7, 0], v: [1.8, 0], color: 'org', dash: true }, { type: 'text', at: [3.8, 0], text: '✗', color: 'org', size: 24 }, ball([1.7, 0])] };
+  D['l110-cut'] = { aria: 'When the string is cut the ball leaves along the tangent, not outwards', pad: .45, items: [ring(1.7), O, { type: 'line', from: [0, 0], to: [.75, 0], color: '#FFFBF3' }, { type: 'line', from: [1, 0], to: [1.7, 0], color: '#FFFBF3' }, { type: 'vec', from: [1.7, 0], v: [0, 2], color: 'mint' }, { type: 'text', at: [2.1, 1.8], text: '@check', color: 'mint', size: 24 }, { type: 'vec', from: [1.7, 0], v: [1.8, 0], color: 'org', dash: true }, { type: 'text', at: [3.8, 0], text: '@cross', color: 'org', size: 24 }, ball([1.7, 0])] };
 
   // 1-11: the same ball at the bottom, the top and the side
   const trio = (x, a, T, id) => { const C = [x, 0], P = add(C, pol(1.35, a)), i = pol(T, a + 180); return [{ type: 'circle', at: C, r: 1.35, dash: true, color: 'ink', w: 2 }, { type: 'dot', at: C, color: 'org', r: 5 }, { id, type: 'vec', from: add(P, [a === 90 ? .22 : 0, 0]), v: i, color: 'yel', label: 'T', side: 1, off: a === 0 ? 14 : a === 90 ? -16 : 16, w: 5 }, { id, type: 'vec', from: add(P, [a === 90 ? -.22 : 0, 0]), v: [0, -.8], color: 'cur', label: 'mg', side: 1, off: a === 0 ? -20 : 20 }, ball(P, id)]; };

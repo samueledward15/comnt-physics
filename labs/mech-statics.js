@@ -125,7 +125,7 @@
       } else {                                                                       // the three forces head to tail close a triangle
         const s = 92 / Math.max(W(), Math.abs(r.v1.x) * 1.1, r.T1 * .8, r.T2 * .8), P0 = [510, 74], P1 = [P0[0], P0[1] + W() * s], P2 = [P1[0] + r.v1.x * s, P1[1] - r.v1.y * s];
         arrow(svg, g, P0, P1, COL.org, 3.5); arrow(svg, g, P1, P2, COL.sky, 3.5); arrow(svg, g, P2, P0, COL.cur, 3.5);
-        const t = el('text', { x: 482, y: 210, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: COL.mint }, g); t.textContent = 'ΣF = 0 ✓';
+        const t = el('text', { x: 482, y: 210, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: COL.mint }, g); t.textContent = 'ΣF = 0';
       }
       L.read.innerHTML = two ? `W = <b>${f1(W(), 'N')}</b> · T<sub>1</sub> = <b>${f1(r.T1, 'N')}</b> · T<sub>2</sub> = <b>${f1(r.T2, 'N')}</b><br>T<sub>1</sub> cos θ<sub>1</sub> = T<sub>2</sub> cos θ<sub>2</sub> = <b>${f1(r.v2.x, 'N')}</b>`
         : `W = <b>9.8 N</b> · T = W / (2 cos θ) = <b>${f1(r.T1, 'N')}</b><br>T cos θ = <b>4.9 N</b> · T sin θ = <b>${f1(r.v2.x, 'N')}</b>`;

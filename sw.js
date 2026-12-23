@@ -1,7 +1,7 @@
 // Comnt فيزياء 2 ث service worker: network-first (every update shows up at once), cache as the offline fallback.
 // Fonts are cache-first. Bump V only to wipe old caches.
-const V = 'comnt-g11-v28';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-nav.js',
+const V = 'comnt-g11-v29';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'comnt/comnt-icons.js', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-nav.js',
   'comnt/comnt-lang.css', 'comnt/comnt-lang.js', 'labs/mech-engine.js', 'labs/mech-kit.js', 'labs/mech-projectile.js', 'labs/mech-statics.js', 'labs/mech-energy.js', 'labs/mech-collide.js', 'labs/mech-circle.js', 'labs/mech-gravity.js', 'labs/mech-kit.css', 'labs/ch1-data.js',
   'comnt/logo.svg', 'comnt/logo-reverse.svg', 'comnt/mint/wave.svg', 'comnt/mint/explain.svg', 'comnt/mint/tea.svg', 'comnt/mint/think.svg', 'icons/icon-192.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
