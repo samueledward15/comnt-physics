@@ -114,5 +114,27 @@ eq('l15 ex2: T2/T1', Math.cos(30 * M.RAD) / Math.cos(60 * M.RAD), 1.73); eq('l15
 eq('l15 quiz distractor cos', 58.8 / (2 * Math.cos(40 * M.RAD)), 38.38, .001); eq('l15 quiz distractor sin', 14.7 / (2 * Math.sin(40 * M.RAD)), 11.43, .001); eq('l15 quiz distractor no angle', 7.35 / 60, 0.1225);
 eq('l14 quiz distractor cos', 6 * .5 * Math.cos(30 * M.RAD), 2.6);
 
+console.log('— 1-6 · power and efficiency (p. 33–39)');
+let L6 = M.lift({ m: 500, h: 6, t: 12 }); eq('p37 (a) W', L6.W, 2.94e4); eq('p37 (b) P', L6.P, 2450); eq('p37 (c) v', L6.v, .5); eq('p37 (c) Fv', L6.Pfv, 2450);
+eq('p35 quick Fv', 7840 * 2.5, 19600); L6 = M.lift({ m: 400, h: 9, t: 15 }); eq('p37 try P', L6.P, 2352); eq('p37 try Fv', L6.Pfv, 2352); eq('p37 try v', L6.v, .6);
+eq('p37 pump', M.efficiency(1500, 2000), .75); eq('p37 heater', M.efficiency(2040, 2400), .85); eq('p37 lamp', M.efficiency(25, 100), .25);
+L6 = M.lift({ m: 1500, h: 18, t: 30 }); eq('p39 1a', L6.W, 2.646e5); eq('p39 1b', L6.P, 8820); eq('p39 1c', L6.v, .6);
+eq('p39 2a', M.lift({ m: 600, h: 9, t: 24 }).W, 52920); eq('p39 2b A', M.lift({ m: 600, h: 9, t: 24 }).P, 2205); eq('p39 2b B', M.lift({ m: 600, h: 9, t: 12 }).P, 4410);
+eq('p39 3a', 5e4 - 3.5e4, 1.5e4); eq('p39 3b', M.efficiency(3.5e4, 5e4), .7);
+L6 = M.lift({ m: 250, h: 6, t: 8 }); eq('p39 4a', L6.P, 1837.5); eq('p39 4b', M.efficiency(L6.P, 2500), .735);
+L6 = M.lift({ m: 600, h: 8, t: 16 }); eq('p39 exam W', L6.W, 47040); eq('p39 exam P', L6.P, 2940);
+eq('horsepower: 33000 ft lb per min', 33000 * 1.3558179 / 60, 745.7); eq('stairs 60 kg, 3 m, 6 s', M.lift({ m: 60, h: 3, t: 6 }).P, 294);
+
+console.log('— 1-7 · momentum and impulse (p. 40–45)');
+let I7 = M.impulse(.06, M.vec(20, 0), M.vec(0, 0)); eq('p43 a', I7.J.x, -1.2); I7 = M.impulse(.06, M.vec(20, 0), M.vec(-20, 0)); eq('p43 b', I7.J.x, -2.4);
+I7 = M.impulse(.06, M.vec(20, 0), M.vec(0, 20)); eq('p43 c magnitude', I7.mag, 1.70); eq('p43 c direction', I7.dir, 135);
+eq('p43 try', 5 * 2, 10); eq('p44 a vf', 2 + 10 / 4, 4.5);
+I7 = M.impulse(.15, M.vec(30, 0), M.polar(30, 120)); eq('p44 b i', I7.mag, 7.79); eq('p44 b direction', I7.dir, 150); eq('p44 b ii', M.avgForce(I7.mag, .02), 389.7);
+eq('p45 a J', 2.5 * .4, 1.0); eq('p45 a vf', 1 + 1 / 2, 1.5); eq('p45 b J', .14 * 40, 5.6); eq('p45 b F', M.avgForce(5.6, .02), 280);
+eq('p45 c i', M.impulse(.03, M.vec(10, 0), M.vec(0, 0)).mag, .30); eq('p45 c ii', M.impulse(.03, M.vec(10, 0), M.vec(-10, 0)).mag, .60); eq('p45 c iii', M.impulse(.03, M.vec(10, 0), M.vec(0, 10)).mag, .42);
+I7 = M.impulse(.4, M.vec(10, 0), M.polar(10, 120)); eq('p45 d', I7.mag, 6.93); eq('p45 d angle', I7.dir, 150);
+eq('p45 exam J', .5 * 8, 4.0); eq('p45 exam F', M.avgForce(4, .04), 100);
+eq('phone from 1.0 m: speed', Math.sqrt(2 * 9.8), 4.43); eq('phone 0.20 kg: Δp', .2 * Math.sqrt(19.6), .885); eq('  tile 5 ms', M.avgForce(.8854, .005), 177); eq('  bed 100 ms', M.avgForce(.8854, .1), 8.85);
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

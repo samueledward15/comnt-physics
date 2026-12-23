@@ -30,6 +30,8 @@
     arrow(svg, g, [B[0] - t[0] * 3, B[1] - t[1] * 3], [B[0] + t[0] * 9, B[1] + t[1] * 9], color, w);
   }
 
+  Object.assign(K, { slider, tasker, lab });                                        // shared with mech-energy.js
+
   // ============ coins on a ruler ============
   K.MOUNT.ruler = function (n) {
     const VW = 560, VH = 190, O = [280, 104], S = 13;                                // px per cm; ruler −20 … 20 cm

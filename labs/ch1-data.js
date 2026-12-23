@@ -247,3 +247,46 @@
     { type: 'line', from: [-1.2, 3], to: [1.2, 3], color: 'ink', w: 7 }, { type: 'spring', from: [0, 3], to: [0, .7], color: '#FFFBF3' }, { type: 'box', from: [-.45, 0], to: [.45, .7], color: 'sky', o: .7 },
     { id: 'Fe', type: 'vec', from: [-.12, .35], v: [0, 1.35], color: 'yel', label: s('F', 'e') + '= kx', side: 1, off: -44 }, { id: 'W', type: 'vec', from: [.12, .35], v: [0, -1.35], color: 'cur', label: 'W = ?', side: -1, off: -36 }, { type: 'text', at: [2.3, 1.6], text: 'k = 200 N m⁻¹', color: 'ink' }, { type: 'text', at: [2.3, 1.1], text: 'x = 0.15 m', color: 'ink' }, { type: 'line', from: [-3, 0], to: [-3, 0] }, { type: 'line', from: [3.6, 0], to: [3.6, 0] }] };
 })();
+
+/* ---------- power (1-6), momentum and impulse (1-7) ---------- */
+(function () {
+  'use strict';
+  const M = window.ComntMech, D = window.MK.diagrams, pol = (r, a) => { const v = M.polar(r, a); return [v.x, v.y]; };
+  const s = (b, x) => `${b}<tspan dy="5" font-size="11">${x}</tspan><tspan dy="-5"> </tspan>`;
+  const ball = (p, c = '#FFFBF3', id) => ({ id, type: 'dot', at: p, color: c, r: 11 });
+
+  D['l16-crane'] = { aria: '500 kg platform raised 6.0 m at constant speed: F = mg', pad: .5, items: [
+    { type: 'line', from: [-2.6, 0], to: [2.6, 0], color: 'ink', w: 6 }, { type: 'line', from: [0, 2.6], to: [0, 4.6], color: '#FFFBF3', w: 2 }, { type: 'line', from: [-1, 4.6], to: [1, 4.6], color: 'ink', w: 6 },
+    { type: 'box', from: [-.75, 1.5], to: [.75, 2.6], color: 'sky', o: .7 }, { type: 'text', at: [0, 2.05], text: '500 kg', color: '#FFFBF3', size: 14 },
+    { id: 'F', type: 'vec', from: [-1.15, 1.6], v: [0, 1.5], color: 'yel', label: 'F = mg', side: -1, off: 36 }, { id: 'v', type: 'vec', from: [1.15, 1.6], v: [0, 1.1], color: 'mint', label: 'v', side: 1, off: 16 },
+    { id: 'h', type: 'dim', from: [2.2, 0], to: [2.2, 4], label: '6.0 m', color: 'cur', off: 12 }] };
+  D['l16-fv'] = { aria: 'Force and speed in the same direction: P = F v', pad: .5, items: [
+    { type: 'line', from: [-2.6, -.55], to: [4.4, -.55], color: 'ink', w: 4 }, { type: 'box', from: [-1, -.5], to: [1, .7], color: 'sky', o: .7 },
+    { type: 'vec', from: [1, .1], v: [2.2, 0], color: 'cur', label: 'F', side: 1, off: 16 }, { type: 'vec', from: [-.7, 1.15], v: [1.6, 0], color: 'mint', label: 'v', side: -1, off: 14 }, { type: 'text', at: [3, 1.3], text: 'P = F v', color: 'yel', size: 20 }] };
+
+  D['l17-p'] = { aria: 'Momentum has the same direction as velocity', pad: .5, items: [ball([0, 0], 'sky'),
+    { type: 'vec', from: [.3, 0], v: [1.8, 0], color: 'mint', label: 'v', side: -1, off: 14 }, { type: 'vec', from: [0, -.8], v: [3.4, 0], color: 'yel', label: 'p = mv', side: 1, off: 18 }, { type: 'line', from: [-.4, .5], to: [-.4, .5] }] };
+  const rect = (x, w, t, c, id) => ({ id, type: 'box', from: [x, 0], to: [x + w, t], color: c, o: .6 });
+  D['l17-area'] = { aria: 'Two force-time rectangles with equal areas: tall and narrow, low and wide', pad: .5, items: [
+    { type: 'vec', from: [0, 0], v: [7, 0], color: 'ink', w: 2.5 }, { type: 'vec', from: [0, 0], v: [0, 3.8], color: 'ink', w: 2.5 }, { type: 'text', at: [-.3, 3.6], text: 'F' }, { type: 'text', at: [6.9, -.35], text: 't' },
+    rect(.6, .75, 3.2, 'cur'), rect(2.4, 4, .6, 'mint'), { type: 'text', at: [1.75, 2.9], text: s('F', '1'), color: 'cur', size: 17 }, { type: 'text', at: [4.4, .95], text: s('F', '2'), color: 'mint', size: 17 },
+    { type: 'text', at: [.97, -.35], text: s('Δt', '1'), color: 'cur' }, { type: 'text', at: [4.4, -.35], text: s('Δt', '2'), color: 'mint' }, { type: 'text', at: [4.4, 2.3], text: 'J = F Δt', color: 'yel', size: 20 }] };
+  // p.43 (a) and (b): one line each, east = +
+  D['l17-ab'] = { aria: 'Caught: impulse 1.2 N s west. Hit straight back: impulse 2.4 N s west', pad: .5, items: [
+    { id: 'a', type: 'text', at: [-.4, 2.2], text: 'a', color: 'ink', size: 18 }, { id: 'a', type: 'vec', from: [0, 2.2], v: [2, 0], color: 'sky', label: s('p', 'i') + '= +1.2', side: -1, off: 18 }, { id: 'a', type: 'text', at: [3.6, 2.2], text: s('p', 'f') + '= 0', color: 'cur' }, { id: 'a', type: 'vec', from: [2, 1.65], v: [-2, 0], color: 'yel', label: 'J = −1.2', side: -1, off: 18 },
+    { id: 'b', type: 'text', at: [-.4, .4], text: 'b', color: 'ink', size: 18 }, { id: 'b', type: 'vec', from: [0, .4], v: [2, 0], color: 'sky', label: s('p', 'i') + '= +1.2', side: -1, off: 18 }, { id: 'b', type: 'vec', from: [4.8, .4], v: [-2, 0], color: 'cur', label: s('p', 'f') + '= −1.2', side: 1, off: 18 }, { id: 'b', type: 'vec', from: [4.4, -.2], v: [-4, 0], color: 'yel', label: 'J = −2.4', side: -1, off: 18 }, { type: 'line', from: [-1.2, 0], to: [-1.2, 0] }, { type: 'line', from: [6.6, 0], to: [6.6, 0] }] };
+  /** p_i along +x, p_f at `a`: J = p_f + (−p_i) */
+  function kick(a, o = {}) {
+    const R = 2.6, f = pol(R, a), j = [f[0] - R, f[1]], dj = Math.atan2(j[1], j[0]) * M.DEG;
+    return [{ type: 'line', from: [-R - .3, 0], to: [o.x || 2.6, 0], dash: true }, { id: 'pi', type: 'vec', from: [-R, 0], v: [R - .1, 0], color: 'sky', label: s('p', 'i'), side: 1, off: 18, at: .45 },
+      { id: 'pf', type: 'vec', from: [0, 0], v: f, color: 'cur', label: s('p', 'f'), side: 1, off: 18, at: .7 }, { id: 'mpi', type: 'vec', from: f, v: [-R, 0], color: 'sky', dash: true, w: 3, label: '−' + s('p', 'i'), side: -1, off: -14 },
+      { id: 'J', type: 'vec', from: [0, 0], v: j, color: 'yel', label: 'J', side: -1, off: 18, at: .6, w: 5 }].concat(o.extra ? o.extra(dj) : []);
+  }
+  D['l17-c'] = { aria: 'East to north at the same speed: the impulse points north-west', pad: .45, items: kick(90, { extra: d => [{ id: 'th', type: 'angle', at: [0, 0], a1: d, a2: 180, label: '45°', r: .8, lr: 20 }] }) };
+  D['l17-60'] = { aria: 'Ball returns at 60 degrees above the horizontal', pad: .45, items: kick(120, { extra: () => [{ id: 'th', type: 'angle', at: [0, 0], a1: 0, a2: 120, label: '120°', r: .6, lr: 20 }] }) };
+  D['l17-120'] = { aria: 'Ball turns through 120 degrees', pad: .5, items: [{ type: 'line', from: [-2.6, 0], to: [2, 0], dash: true }, { type: 'vec', from: [-2.4, 0], v: [2.2, 0], color: 'sky', label: '10 m s⁻¹', side: 1, off: 18 }, { type: 'vec', from: [0, 0], v: pol(2.4, 120), color: 'cur', label: '10 m s⁻¹', side: 1, off: 40 }, { type: 'angle', at: [0, 0], a1: 0, a2: 120, label: '120°', r: .7, lr: 22 }, ball([0, 0])] };
+  D['l17-push'] = { aria: '4.0 kg block moving at 2.0 m/s pushed by 5.0 N for 2.0 s', pad: .5, items: [
+    { type: 'line', from: [-1.4, -.6], to: [6.4, -.6], color: 'ink', w: 4 }, { type: 'box', from: [-1, -.55], to: [.8, .6], color: 'sky', o: .7 }, { type: 'text', at: [-.1, .02], text: '4.0 kg', color: '#FFFBF3', size: 14 },
+    { id: 'v', type: 'vec', from: [-.8, 1], v: [1.4, 0], color: 'mint', label: '2.0 m s⁻¹', side: -1, off: 16 }, { id: 'F', type: 'vec', from: [.8, 0], v: [2.2, 0], color: 'cur', label: '5.0 N', side: -1, off: 16 },
+    { type: 'box', from: [4.2, -.55], to: [6, .6], color: 'sky', o: .25 }, { id: 'vf', type: 'vec', from: [4, 1], v: [2.2, 0], color: 'yel', label: s('v', 'f') + '= ?', side: -1, off: 16 }] };
+})();

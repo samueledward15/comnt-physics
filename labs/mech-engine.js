@@ -81,6 +81,16 @@
     return { T1, T2, v1: polar(T1, 180 - a1), v2: polar(T2, a2) };
   }
 
+  // ---------- 1-6 · power and efficiency ----------
+  /** lifting mass m (kg) through h (m) in t (s) at constant speed: work, force, speed and power two ways */
+  function lift({ m, h, t, g = G }) { const F = m * g, W = F * h, v = h / t; return { F, W, v, P: W / t, Pfv: F * v }; }
+  const efficiency = (useful, total) => useful / total;
+
+  // ---------- 1-7 · momentum and impulse ----------
+  /** J = Δp = m(vf − vi), vectors in m/s; J.x, J.y in N s */
+  function impulse(m, vi, vf) { const p1 = scale(vi, m), p2 = scale(vf, m), J = sub(p2, p1); return { p1, p2, J, mag: mag(J), dir: mag(J) < 1e-9 ? null : angle(J) }; }
+  const avgForce = (J, dt) => J / dt;
+
   // ---------- number formatting for read-outs ----------
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
@@ -90,6 +100,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);
