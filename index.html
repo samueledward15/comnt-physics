@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=2">
   <link rel="stylesheet" href="comnt/comnt-lang.css?v=3">
-  <link rel="stylesheet" href="labs/mech-kit.css?v=6">
+  <link rel="stylesheet" href="labs/mech-kit.css?v=7">
 </head>
 <body data-kit="physics">
 
@@ -2237,8 +2237,516 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l110" data-num="1-10" data-title="الحركة الدائرية المنتظمة والقوة المركزية" data-soon></article>
-    <article class="cl-unit" data-id="l111" data-num="1-11" data-title="الحركة الدائرية: الأفقية والرأسية" data-soon></article>
+    <!-- ===================== LESSON 1-10 · book p.59–64 ===================== -->
+    <article class="cl-unit" data-id="l110" data-num="1-10" data-title="الحركة الدائرية المنتظمة والقوة المركزية"
+             data-teaser="الخيط اتقطع والكورة بتلف: هتروح فين؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-10</span>
+        <h1>الحركة الدائرية والقوة المركزية</h1>
+        <div class="cl-mint ar" data-pose="wave">اربط كورة صغيرة في خيط ولفّها فوق راسك. الخيط مشدود وإيدك حاسة بيه. وفجأة... الخيط اتقطع!</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">في اللحظة دي، الكورة هتطير في أنهي اتجاه؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">حدد مكان الكورة في دماغك وارسم السهم قبل ما تكمل.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تحسب <span class="cl-term" data-ar="الزمن الدوري" data-en="period"></span> و<span class="cl-term" data-ar="التردد" data-en="frequency"></span> و<span class="cl-term" data-ar="السرعة الزاوية" data-en="angular speed"></span> والسرعة الخطية.</li>
+          <li class="ar">تحسب <span class="cl-term" data-ar="العجلة المركزية" data-en="centripetal acceleration"></span>، وتقول مين القوة اللي عاملاها.</li>
+          <li class="ar">تفسّر ليه مفيش «قوة طاردة» بتزقّ الجسم لبرّه.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">تدور كرة مربوطة بخيط في دائرة أفقية. إذا قُطع الخيط، فإن الكرة تتحرك:</span><span class="ex-en">A ball on a string moves in a horizontal circle. If the string is cut, the ball moves:</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">إلى الخارج على امتداد الخيط</span><span class="ex-en">outwards along the line of the string</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">في خط مستقيم على مماس الدائرة</span><span class="ex-en">in a straight line along the tangent</span></button>
+            <button class="cl-opt"><span class="ex-ar">في مسار منحنٍ يتسع تدريجيًا</span><span class="ex-en">in a curve that slowly widens</span></button>
+          </div>
+          <div class="cl-why ar">أول ما الخيط يتقطع مفيش قوة بتغيّر اتجاهها، فبتكمل في خط مستقيم بنفس السرعة اللي كانت ماشية بيها <b>في اللحظة دي</b>، يعني على المماس.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل الكورة والخيط">
+        <h2>معمل الكورة والخيط</h2>
+        <p class="ar">منظر من فوق. <b style="color:#7FE0A8">v</b> هي السرعة و<b style="color:#FF8A7A">F</b> شد الخيط. غيّر الأرقام، وبعدين قُص الخيط!</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Ball and String Lab</div>
+          <div data-mk="spin"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="لغة اللفّ: T وf وω وv">
+        <h2>أربع كميات بيوصفوا اللفّ</h2>
+        <div data-mk="diagram" data-d="l110-theta"></div>
+        <ul class="cl-goals">
+          <li class="ar"><b>الزمن الدوري</b> <span class="en">T</span>: زمن اللفة الواحدة، بالثانية.</li>
+          <li class="ar"><b>التردد</b> <span class="en">f = 1 / T</span>: عدد اللفات في الثانية، بالهرتز <span class="en">Hz</span>.</li>
+          <li class="ar"><b>السرعة الزاوية</b> <span class="en">ω = 2π / T</span>: الزاوية في الثانية، بـ <span class="en">rad s⁻¹</span>.</li>
+          <li class="ar"><b>السرعة الخطية</b> <span class="en">v = ω r = 2π r / T</span>.</li>
+        </ul>
+        <div class="cl-check ar">في كتاب الوزارة (ص 62، صندوق المعادلات) مكتوب <span class="en">ω = v / t</span>. ده خطأ مطبعي، والصح <span class="en">ω = θ / t</span>.</div>
+      </section>
+
+      <section data-step="concept" data-title="سرعتها ثابتة وبتتسارع!">
+        <h2>سرعتها ثابتة... وبتتسارع!</h2>
+        <div data-mk="diagram" data-d="l110-va"></div>
+        <p class="ar">المقدار ثابت، بس <b>الاتجاه بيتغير كل لحظة</b>. والتغيّر ده لوحده عجلة، ودايمًا ناحية <b>المركز</b>:</p>
+        <div class="cl-formula"><span class="cl-math">a<sub>c</sub> = v² / r = ω² r</span></div>
+      </section>
+
+      <section data-step="concept" data-title="القوة المركزية وظيفة">
+        <h2>القوة المركزية: وظيفة مش قوة جديدة</h2>
+        <div class="cl-formula"><span class="cl-math">F<sub>c</sub> = m v² / r = m ω² r</span><small class="ar">هي قانون نيوتن الثاني نفسه، بس ناحية المركز</small></div>
+        <p class="ar">«المركزية» دي <b>وظيفة</b>، ولازم قوة حقيقية تقوم بيها. مين الموظف في كل موقف؟</p>
+        <div data-mk="provide"></div>
+      </section>
+
+      <section data-step="explore" data-title="تجربة الحلقات المعدنية">
+        <h2>تجربة الكتاب: الحلقات المعدنية</h2>
+        <p class="ar">(ص 60) الوزن المتعلّق تحت هو اللي بيشد السدادة ناحية المركز. زوّد الحلقات وشوف.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Washers Lab</div>
+          <div data-mk="stopper"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: كورة في زنبرك">
+        <h2>مثال محلول 1 · <span class="cl-muted" style="font-size:.6em">ص 62</span></h2>
+        <p><span class="ex-ar">كرة كتلتها <b>0.50 kg</b> مربوطة بنابض طوله الطبيعي <b>0.15 m</b> وثابته <b>20 N m⁻¹</b>، وتدور على سطح أفقي أملس فيصبح طوله <b>0.25 m</b>. أوجد القوة المرنة والسرعة والعجلة المركزية.</span><span class="ex-en">A <b>0.50 kg</b> ball on a spring of natural length <b>0.15 m</b> and constant <b>20 N m⁻¹</b> circles on a smooth horizontal surface, stretching it to <b>0.25 m</b>. Find the spring force, the speed and the centripetal acceleration.</span></p>
+        <div data-mk="diagram" data-d="l110-spring"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الاستطالة" data-hl="x"><span class="cl-math">x = 0.25 − 0.15 = 0.10 m</span></li>
+          <li data-label="القوة" data-hl="F,x"><span class="cl-math">F = kx = 20 × 0.10 = </span><span class="cl-answer">2.0 N</span></li>
+          <li data-label="السرعة" data-hl="F,v"><span class="cl-math">0.50 v² / 0.25 = 2.0 → v = </span><span class="cl-answer">1.0 m s⁻¹</span></li>
+          <li data-label="العجلة" data-hl="F"><span class="cl-math">a<sub>c</sub> = 1.0² / 0.25 = </span><span class="cl-answer">4.0 m s⁻²</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: 20 لفة في 5 ثواني">
+        <h2>مثال محلول 2 · <span class="cl-muted" style="font-size:.6em">ص 63</span></h2>
+        <p><span class="ex-ar">يُتم جسم في حركة دائرية منتظمة <b>20</b> دورة خلال <b>5.0 s</b> على دائرة نصف قطرها <b>0.20 m</b>. أوجد الزمن الدوري والتردد والسرعة الزاوية والسرعة الخطية.</span><span class="ex-en">A body in uniform circular motion completes <b>20</b> revolutions in <b>5.0 s</b> on a circle of radius <b>0.20 m</b>. Find the period, frequency, angular speed and linear speed.</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الدوري"><span class="cl-math">T = 5.0 / 20 = </span><span class="cl-answer">0.25 s</span></li>
+          <li data-label="التردد"><span class="cl-math">f = 1 / 0.25 = </span><span class="cl-answer">4.0 Hz</span></li>
+          <li data-label="الزاوية"><span class="cl-math">ω = 2π / 0.25 = 8π = </span><span class="cl-answer">25 rad s⁻¹</span></li>
+          <li data-label="الخطية"><span class="cl-math">v = ω r = 25.1 × 0.20 = </span><span class="cl-answer">5.0 m s⁻¹</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: من ω للقوة">
+        <h2>مثال محلول 3 · <span class="cl-muted" style="font-size:.6em">ص 64 (أ)</span></h2>
+        <p><span class="ex-ar">كرة كتلتها <b>0.50 kg</b> مربوطة بخيط طوله <b>2.0 m</b> وتدور على سطح أفقي أملس بسرعة زاوية <b>3.0 rad s⁻¹</b>. أوجد (i) سرعتها، (ii) عجلتها، (iii) القوة اللازمة.</span><span class="ex-en">A <b>0.50 kg</b> ball on a <b>2.0 m</b> string circles on a smooth horizontal surface at <b>3.0 rad s⁻¹</b>. Find (i) its speed, (ii) its acceleration, (iii) the force needed.</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="السرعة"><span class="cl-math">v = ω r = 3.0 × 2.0 = </span><span class="cl-answer">6.0 m s⁻¹</span></li>
+          <li data-label="العجلة"><span class="cl-math">a<sub>c</sub> = ω² r = 9.0 × 2.0 = </span><span class="cl-answer">18 m s⁻²</span></li>
+          <li data-label="القوة"><span class="cl-math">F = m a<sub>c</sub> = 0.50 × 18 = </span><span class="cl-answer">9.0 N</span></li>
+          <li data-label="مين القوة؟"><span class="ar">شد الخيط، ناحية المركز.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: الاتجاه عند P">
+        <h2>مثال محلول 4 · <span class="cl-muted" style="font-size:.6em">ص 64 (ب)</span></h2>
+        <p><span class="ex-ar">يدور جسم كتلته <b>3.0 kg</b> في دائرة نصف قطرها <b>2.0 m</b> بسرعة ثابتة ويتم دورة كاملة خلال <b>4.0 s</b>. باعتبار <b>π = 3.14</b> أوجد ω وv والعجلة والقوة، واذكر اتجاه العجلة عند P.</span><span class="ex-en">A <b>3.0 kg</b> body moves in a circle of radius <b>2.0 m</b> at constant speed, one revolution every <b>4.0 s</b>. Find ω, v, the acceleration and the force, and state the direction of the acceleration at P. (<b>π = 3.14</b>)</span></p>
+        <div data-mk="diagram" data-d="l110-abcd"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="ω وv"><span class="cl-math">ω = 6.28 / 4.0 = 1.57 , v = 1.57 × 2.0 = 3.14</span></li>
+          <li data-label="العجلة"><span class="cl-math">a<sub>c</sub> = 3.14² / 2.0 = </span><span class="cl-answer">4.9 m s⁻²</span> <span class="ar">ناحية <b>D</b> (المركز)</span></li>
+          <li data-label="القوة"><span class="cl-math">F = 3.0 × 4.93 = </span><span class="cl-answer">15 N</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 63</span></h2>
+        <p><span class="ex-ar"><b>1)</b> يُتم جسم <b>10</b> دورات خلال <b>2.0 s</b> على دائرة نصف قطرها <b>0.40 m</b>. أوجد T وω وv.</span><span class="ex-en"><b>1)</b> A body completes <b>10</b> revolutions in <b>2.0 s</b> on a circle of radius <b>0.40 m</b>. Find T, ω and v.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary><p><span class="cl-math">T = <b>0.20 s</b> , ω = 10π = <b>31 rad s⁻¹</b><br>v = 31.4 × 0.40 = <b>13 m s⁻¹</b></span></p></details>
+        <p style="margin-top:10px"><span class="ex-ar"><b>2)</b> كرة كتلتها <b>8.0 × 10⁻² kg</b> في نابض طوله الطبيعي <b>0.13 m</b> وثابته <b>60 N m⁻¹</b>. عند دورانها يصبح طوله <b>0.15 m</b>. أوجد القوة المرنة والسرعة والسرعة الزاوية.</span><span class="ex-en"><b>2)</b> A ball of mass <b>8.0 × 10⁻² kg</b> is on a spring of natural length <b>0.13 m</b> and constant <b>60 N m⁻¹</b>. When it circles, the length is <b>0.15 m</b>. Find the spring force, the speed and the angular speed.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary><p><span class="cl-math">F = 60 × 0.02 = <b>1.2 N</b></span></p><p><span class="cl-math">v² = F r / m = 1.2 × 0.15 / 0.080 → v = <b>1.5 m s⁻¹</b></span></p><p><span class="cl-math">ω = v / r = 1.5 / 0.15 = <b>10 rad s⁻¹</b></span></p></details>
+      </section>
+
+      <section data-step="irl" data-title="الغسالة وهي بتعصر">
+        <h2>في حياتك · الغسالة بتعصر إزاي؟</h2>
+        <p class="ar">الحلة بتلفّ بسرعة. جدارها <b>بيزقّ الهدوم ناحية المركز</b>، فالهدوم بتلفّ معاها. إنما الماية اللي قدّام خرم، مفيش جدار يزقّها!</p>
+        <div class="cl-check ar">فبتكمل على <b>المماس</b> وتخرج من الخرم. يعني محدش طرد الماية: اللي حصل إن محدش <b>لفّها</b>.</div>
+        <p class="ar">نفس الحكاية في العربية وهي بتلفّ: إنت مش بتتزقّ لبرّه، إنت عايز تكمل مستقيم والباب هو اللي بيلفّك.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">سنة <b>1659</b>، كريستيان هويغنس استنتج العلاقة <span class="en">m v² / r</span> <b>بالهندسة بس</b>، وده قبل قوانين نيوتن بحوالي 28 سنة! كان يقدر يحسب القوة، بس ما كانش يعرف مين اللي بيشد الكواكب. الإجابة دي جابها نيوتن بعدين: <b>الجاذبية</b>.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="-FtRStoPEeQ" data-title="القوة المركزية والتسارع - منصة مدرسة"></div><figcaption class="ar">عربي · منصة مدرسة المجانية: القوة المركزية والعجلة (8 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="bpFK2VCRHUs" data-title="Uniform Circular Motion: Crash Course Physics #7"></div><figcaption class="ar">إنجليزي · الحركة الدائرية من Crash Course، وليه «الطاردة» مش حقيقية (10 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="SQX22VVmRPs" data-title="What Is a Centripetal Force?"></div><figcaption class="ar">إنجليزي · يعني إيه قوة مركزية؟ بمسائل (11 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان · «القوة الطاردة المركزية»</h2>
+        <div data-mk="diagram" data-d="l110-cut"></div>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«في قوة بتزقّ الكورة لبرّه، ولما الخيط يتقطع بتطير لبرّه.»</div>
+          <div class="ar"><b>✓ الصح</b>على الكورة قوة واحدة ناحية المركز (<strong>جوّه</strong>). الشد اللي إيدك حاسة بيه هو الخيط بيشد <strong>إيدك</strong>، مش الكورة.</div>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: ثابتة يعني مفيش عجلة">
+        <h2>فخ امتحان · «سرعتها ثابتة يبقى مفيش عجلة»</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>المقدار ثابت، يبقى العجلة صفر والقوة صفر والجسم متزن.</div>
+          <div class="ar"><b>✓ الصح</b><strong>الاتجاه</strong> بيتغير، يبقى في عجلة وقوة محصلة ناحية المركز. الجسم <strong>مش متزن</strong>.</div>
+        </div>
+        <div class="cl-trapbox ar">وسؤال بييجي كتير: القوة دي بتبذل شغل قد إيه؟ <b>صفر</b>، لأنها عمودية على الحركة طول الوقت.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>الخيط اتقطع</b><span class="ar" style="display:block">الكورة بتمشي في خط مستقيم على مماس الدائرة عند نقطة القطع. الشد كان بيلفّها ناحية المركز، ولما اختفى مفيش حاجة بتغيّر اتجاهها.</span></div>
+        <ul class="cl-summary">
+          <li>f = 1 / T , ω = 2π / T</li>
+          <li>v = ω r = 2π r / T</li>
+          <li><span class="cl-math">a<sub>c</sub> = v² / r = ω² r</span></li>
+          <li><span class="cl-math">F<sub>c</sub> = m v² / r = m ω² r</span></li>
+          <li class="ar">السرعة على المماس، والعجلة والقوة للمركز</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 64 (جـ)</span></h2>
+        <p><span class="ex-ar">كرة كتلتها <b>0.50 kg</b> مربوطة بنابض طوله الطبيعي <b>0.10 m</b> وثابته <b>30 N m⁻¹</b>، وتدور على سطح أفقي أملس بسرعة زاوية <b>6.0 rad s⁻¹</b>. أوجد استطالة النابض.</span><span class="ex-en">A <b>0.50 kg</b> ball on a spring of natural length <b>0.10 m</b> and constant <b>30 N m⁻¹</b> circles on a smooth horizontal surface at <b>6.0 rad s⁻¹</b>. Find the extension of the spring.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p class="ar">الفخ هنا: نصف القطر مش <span class="en">0.10</span>! الزنبرك استطال، فـ <span class="en">r = 0.10 + x</span>.</p>
+          <p><span class="cl-math">k x = m ω² r<br>30 x = 0.50 × 36 × (0.10 + x)</span></p>
+          <p><span class="cl-math">30 x = 1.8 + 18 x → 12 x = 1.8</span></p>
+          <p><span class="cl-math">x = <b>0.15 m</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">تتحرك كرة في دائرة نصف قطرها <b>0.20 m</b> بزمن دوري <b>0.50 s</b>. سرعتها الخطية:</span><span class="ex-en">A ball moves in a circle of radius <b>0.20 m</b> with period <b>0.50 s</b>. Its linear speed is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0.40 m s⁻¹</button><button class="cl-opt" data-right>2.5 m s⁻¹</button><button class="cl-opt">12.6 m s⁻¹</button><button class="cl-opt">0.63 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">2π × 0.20 / 0.50 = 2.5</span>. الـ 12.6 دي ω، والـ 0.40 نسيت <span class="en">2π</span>.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في الحركة الدائرية المنتظمة، اتجاه العجلة:</span><span class="ex-en">In uniform circular motion the acceleration is directed:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">على المماس</span><span class="ex-en">along the tangent</span></button><button class="cl-opt"><span class="ex-ar">بعيدًا عن المركز</span><span class="ex-en">away from the centre</span></button><button class="cl-opt" data-right><span class="ex-ar">نحو المركز</span><span class="ex-en">towards the centre</span></button><button class="cl-opt"><span class="ex-ar">لا توجد عجلة</span><span class="ex-en">there is no acceleration</span></button></div>
+            <div class="cl-why ar">السرعة على المماس، والعجلة عمودية عليها ناحية المركز.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">كرة مربوطة بخيط طوله <b>2.0 m</b> وتدور بسرعة زاوية <b>3.0 rad s⁻¹</b>. عجلتها المركزية:</span><span class="ex-en">A ball on a <b>2.0 m</b> string moves at <b>3.0 rad s⁻¹</b>. Its centripetal acceleration is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">6.0 m s⁻²</button><button class="cl-opt" data-right>18 m s⁻²</button><button class="cl-opt">4.5 m s⁻²</button><button class="cl-opt">12 m s⁻²</button></div>
+            <div class="cl-why ar"><span class="en">ω² r = 9.0 × 2.0 = 18</span>. الـ 6.0 نسيت التربيع، والـ 4.5 قسمت بدل ما تضرب.</div>
+          </div>
+          <div class="cl-q" data-hint="السرعة متربّعة في القانون.">
+            <p><span class="ex-ar">إذا تضاعفت سرعة جسم في الدائرة نفسها، فإن القوة المركزية اللازمة:</span><span class="ex-en">If the speed of a body on the same circle doubles, the centripetal force needed:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">تتضاعف</span><span class="ex-en">doubles</span></button><button class="cl-opt" data-right><span class="ex-ar">تصبح أربعة أمثالها</span><span class="ex-en">becomes four times larger</span></button><button class="cl-opt"><span class="ex-ar">تقل إلى النصف</span><span class="ex-en">halves</span></button><button class="cl-opt"><span class="ex-ar">لا تتغير</span><span class="ex-en">does not change</span></button></div>
+            <div class="cl-why ar"><span class="en">F = m v² / r</span>: ضعف v يعني <span class="en">2² = 4</span> أضعاف القوة.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">جسم زمنه الدوري <b>0.20 s</b>. تردده:</span><span class="ex-en">A body has a period of <b>0.20 s</b>. Its frequency is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0.20 Hz</button><button class="cl-opt">2.0 Hz</button><button class="cl-opt" data-right>5.0 Hz</button><button class="cl-opt">31 Hz</button></div>
+            <div class="cl-why ar"><span class="en">1 / 0.20 = 5.0</span> لفات في الثانية. الـ 31 دي ω.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">القوة المركزية على سيارة تدور في منعطف أفقي هي:</span><span class="ex-en">The centripetal force on a car going round a flat bend is provided by:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">وزن السيارة</span><span class="ex-en">the weight of the car</span></button><button class="cl-opt" data-right><span class="ex-ar">الاحتكاك بين الإطارات والطريق</span><span class="ex-en">friction between the tyres and the road</span></button><button class="cl-opt"><span class="ex-ar">قوة المحرك</span><span class="ex-en">the force of the engine</span></button></div>
+            <div class="cl-why ar">عشان كده العربية بتزحلق في الملف لو الأرض مبلولة: الاحتكاك قلّ.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">الشغل الذي تبذله القوة المركزية على جسم في حركة دائرية منتظمة يساوي صفرًا لأنها:</span><span class="ex-en">The centripetal force does no work on a body in uniform circular motion because it is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">صغيرة جدًا</span><span class="ex-en">very small</span></button><button class="cl-opt" data-right><span class="ex-ar">عمودية على اتجاه الحركة دائمًا</span><span class="ex-en">always perpendicular to the motion</span></button><button class="cl-opt"><span class="ex-ar">ثابتة الاتجاه</span><span class="ex-en">constant in direction</span></button></div>
+            <div class="cl-why ar"><span class="en">cos 90° = 0</span>. وعشان كده مقدار السرعة بيفضل ثابت.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في تجربة السدادة، عند زيادة عدد الحلقات المعدنية مع ثبات نصف القطر، فإن سرعة السدادة اللازمة:</span><span class="ex-en">In the rubber-stopper experiment, adding washers at the same radius makes the required speed of the stopper:</span></p>
+            <div class="cl-opts"><button class="cl-opt" data-right><span class="ex-ar">تزداد</span><span class="ex-en">increase</span></button><button class="cl-opt"><span class="ex-ar">تقل</span><span class="ex-en">decrease</span></button><button class="cl-opt"><span class="ex-ar">لا تتغير</span><span class="ex-en">stay the same</span></button></div>
+            <div class="cl-why ar">القوة زادت و<span class="en">v = √(F r / m)</span>، فالسرعة لازم تزيد.</div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <!-- ===================== LESSON 1-11 · book p.65–71 ===================== -->
+    <article class="cl-unit" data-id="l111" data-num="1-11" data-title="الحركة الدائرية: الأفقية والرأسية"
+             data-teaser="الدلو مقلوب فوق راسك والماية مش بتقع!">
+
+      <section data-step="hook">
+        <span class="cl-num">1-11</span>
+        <h1>الدائرة الأفقية والرأسية</h1>
+        <div class="cl-mint ar" data-pose="wow">دلو فيه ماية مربوط بحبل، ولفّيته بسرعة في دايرة رأسية. فوق راسك الدلو <b>مقلوب خالص</b>... ولا نقطة وقعت!</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">ليه الماية بتفضل جوه الدلو وهو مقلوب عند أعلى نقطة؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">ولو لفّيته أبطأ، إمتى تتغرّق؟</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تحسب <span class="cl-term" data-ar="الشد" data-en="tension"></span> في الخيط عند القمة والجنب والقاع.</li>
+          <li class="ar">تحسب <span class="cl-term" data-ar="أقل سرعة" data-en="minimum speed"></span> عند القمة من غير ما الخيط يرتخي.</li>
+          <li class="ar">تحلل <span class="cl-term" data-ar="البندول المخروطي" data-en="conical pendulum"></span> والكورة اللي بتلفّ جوه وعاء مخروطي.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">تدور كرة مربوطة بخيط في دائرة <b>رأسية</b>. أين يكون الشد في الخيط أكبر ما يمكن؟</span><span class="ex-en">A ball on a string moves in a <b>vertical</b> circle. Where is the tension greatest?</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">عند القمة</span><span class="ex-en">at the top</span></button>
+            <button class="cl-opt"><span class="ex-ar">عند الجانب</span><span class="ex-en">at the side</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">عند القاع</span><span class="ex-en">at the bottom</span></button>
+          </div>
+          <div class="cl-why ar">تحت، الخيط عليه شغلانتين: يشيل الوزن <b>و</b>يلفّ الكورة، وهي هناك أسرع ما يمكن. فوق، الوزن نفسه <b>بيساعد</b> الخيط.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل الدلو">
+        <h2>معمل الدلو</h2>
+        <p class="ar">حدد السرعة عند القمة، وحرّك الدلو على الدايرة. قارن عمود <b style="color:#EFD349">الشد T</b> بعمود <b style="color:#FFA94D">الوزن mg</b>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Bucket Lab</div>
+          <div data-mk="bucket"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="القمة والجنب والقاع">
+        <h2>نفس القانون في 3 أماكن</h2>
+        <div data-mk="diagram" data-d="l111-three"></div>
+        <p class="ar">القاعدة واحدة: <b>اللي ناحية المركز ناقص اللي عكسه</b> = <span class="en">m v² / r</span></p>
+        <table class="cl-table">
+          <tr><th class="ar">المكان</th><th class="ar">المعادلة</th><th class="ar">الشد</th></tr>
+          <tr><td class="ar">القمة</td><td><span class="en">T + mg = m v² / r</span></td><td><span class="en">m v² / r − mg</span></td></tr>
+          <tr><td class="ar">الجنب</td><td><span class="en">T = m v² / r</span></td><td><span class="en">m v² / r</span></td></tr>
+          <tr><td class="ar">القاع</td><td><span class="en">T − mg = m v² / r</span></td><td><span class="en">m v² / r + mg</span></td></tr>
+        </table>
+        <div class="cl-check ar">الـ v هنا هي السرعة <b>في المكان ده بالذات</b>. دي مش حركة منتظمة: أسرع تحت وأبطأ فوق.</div>
+      </section>
+
+      <section data-step="concept" data-title="أقل سرعة عند القمة">
+        <h2>أقل سرعة عشان تعدّي القمة</h2>
+        <p class="ar">الخيط بيشد بس، عمره ما بيزقّ. فأقل شد ممكن هو <b>صفر</b>، وساعتها الوزن لوحده هو القوة المركزية:</p>
+        <div class="cl-formula"><span class="cl-math">mg = m v² / r &nbsp;→&nbsp; v<sub>min</sub> = √(g r)</span><small class="ar">الكتلة راحت! مش فارقة الدلو مليان ولا فاضي</small></div>
+        <ul class="cl-goals">
+          <li class="ar"><b>أسرع</b> منها: الوزن مش كفاية، فالخيط بيكمّل.</li>
+          <li class="ar"><b>قدها</b> بالظبط: الشد صفر، والوزن كافي لوحده.</li>
+          <li class="ar"><b>أبطأ</b> منها: الوزن أكبر من المطلوب، فالماية بتسيب الدايرة وتقع.</li>
+        </ul>
+      </section>
+
+      <section data-step="example" data-title="مثال: الشد عند القاع">
+        <h2>مثال محلول 1 · <span class="cl-muted" style="font-size:.6em">ص 71 (سؤال امتحان)</span></h2>
+        <p><span class="ex-ar">كرة كتلتها <b>0.50 kg</b> مربوطة بخيط وتتحرك في دائرة رأسية نصف قطرها <b>0.80 m</b>. عند أدنى نقطة تكون سرعتها <b>4.0 m s⁻¹</b>. أوجد الشد عندها.</span><span class="ex-en">A <b>0.50 kg</b> ball on a string moves in a vertical circle of radius <b>0.80 m</b>. At the lowest point its speed is <b>4.0 m s⁻¹</b>. Find the tension there.</span></p>
+        <div data-mk="diagram" data-d="l111-bot"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="القوى" data-hl="T,W"><span class="ar">المركز فوق، فالشد معاه والوزن عكسه:</span> <span class="cl-math">T − mg = m v² / r</span></li>
+          <li data-label="المركزية" data-hl="v"><span class="cl-math">m v² / r = 0.50 × 16 / 0.80 = 10 N</span></li>
+          <li data-label="الشد" data-hl="T,W"><span class="cl-math">T = 10 + 0.50 × 9.8 = </span><span class="cl-answer">14.9 N</span></li>
+          <li data-label="منطقي؟" data-hl="T,W"><span class="ar">حوالي 3 أضعاف الوزن (4.9 N). عشان كده الخيط غالبًا بيتقطع <b>تحت</b>.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: أقل سرعة للدلو">
+        <h2>مثال محلول 2 · <span class="cl-muted" style="font-size:.6em">تطبيق على ص 67</span></h2>
+        <p><span class="ex-ar">يدور دلو ماء في دائرة رأسية نصف قطرها <b>0.80 m</b>. (i) أوجد أقل سرعة عند القمة ليبقى الماء داخله. (ii) إذا كانت كتلة الدلو والماء <b>0.50 kg</b> وسرعته عند القمة <b>4.0 m s⁻¹</b>، فأوجد الشد.</span><span class="ex-en">A bucket of water moves in a vertical circle of radius <b>0.80 m</b>. (i) Find the minimum speed at the top that keeps the water in. (ii) If the bucket and water have mass <b>0.50 kg</b> and the speed at the top is <b>4.0 m s⁻¹</b>, find the tension.</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الأقل"><span class="cl-math">v<sub>min</sub> = √(9.8 × 0.80) = </span><span class="cl-answer">2.8 m s⁻¹</span></li>
+          <li data-label="القوى فوق"><span class="ar">الاتنين ناحية المركز (لتحت):</span> <span class="cl-math">T + mg = m v² / r</span></li>
+          <li data-label="الشد"><span class="cl-math">T = 10 − 4.9 = </span><span class="cl-answer">5.1 N</span></li>
+          <li data-label="قارن"><span class="ar">نفس السرعة ونفس الكورة: تحت <span class="en">14.9 N</span>، وفوق <span class="en">5.1 N</span>. الفرق <span class="en">2mg</span>.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="البندول المخروطي">
+        <h2>البندول المخروطي: دايرة أفقية بخيط مايل</h2>
+        <div data-mk="diagram" data-d="l111-cone"></div>
+        <p class="ar">الكورة بتلفّ في مستوى أفقي ومش بتطلع ولا تنزل. يبقى محور محور:</p>
+        <ul class="cl-goals">
+          <li class="ar"><b style="color:#7FE0A8">رأسي متزن:</b> <span class="en">T cos θ = mg</span></li>
+          <li class="ar"><b style="color:#FF8A7A">أفقي للمركز:</b> <span class="en">T sin θ = m v² / r</span></li>
+        </ul>
+        <div class="cl-formula"><span class="cl-math">tan θ = v² / (g r)</span><small class="ar">بقسمة التانية على الأولى، ونصف القطر <span class="en">r = ℓ sin θ</span></small></div>
+      </section>
+
+      <section data-step="explore" data-title="معمل البندول المخروطي">
+        <h2>معمل البندول المخروطي</h2>
+        <p class="ar">غيّر الزاوية والطول والكتلة. الرسمة الصغيرة بتوضح القوى: <b style="color:#EFD349">الشد</b> رأسيه بيشيل الوزن، وأفقيه هو <b style="color:#FF8A7A">القوة المركزية</b>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Conical Pendulum Lab</div>
+          <div data-mk="cone"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: شد وزمن البندول المخروطي">
+        <h2>مثال محلول 3 · <span class="cl-muted" style="font-size:.6em">ص 70</span></h2>
+        <p><span class="ex-ar">كرة كتلتها m معلقة بخيط طوله ℓ وتتحرك في دائرة أفقية بحيث يصنع الخيط زاوية θ مع الرأسي. أوجد (i) الشد، (ii) الزمن الدوري، بدلالة m وℓ وθ وg.</span><span class="ex-en">A ball of mass m on a string of length ℓ moves in a horizontal circle with the string at angle θ to the vertical. Find (i) the tension, (ii) the period, in terms of m, ℓ, θ and g.</span></p>
+        <div data-mk="diagram" data-d="l111-cone"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الشد" data-hl="y,W,T"><span class="cl-math">T cos θ = mg → T = </span><span class="cl-answer">mg / cos θ</span></li>
+          <li data-label="للمركز" data-hl="x,T"><span class="cl-math">mg tan θ = m ω² (ℓ sin θ)</span></li>
+          <li data-label="ω" data-hl="x,th"><span class="cl-math">ω² = g / (ℓ cos θ)</span></li>
+          <li data-label="الدوري"><span class="cl-math">2π / ω = </span><span class="cl-answer">2π √(ℓ cos θ / g)</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: كورة جوه وعاء مخروطي">
+        <h2>مثال محلول 4 · <span class="cl-muted" style="font-size:.6em">ص 69</span></h2>
+        <p><span class="ex-ar">تدور كرة كتلتها m أفقيًا على السطح الداخلي الأملس لوعاء مخروطي في دائرة نصف قطرها r. يصنع جانب المخروط زاوية θ مع <b>الأفقي</b>. أوجد السرعة والزمن الدوري.</span><span class="ex-en">A ball of mass m circles horizontally inside a smooth conical bowl on a circle of radius r. The side of the cone makes angle θ with the <b>horizontal</b>. Find the speed and the period.</span></p>
+        <div data-mk="diagram" data-d="l111-bowl"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="رأسي" data-hl="y,W,N"><span class="cl-math">N cos θ = mg</span></li>
+          <li data-label="للمركز" data-hl="x,N"><span class="cl-math">N sin θ = m v² / r</span></li>
+          <li data-label="اقسم" data-hl="x,y,th"><span class="cl-math">tan θ = v² / (g r) → v = </span><span class="cl-answer">√(g r tan θ)</span></li>
+          <li data-label="الدوري"><span class="cl-math">2π r / v = </span><span class="cl-answer">2π √(r / (g tan θ))</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 70</span></h2>
+        <p><span class="ex-ar">تُترك كرة من السكون عند P على ارتفاع h على منحدر أملس، ثم تصعد على مسار نصف دائري رأسي نصف قطره r. أوجد سرعتها عند أعلى نقطة B بدلالة g وh وr.</span><span class="ex-en">A ball is released from rest at P, a height h up a smooth ramp, then goes up a vertical half circle of radius r. Find its speed at the highest point B in terms of g, h and r.</span></p>
+        <div data-mk="diagram" data-d="l111-ramp"></div>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p class="ar">السطح أملس، فالطاقة الميكانيكية محفوظة. وارتفاع B هو <span class="en">2r</span>:</p>
+          <p><span class="cl-math">mgh = ½ m v² + mg (2r)</span></p>
+          <p><span class="cl-math">v = <b>√(2g (h − 2r))</b></span></p>
+          <p class="ar">زيادة: عشان توصل B من غير ما تسيب المسار لازم <span class="en">v² ≥ g r</span>، يعني <span class="en">h ≥ 2.5 r</span>.</p>
+        </details>
+      </section>
+
+      <section data-step="try" data-title="الكورة على الترابيزة">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 71 (ب)</span></h2>
+        <p><span class="ex-ar">الكرة نفسها المعلقة بخيط طوله ℓ يصنع θ مع الرأسي، لكنها تدور بسرعة زاوية ω وهي <b>ملامسة</b> لسطح أفقي أملس. أوجد (i) الشد T، (ii) رد فعل السطح N.</span><span class="ex-en">The same ball on a string of length ℓ at angle θ to the vertical now circles at angular speed ω while <b>touching</b> a smooth horizontal surface. Find (i) the tension T, (ii) the normal force N of the surface.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="ar">للمركز:</span> <span class="cl-math">T sin θ = m ω² (ℓ sin θ)<br>T = <b>m ω² ℓ</b></span></p>
+          <p><b>(ii)</b> <span class="ar">رأسي:</span> <span class="cl-math">T cos θ + N = mg<br>N = <b>mg − m ω² ℓ cos θ</b></span></p>
+          <p class="ar">كل ما تلفّ أسرع، N بتقل. ولما توصل صفر الكورة بتترفع عن السطح وتبقى بندول مخروطي عادي.</p>
+        </details>
+      </section>
+
+      <section data-step="irl" data-title="قطر الملاهي">
+        <h2>في حياتك · حلقة قطر الملاهي مش دايرة!</h2>
+        <p class="ar">لو الحلقة دايرة كاملة والعربية معدّية القمة بأقل سرعة، فعند القاع الكرسي هيزقّك بقوة حوالي <b>6 أضعاف وزنك</b>. خطر!</p>
+        <div class="cl-check ar">عشان كده الحلقة الحقيقية شكلها <b>نقطة ماية مقلوبة</b>: نصف قطر صغير فوق (محتاج سرعة أقل)، ونصف قطر كبير تحت (قوة أقل).</div>
+        <p class="ar">الاتنين من نفس المعادلات: <span class="en">v² = g r</span> فوق، و <span class="en">N = mg + m v² / r</span> تحت.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">سنة <b>1895</b> في كوني آيلاند بأمريكا، افتتحوا «فليب فلاب»: حلقة <b>دايرة صغيرة</b> كانت مثيرة، بس مش مريحة وخطيرة على الركاب. بعدها في <b>1901</b> جت «لوب ذا لوب» بحلقة بيضاوية أنعم. الفيزيا هي اللي غيّرت شكل الملاهي!</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="TIBcntHCxjQ" data-title="Minimum Speed for Water in a Bucket - Flipping Physics"></div><figcaption class="ar">إنجليزي · أقل سرعة للدلو، بتجربة حقيقية (6 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="QwfM4KRsoTk" data-title="Vertical Circular Motion - Water in a Container"></div><figcaption class="ar">إنجليزي · القوى على الماية في الدايرة الرأسية (6 دقايق)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان · الشد عند القاع = الوزن؟</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«الكورة تحت متعلّقة بالخيط، يبقى <span class="en">T = mg</span>.» دي صح بس لو <strong>ساكنة</strong>.</div>
+          <div class="ar"><b>✓ الصح</b>الكورة بتلفّ، فلازم محصلة ناحية المركز:<br><span class="en">T = m v² / r + mg</span></div>
+        </div>
+        <div class="cl-trapbox ar">الإشارات بتتقلب بين فوق وتحت. ما تحفظش: <b>ارسم القوى، وشوف مين ناحية المركز</b>.</div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: الزاوية مع مين؟">
+        <h2>فخ امتحان · الزاوية مع الأفقي ولا المحور؟</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>تحفظ <span class="en">v² = g r tan θ</span> وتستخدمها لأي وعاء مخروطي.</div>
+          <div class="ar"><b>✓ الصح</b>دي لو θ مع <strong>الأفقي</strong> (ص 69). في تمرين ص 71 الزاوية مع <strong>محور المخروط</strong>، فبتبقى <span class="en">v² = g r / tan θ</span>.</div>
+        </div>
+        <div class="cl-trapbox ar">وكمان في البندول المخروطي نصف القطر هو <span class="en">ℓ sin θ</span>، مش طول الخيط ℓ.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>الدلو المقلوب</b><span class="ar" style="display:block">فوق، المركز تحت الماية، والوزن بيشدها ناحيته. لو السرعة <span class="en">√(g r)</span> أو أكتر، الوزن كله بيُستهلك في إنه يلفّ الماية، فبتفضل على الدايرة جوه الدلو. أبطأ من كده بتقع.</span></div>
+        <ul class="cl-summary">
+          <li class="ar">القمة: <span class="en">T = m v² / r − mg</span></li>
+          <li class="ar">القاع: <span class="en">T = m v² / r + mg</span></li>
+          <li><span class="cl-math">v<sub>min</sub> = √(g r)</span> <span class="ar">ومالهاش دعوة بالكتلة</span></li>
+          <li class="ar">البندول المخروطي: <span class="en">tan θ = v² / (g r)</span></li>
+          <li class="ar">الدايرة الرأسية مش منتظمة: أسرع تحت</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 71 (جـ)</span></h2>
+        <p><span class="ex-ar">تدور كرة كتلتها m أفقيًا على ارتفاع h داخل وعاء مخروطي أملس. الزاوية بين <b>محور</b> المخروط وجانبه θ. أوجد (i) N بدلالة m وg وθ، (ii) v بدلالة g وh، (iii) الزمن الدوري.</span><span class="ex-en">A ball of mass m circles horizontally at height h inside a smooth cone. The angle between the <b>axis</b> and the side is θ. Find (i) N in terms of m, g and θ, (ii) v in terms of g and h, (iii) the period.</span></p>
+        <div data-mk="diagram" data-d="l111-bowl2"></div>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">N sin θ = mg → N = <b>mg / sin θ</b></span></p>
+          <p><b>(ii)</b> <span class="cl-math">N cos θ = m v² / r , r = h tan θ<br>v² = g r / tan θ = g h → v = <b>√(g h)</b></span></p>
+          <p><b>(iii)</b> <span class="cl-math">2π r / v = <b>2π tan θ √(h / g)</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">عند أعلى نقطة في دائرة رأسية، معادلة الحركة نحو المركز لكرة في خيط:</span><span class="ex-en">At the top of a vertical circle, the equation of motion towards the centre for a ball on a string is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">T − mg = m v² / r</button><button class="cl-opt" data-right>T + mg = m v² / r</button><button class="cl-opt">T = m v² / r</button><button class="cl-opt">T = mg</button></div>
+            <div class="cl-why ar">فوق، الشد والوزن الاتنين لتحت، يعني ناحية المركز.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">أقل سرعة عند القمة لدلو يدور في دائرة رأسية نصف قطرها <b>0.90 m</b>:</span><span class="ex-en">The minimum speed at the top for a bucket in a vertical circle of radius <b>0.90 m</b> is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">8.8 m s⁻¹</button><button class="cl-opt" data-right>3.0 m s⁻¹</button><button class="cl-opt">4.2 m s⁻¹</button><button class="cl-opt">3.3 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">√(9.8 × 0.90) = 2.97</span>. الـ 8.8 نسيت الجذر، والـ 4.2 ده <span class="en">√(2 g r)</span>.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">إذا تضاعفت كتلة الماء في الدلو، فإن أقل سرعة لازمة عند القمة:</span><span class="ex-en">If the mass of water in the bucket doubles, the minimum speed needed at the top:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">تتضاعف</span><span class="ex-en">doubles</span></button><button class="cl-opt" data-right><span class="ex-ar">لا تتغير</span><span class="ex-en">does not change</span></button><button class="cl-opt"><span class="ex-ar">تقل إلى النصف</span><span class="ex-en">halves</span></button></div>
+            <div class="cl-why ar">الكتلة بتتشطب من الطرفين.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">كرة كتلتها <b>0.50 kg</b> تمر بجانب دائرة رأسية (الخيط أفقي) نصف قطرها <b>0.80 m</b> بسرعة <b>4.0 m s⁻¹</b>. الشد:</span><span class="ex-en">A <b>0.50 kg</b> ball passes the side of a vertical circle (string horizontal) of radius <b>0.80 m</b> at <b>4.0 m s⁻¹</b>. The tension is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">5.1 N</button><button class="cl-opt" data-right>10 N</button><button class="cl-opt">14.9 N</button><button class="cl-opt">4.9 N</button></div>
+            <div class="cl-why ar">الوزن هنا عمودي على الخيط، فمالوش دعوة: <span class="en">T = 0.50 × 16 / 0.80 = 10 N</span>.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في البندول المخروطي، القوة المركزية هي:</span><span class="ex-en">In a conical pendulum the centripetal force is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">T cos θ</button><button class="cl-opt" data-right>T sin θ</button><button class="cl-opt">mg</button><button class="cl-opt">T</button></div>
+            <div class="cl-why ar">المركبة الأفقية للشد (θ مع الرأسي). الـ <span class="en">T cos θ</span> بتشيل الوزن.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">بندول مخروطي يصنع خيطه <b>60°</b> مع الرأسي. الشد في الخيط يساوي:</span><span class="ex-en">The string of a conical pendulum makes <b>60°</b> with the vertical. The tension equals:</span></p>
+            <div class="cl-opts"><button class="cl-opt">0.5 mg</button><button class="cl-opt">mg</button><button class="cl-opt">1.2 mg</button><button class="cl-opt" data-right>2 mg</button></div>
+            <div class="cl-why ar"><span class="en">T = mg / cos 60° = 2 mg</span>. الـ 1.2 استخدمت sin.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">لا تُعد الحركة في دائرة رأسية بخيط حركة دائرية منتظمة لأن:</span><span class="ex-en">Motion in a vertical circle on a string is not uniform circular motion because:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">نصف القطر يتغير</span><span class="ex-en">the radius changes</span></button><button class="cl-opt" data-right><span class="ex-ar">مقدار السرعة يتغير</span><span class="ex-en">the speed changes</span></button><button class="cl-opt"><span class="ex-ar">الكتلة تتغير</span><span class="ex-en">the mass changes</span></button></div>
+            <div class="cl-why ar">وهي نازلة الجاذبية بتسرّعها، وهي طالعة بتبطّأها.</div>
+          </div>
+          <div class="cl-q" data-hint="v² = g r tan θ">
+            <p><span class="ex-ar">تدور كرة داخل وعاء مخروطي أملس في دائرة نصف قطرها <b>0.20 m</b>، ويصنع جانبه <b>45°</b> مع الأفقي. سرعتها:</span><span class="ex-en">A ball circles inside a smooth cone on a circle of radius <b>0.20 m</b>; the side makes <b>45°</b> with the horizontal. Its speed is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.0 m s⁻¹</button><button class="cl-opt" data-right>1.4 m s⁻¹</button><button class="cl-opt">7.0 m s⁻¹</button><button class="cl-opt">1.2 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">√(9.8 × 0.20 × 1) = 1.4</span>. الـ 2.0 نسيت الجذر.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l112" data-num="1-12" data-title="قوانين كبلر والجاذبية الكونية" data-soon></article>
   </section>
   <!-- CH1:END -->
@@ -2269,13 +2777,14 @@
 
 </main>
 
-<script src="labs/mech-engine.js?v=6"></script>
-<script src="labs/ch1-data.js?v=6"></script>
-<script src="labs/mech-kit.js?v=5"></script>
+<script src="labs/mech-engine.js?v=7"></script>
+<script src="labs/ch1-data.js?v=7"></script>
+<script src="labs/mech-kit.js?v=6"></script>
 <script src="labs/mech-projectile.js?v=2"></script>
 <script src="labs/mech-statics.js?v=2"></script>
 <script src="labs/mech-energy.js?v=1"></script>
 <script src="labs/mech-collide.js?v=1"></script>
+<script src="labs/mech-circle.js?v=1"></script>
 <script src="comnt/comnt-lang.js?v=2"></script>
 <script src="comnt/comnt-lesson.js?v=5"></script>
 <script src="comnt/comnt-nav.js?v=2"></script>

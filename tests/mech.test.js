@@ -154,5 +154,23 @@ eq('p58 b p', .1 * 3 - .2 * 2, .1 * -1); eq('p58 b lost', M.ke(.1, 3) + M.ke(.2,
 C9 = M.collide(1, 4, 1.5, 0); eq('p58 c v', C9.vA, 1.6); eq('p58 c lost', C9.lost, 4.8); C9 = M.collide(.2, 10, .3, -5); eq('p58 d v', C9.vA, 1.0); eq('p58 d before', C9.k0, 13.75); eq('p58 d lost', C9.lost, 13.5);
 C9 = M.collide(2, 3, 2, 0, 1); eq('equal masses, elastic: A stops', C9.vA, 0); eq('  B takes its speed', C9.vB, 3); eq('  no loss', C9.lost, 0);
 
+console.log('— 1-10 · uniform circular motion (p. 59–64)');
+let O = M.circle({ r: .2, T: .5 }); eq('p62 quick v', O.v, 2.51); eq('p62 x', .25 - .15, .10); eq('p62 a F', 20 * .1, 2.0); eq('p62 b v', Math.sqrt(2 * .25 / .5), 1.0); eq('p62 c a', 1 / .25, 4.0); eq('p62 T', 2 * Math.PI * .25 / 1, 1.57);
+O = M.circle({ r: .2, T: 5 / 20 }); eq('p63 try f', O.f, 4.0); eq('p63 try w', O.w, 25.1); eq('p63 try v', O.v, 5.03);
+O = M.circle({ r: .4, T: 2 / 10 }); eq('p63 a T', O.T, .20); eq('p63 b w', O.w, 31.4); eq('p63 b v', O.v, 12.6); eq('p63 c a', M.circle({ r: 2, w: 3 }).a, 18);
+eq('p63 d i', 60 * .02, 1.2); eq('p63 d ii', Math.sqrt(1.2 * .15 / .08), 1.5); eq('p63 d iii', 1.5 / .15, 10);
+O = M.circle({ r: 2, w: 3, m: .5 }); eq('p64 a v', O.v, 6.0); eq('p64 a a', O.a, 18); eq('p64 a F', O.F, 9.0);
+O = M.circle({ r: 2, T: 4, m: 3 }); eq('p64 b w', O.w, 1.57); eq('p64 b v', O.v, 3.14); eq('p64 b a', O.a, 4.93); eq('p64 b F', O.F, 14.8); eq('p64 c x', M.springSpin(.5, 30, .1, 6), .15);
+eq('l110 quiz: double v → 4F', (2 ** 2), 4);
+
+console.log('— 1-11 · horizontal and vertical circles (p. 65–71)');
+eq('p71 exam', .5 * 16 / .8 + .5 * 9.8, 14.9); eq('vmin 0.80 m', M.vcircle({ m: 1, r: .8, vt: 3 }).vmin, 2.8); let vc = M.vcircle({ m: 1, r: 1, vt: Math.sqrt(9.8), deg: 0 }); eq('T = 0 at the top at vmin', vc.T, 0);
+vc = M.vcircle({ m: 1, r: 1, vt: Math.sqrt(9.8), deg: 180 }); eq('p70 bottom at vmin: 6 mg', vc.T / 9.8, 6); eq('  v² = 5gr', vc.v ** 2 / 9.8, 5); eq('  side: 3 mg', M.vcircle({ m: 1, r: 1, vt: Math.sqrt(9.8), deg: 90 }).T / 9.8, 3);
+eq('l111 ex top: 0.50 kg, 0.80 m, 4.0', M.vcircle({ m: .5, r: .8, vt: 4 }).T, 5.1); eq('l111 ex side', .5 * 16 / .8, 10);
+let cp = M.conical({ m: .2, l: .5, deg: 60 }); eq('conical 60° T = 2mg', cp.T, 3.92); eq('  F = mg tan', cp.F, 3.39); eq('  r', cp.r, .433); eq('  v', cp.v, 2.71); eq('  period', cp.P, 1.00); eq('  T sin = mv²/r', cp.T * Math.sin(60 * M.RAD), .2 * cp.v ** 2 / cp.r);
+eq('  v = √(g l sin tan)', Math.sqrt(9.8 * .5 * Math.sin(60 * M.RAD) * Math.tan(60 * M.RAD)), cp.v);
+eq('p69 bowl r 0.20, 45°', Math.sqrt(9.8 * .2), 1.4); eq('p69 bowl T', 2 * Math.PI * Math.sqrt(.2 / 9.8), .898); eq('p70 ramp h = 3r = 0.60: v', Math.sqrt(2 * 9.8 * (.6 - .4)), 1.98);
+eq('p71 b on table: N', .2 * 9.8 - .2 * 9 * .5 * .8, 1.24); const th = 40 * M.RAD, hh = .3; eq('p71 c v = √(gh)', Math.sqrt(9.8 * hh * Math.tan(th) / Math.tan(th)), Math.sqrt(9.8 * hh)); eq('p71 c T', 2 * Math.PI * hh * Math.tan(th) / Math.sqrt(9.8 * hh), 2 * Math.PI * Math.tan(th) * Math.sqrt(hh / 9.8));
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

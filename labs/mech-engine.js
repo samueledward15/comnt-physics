@@ -103,6 +103,16 @@
   /** total momentum p along +x splits: A leaves at a° above, B at b° below the axis → the two momenta */
   function split2d(p, a, b) { const s = Math.sin((a + b) * RAD); return { pA: p * Math.sin(b * RAD) / s, pB: p * Math.sin(a * RAD) / s }; }
 
+  // ---------- 1-10 / 1-11 · circular motion ----------
+  /** uniform circular motion from r (m) and period T (s) or angular speed w (rad/s) */
+  function circle({ r, T, w, m = 1 }) { w = w || 2 * Math.PI / T; const v = w * r, a = w * w * r; return { w, T: 2 * Math.PI / w, f: w / (2 * Math.PI), v, a, F: m * a }; }
+  /** ball on a spring (k, natural length L0) turning at w: kx = m(L0 + x)w² */
+  const springSpin = (m, k, L0, w) => m * L0 * w * w / (k - m * w * w);
+  /** vertical circle on a string, `deg` from the top; vt = speed at the top; energy is conserved */
+  function vcircle({ m, r, vt, deg = 0, g = G }) { const c = Math.cos(deg * RAD), v2 = vt * vt + 2 * g * r * (1 - c); return { v: Math.sqrt(v2), T: m * v2 / r - m * g * c, vmin: Math.sqrt(g * r) }; }
+  /** conical pendulum: length l, angle deg with the vertical */
+  function conical({ m, l, deg, g = G }) { const s = Math.sin(deg * RAD), c = Math.cos(deg * RAD), r = l * s, v = Math.sqrt(g * r * s / c); return { r, T: m * g / c, F: m * g * s / c, v, P: 2 * Math.PI * Math.sqrt(l * c / g) }; }
+
   // ---------- number formatting for read-outs ----------
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
@@ -112,6 +122,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

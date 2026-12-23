@@ -74,6 +74,7 @@
       if (it.type === 'vec') { pts.push(it.from, [it.from[0] + it.v[0], it.from[1] + it.v[1]]); }
       else if (it.type === 'line' || it.type === 'dim' || it.type === 'box' || it.type === 'spring') pts.push(it.from, it.to);
       else if (it.type === 'path') { const r = M.projectile(it); pts.push([it.x0 || 0, it.h || 0], [(it.x0 || 0) + r.vx * r.tTop, r.hMax], [(it.x0 || 0) + r.range, 0]); }
+      else if (it.type === 'circle') { const q = it.ry != null ? it.ry : it.r; pts.push([it.at[0] - it.r, it.at[1] - q], [it.at[0] + it.r, it.at[1] + q]); }
       else if (it.at) pts.push(it.at);
     });
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = def.pad != null ? def.pad : 1;
@@ -110,6 +111,8 @@
       } else if (it.type === 'box') {
         const a = P(it.from), b = P(it.to);
         el('rect', { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), fill: c, opacity: it.o || .45, rx: 2 }, g);
+      } else if (it.type === 'circle') {                                              // { at, r, ry?, dash, color, w, fill }
+        const o = P(it.at); el('ellipse', { cx: o[0], cy: o[1], rx: it.r * S, ry: (it.ry != null ? it.ry : it.r) * S, fill: it.fill ? COL[it.fill] || it.fill : 'none', 'fill-opacity': .25, stroke: c, 'stroke-width': it.w || 2.5, 'stroke-dasharray': it.dash ? '6 6' : null }, g);
       } else if (it.type === 'turn') {                                                // a rotation arrow around a point: dir +1 = counter-clockwise
         const o = P(it.at), r = it.r * S, d = it.dir || 1, a1 = (it.a1 != null ? it.a1 : 90 - d * 60) * M.RAD, a2 = a1 + d * (it.sweep || 120) * M.RAD;
         el('path', { d: `M${o[0] + r * Math.cos(a1)} ${o[1] - r * Math.sin(a1)}A${r} ${r} 0 ${(it.sweep || 120) > 180 ? 1 : 0} ${d > 0 ? 0 : 1} ${o[0] + r * Math.cos(a2)} ${o[1] - r * Math.sin(a2)}`, fill: 'none', stroke: c, 'stroke-width': 3.5, 'marker-end': arrowHead(svg, c) }, g);
