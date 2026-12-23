@@ -81,7 +81,7 @@
     const read = ui.querySelector('.mk-read'), box = ui.querySelector('.mk-tasks'), k = flat ? .55 : .45;
     const hits = () => runs.filter(r => Math.abs(r.range - target) < 1);
     const tasks = flat ? [
-      { text: tr('نفس الارتفاع وسرعتين مختلفتين: زمن الطيران اتغير؟', 'Same height, two speeds: did the flight time change?'), done: () => runs.some(a => runs.some(b => a.h === b.h && a.v0 !== b.v0)) },
+      { text: tr('نفس الارتفاع وسرعتين مختلفتين: زمن الطيران اتغير؟', 'Same height, two speeds: same time?'), done: () => runs.some(a => runs.some(b => a.h === b.h && a.v0 !== b.v0)) },
       { text: tr('خلّي زمن الطيران 2.0 s بالظبط', 'Make the flight last exactly 2.0 s'), done: () => runs.some(r => Math.abs(r.T - 2) < .02) },
       { text: tr('اضرب الهدف 🎯 عند 60 m', 'Hit the target 🎯 at 60 m'), done: () => hits().length > 0 },
     ] : [
