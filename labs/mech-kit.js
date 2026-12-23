@@ -58,7 +58,7 @@
    *   { id, type:'text', at:[x,y], text:'…', color }
    *   { type:'line', from:[x,y], to:[x,y], dash:true }
    *   { id, type:'path', v0, angle, h, x0, every:0.5 }  a real trajectory from the engine, a dot every 0.5 s
-   *   { id, type:'dim', from, to, label, off }          a dimension arrow · { type:'box', from, to, color } a tower/table ],
+   *   { id, type:'dim', from, to, label, off }          a dimension arrow · { type:'turn', at, r, dir:±1 } rotation · { type:'spring', from, to } · { type:'box', from, to, color } a tower/table ],
    *   pad: 1 (world units), aria: '…' } — world units, y up */
   function mountDiagram(n) {
     const def = MK.diagrams[n.dataset.d]; if (!def) { n.textContent = 'missing diagram ' + n.dataset.d; return; }
@@ -72,7 +72,7 @@
     const pts = [];
     def.items.forEach(it => {
       if (it.type === 'vec') { pts.push(it.from, [it.from[0] + it.v[0], it.from[1] + it.v[1]]); }
-      else if (it.type === 'line' || it.type === 'dim' || it.type === 'box') pts.push(it.from, it.to);
+      else if (it.type === 'line' || it.type === 'dim' || it.type === 'box' || it.type === 'spring') pts.push(it.from, it.to);
       else if (it.type === 'path') { const r = M.projectile(it); pts.push([it.x0 || 0, it.h || 0], [(it.x0 || 0) + r.vx * r.tTop, r.hMax], [(it.x0 || 0) + r.range, 0]); }
       else if (it.at) pts.push(it.at);
     });
@@ -110,6 +110,14 @@
       } else if (it.type === 'box') {
         const a = P(it.from), b = P(it.to);
         el('rect', { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), fill: c, opacity: it.o || .45, rx: 2 }, g);
+      } else if (it.type === 'turn') {                                                // a rotation arrow around a point: dir +1 = counter-clockwise
+        const o = P(it.at), r = it.r * S, d = it.dir || 1, a1 = (it.a1 != null ? it.a1 : 90 - d * 60) * M.RAD, a2 = a1 + d * (it.sweep || 120) * M.RAD;
+        el('path', { d: `M${o[0] + r * Math.cos(a1)} ${o[1] - r * Math.sin(a1)}A${r} ${r} 0 ${(it.sweep || 120) > 180 ? 1 : 0} ${d > 0 ? 0 : 1} ${o[0] + r * Math.cos(a2)} ${o[1] - r * Math.sin(a2)}`, fill: 'none', stroke: c, 'stroke-width': 3.5, 'marker-end': arrowHead(svg, c) }, g);
+        if (it.label) { const am = (a1 + a2) / 2, lr = r + (it.lr || 16); label(g, o[0] + lr * Math.cos(am), o[1] - lr * Math.sin(am), it.label, c, it.size || 15); }
+      } else if (it.type === 'spring') {                                              // a coil from → to
+        const a = P(it.from), b = P(it.to), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, q = [a];
+        for (let i = 1; i < 16; i++) { const t = .12 + .76 * i / 16, k = (i % 2 ? 1 : -1) * 7; q.push([a[0] + ux * L * t - uy * k, a[1] + uy * L * t + ux * k]); } q.push(b);
+        el('polyline', { points: q.map(v => v.map(x => x.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
       } else if (it.type === 'angle') {
         const o = P(it.at), r = (it.r || 0.9) * S, a1 = it.a1 * M.RAD, a2 = it.a2 * M.RAD;
         const p1 = [o[0] + r * Math.cos(a1), o[1] - r * Math.sin(a1)], p2 = [o[0] + r * Math.cos(a2), o[1] - r * Math.sin(a2)];

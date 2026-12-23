@@ -83,5 +83,36 @@ a = P({ v0: 20, angle: 30 }); eq('l13 quiz vy after 1.5 s', a.at(1.5).vy, -4.7);
 const best = [...Array(17)].map((_, i) => 5 + i * 5).reduce((m, d) => P({ v0: 19.6, angle: d }).range > P({ v0: 19.6, angle: m }).range ? d : m); eq('45° goes farthest', best, 45);
 eq('lab: 3.0 s reachable (29.4 m/s, 30°)', P({ v0: 29.4, angle: 30 }).T, 3.0); eq('lab: 60 m target (20 m/s from 44.1 m)', P({ v0: 20, h: 44.1 }).range, 60);
 
+console.log('— 1-4 · moment of a force (p. 21–26), counter-clockwise = +');
+const mo = (rx, ry, F, deg) => M.moment(M.vec(rx, ry), M.polar(F, deg)), s17 = 1.7 / 2;   // the book uses √3 ≈ 1.7 on p.24
+eq('p24 example A (book √3 ≈ 1.7: 13.6 ≈ 14)', 4 * 4 * s17, 13.6); eq('p24 example A exact', mo(4, 0, 4, 60), 13.86); eq('p24 example B (book)', -4 * 3 * s17, -10.2); eq('p24 example B exact', mo(-3, 0, 4, 60), -10.39);
+eq('p24 arms: dA', M.momentArm(M.vec(4, 0), M.polar(4, 60)), 3.46); eq('p24 arms: dB', M.momentArm(M.vec(-3, 0), M.polar(4, 60)), 2.60);
+eq('p24 quick', 5 * .4, 2.0); eq('p24 try C', mo(-2, 0, 4, 60), -6.93);
+eq('p25 a', mo(.2, 0, 3, 90), 0.60); const r45 = M.polar(.3, 45); eq('p25 b', mo(r45.x, r45.y, 4, 90), 0.849); eq('p25 b arm', M.momentArm(r45, M.polar(4, 90)), 0.212);
+const r30 = M.polar(.4, -30); eq('p25 c', mo(r30.x, r30.y, 2, 180), -0.40); eq('p25 c arm', M.momentArm(r30, M.polar(2, 180)), 0.20);
+const rd = M.polar(.2, -30); eq('p25 d', mo(rd.x, rd.y, 4, -90), -0.693);
+eq('p26 a i', mo(4, 0, 4, 120), 13.86); eq('p26 a ii', mo(-3, 0, 4, 120), -10.39); const rc = M.scale(M.polar(2, -60), -1); eq('p26 a iii', mo(rc.x, rc.y, 4, 120), 0);
+eq('p26 b i', mo(.2, 0, 15, 90), 3.0); eq('p26 b ii', mo(.4, 0, 30, -135), -8.49); eq('p26 b iii', mo(.6, 0, 40, 150), 12); eq('p26 b iv', mo(.2, 0, 15, 180), 0);
+eq('p26 exam-style', M.rodMoment({ F: 6, L: .5, deg: 30 }).M, 1.5);
+eq('ruler: 3 coins at 5 = 1 coin at 15', 3 * 5, 1 * 15); eq('lab: +5.0 N m needs at least 10 N', M.rodMoment({ F: 10, L: .5, deg: 90 }).M, 5);
+eq('l14 wrench 60 N m: 0.30 m', 60 / .3, 200); eq('l14 wrench 60 N m: 0.60 m', 60 / .6, 100);
+
+console.log('— 1-5 · equilibrium of forces (p. 27–32)');
+let q = M.cables(6 * 9.8, 30, 30); eq('p30 example W', 6 * 9.8, 58.8); eq('p30 example T', q.T1, 58.8); eq('  one vertical part', q.v1.y, 29.4); eq('  one horizontal part', q.v2.x, 50.9);
+eq('p29 quick: vertical part of each', M.cables(49, 40, 40).v1.y, 24.5);
+eq('p30 try 50°', M.cables(58.8, 50, 50).T1, 38.4);
+q = M.cables(196, 30, 60); eq('p30 (a) 30° cable', q.T1, 98); eq('p30 (a) 60° cable', q.T2, 169.7); eq('  ΣFx', q.v1.x + q.v2.x, 0); eq('  ΣFy', q.v1.y + q.v2.y, 196);
+eq('p30 (b)', M.cables(49, 40, 40).T1, 38.1); eq('p30 (c) spring', 200 * .15, 30);
+q = M.cables(78.4, 30, 55); eq('p32 (a) 30° cable', q.T1, 45.14, .001); eq('p32 (a) 55° cable', q.T2, 68.16, .001);
+eq('p32 (b) T', 29.4 / Math.cos(25 * M.RAD), 32.44, .001); eq('p32 (b) P', 29.4 * Math.tan(25 * M.RAD), 13.71, .001);
+const Fs = 14.7 / (2 * Math.cos(40 * M.RAD)); eq('p32 (c) i', Fs, 9.59, .001); eq('p32 (c) ii', Fs / 60, 0.16, .001);
+eq('p32 exam-style', M.cables(58.8, 40, 40).T1, 45.74, .001);
+eq('bottle lab: T = W at 60° from the vertical', 9.8 / (2 * Math.cos(60 * M.RAD)), 9.8);
+eq('sag 5°: T for W = 200 N', 200 / (2 * Math.sin(5 * M.RAD)), 1147); eq('sag 2°', 200 / (2 * Math.sin(2 * M.RAD)), 2865);
+
+eq('l15 ex2: T2/T1', Math.cos(30 * M.RAD) / Math.cos(60 * M.RAD), 1.73); eq('l15 challenge ratio', Math.cos(55 * M.RAD) / Math.cos(30 * M.RAD), 0.6623, .0002);
+eq('l15 quiz distractor cos', 58.8 / (2 * Math.cos(40 * M.RAD)), 38.38, .001); eq('l15 quiz distractor sin', 14.7 / (2 * Math.sin(40 * M.RAD)), 11.43, .001); eq('l15 quiz distractor no angle', 7.35 / 60, 0.1225);
+eq('l14 quiz distractor cos', 6 * .5 * Math.cos(30 * M.RAD), 2.6);
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

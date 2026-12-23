@@ -6,6 +6,7 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `index.html` – the app shell; chapter folders are generated from `src/ch<N>-l*.html` by `python3 src/build.py`
 - `labs/mech-engine.js` – the physics (pure functions); `tests/mech.test.js` checks every number against the book
 - `labs/mech-kit.js|css`, `labs/mech-projectile.js`, `labs/ch1-data.js` – vector diagrams and labs
+- `labs/mech-statics.js`: ruler, moment, cables, free-body and power-line labs (1-4, 1-5)
 - `comnt/` – Comnt lesson engine, navigation, exam-language switch (`comnt-lang.*`)
 - `v1/` – the first version of the app (lessons 1-1 → 1-8, games, basics), kept until each part is rebuilt; its sources are in `source/`
 - `QUALITY.md` – the checklist every lesson passes before it ships

@@ -69,3 +69,8 @@ body.mk-noscroll { overflow: hidden; }
 
 /* phones: the full-screen button sits on the right, away from launch points on the left */
 @media (max-width: 520px) { .cl-lab:not(.mk-fs) > .mk-fsbtn { left: auto; right: 10px; } }
+.mk-pill.is-picked { border-color: #7FE0A8; color: #7FE0A8; }
+/* an answer never splits its number from its unit; terms inside white tables stay readable */
+.cl-answer { white-space: nowrap; display: inline-block; }
+.cl-table td .cl-term, .cl-table td .cl-term * { color: #013869; }
+[data-kit="physics"] .cl-wrongright > div:last-child { color: #013869; }  /* white on mint was hard to read */

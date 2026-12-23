@@ -67,6 +67,20 @@
   const fallTime = (y, g = G) => Math.sqrt(2 * y / g);                              // t = √(2y/g)
   const fallHeight = (t, g = G) => g * t * t / 2;                                   // y = ½gt²
 
+  // ---------- 1-4 · moment of a force ----------
+  /** moment of force F about O, r = position of the point of action from O. Counter-clockwise = + (N m). */
+  const moment = (r, F) => r.x * F.y - r.y * F.x;
+  const momentArm = (r, F) => Math.abs(moment(r, F)) / (mag(F) || 1);               // perpendicular distance O → line of action
+  /** a rod along +x: force F (N) at distance L (m), at `deg` to the rod (counter-clockwise from the rod) */
+  function rodMoment({ F, L, deg }) { const r = vec(L, 0), f = polar(F, deg), m = moment(r, f); return { M: Math.abs(m) < 1e-9 ? 0 : m, d: momentArm(r, f) }; }
+
+  // ---------- 1-5 · equilibrium of forces ----------
+  /** a load W on two cables at a1 (left) and a2 (right) degrees above the horizontal: ΣFx = 0, ΣFy = 0 */
+  function cables(W, a1, a2) {
+    const k = W / Math.sin((a1 + a2) * RAD), T1 = k * Math.cos(a2 * RAD), T2 = k * Math.cos(a1 * RAD);
+    return { T1, T2, v1: polar(T1, 180 - a1), v2: polar(T2, a2) };
+  }
+
   // ---------- number formatting for read-outs ----------
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
@@ -76,6 +90,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

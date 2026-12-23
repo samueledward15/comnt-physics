@@ -148,3 +148,102 @@
     { id: 'a', type: 'path', v0: 19.6, angle: 30, color: 'cur' }, { id: 'b', type: 'path', v0: 19.6, angle: 60, color: 'sky' }, { id: 'c', type: 'path', v0: 19.6, angle: 45, color: 'yel' },
     { type: 'text', at: [17, 3.6], text: '30°', color: 'cur' }, { type: 'text', at: [17, 13.2], text: '60°', color: 'sky' }, { type: 'text', at: [25, 10.6], text: '45°', color: 'yel' }] };
 })();
+
+/* ---------- moments (1-4) and equilibrium (1-5) ---------- */
+(function () {
+  'use strict';
+  const M = window.ComntMech, D = window.MK.diagrams, pol = (r, a) => { const v = M.polar(r, a); return [v.x, v.y]; };
+  const s = (b, x) => `${b}<tspan dy="5" font-size="11">${x}</tspan><tspan dy="-5"> </tspan>`;
+  const rod = (a, b, o) => Object.assign({ type: 'line', from: a, to: b, color: '#FFFBF3', w: 11 }, o);
+  const O = (p, t = 'O', dx = 0, dy = -.45) => [{ id: 'O' + t, type: 'dot', at: p, color: 'org', r: 8 }, { id: 'O' + t, type: 'text', at: [p[0] + dx, p[1] + dy], text: t, color: 'org', size: 16 }];
+  /** the line of action through P along `deg`, the arm from C, and the right-angle mark */
+  function arm(id, C, P, deg, col, lbl, side = 1) {
+    const u = pol(1, deg), t = (C[0] - P[0]) * u[0] + (C[1] - P[1]) * u[1], F = [P[0] + u[0] * t, P[1] + u[1] * t], L = Math.hypot(F[0] - C[0], F[1] - C[1]) || 1, n = [-(F[1] - C[1]) / L, (F[0] - C[0]) / L];
+    return [{ id, type: 'line', from: C, to: F, color: col, w: 4 }, { id, type: 'text', at: [(C[0] + F[0]) / 2 + n[0] * .45 * side, (C[1] + F[1]) / 2 + n[1] * .45 * side], text: lbl, color: col, size: 15 }];
+  }
+
+  // door from above: same force, two places
+  D['l14-door'] = { aria: 'Same force far from the hinge and near it: the far one has the larger moment', pad: .45, items: [
+    rod([0, 2.4], [5, 2.4]), { type: 'dot', at: [0, 2.4], color: 'org', r: 8 }, { type: 'vec', from: [4.6, 2.4], v: [0, 1.1], color: 'cur', label: 'F', side: -1, off: 14 },
+    { type: 'dim', from: [0, 1.95], to: [4.6, 1.95], label: 'd', color: 'mint', off: 14 }, { type: 'text', at: [6, 2.5], text: 'M = F d', color: 'yel', size: 20 },
+    rod([0, 0], [5, 0]), { type: 'dot', at: [0, 0], color: 'org', r: 8 }, { type: 'vec', from: [.9, 0], v: [0, 1.1], color: 'cur', label: 'F', side: -1, off: 14 },
+    { type: 'dim', from: [0, -.45], to: [.9, -.45], label: 'd', color: 'mint', off: 14 }, { type: 'text', at: [6, .1], text: 'M = F d', color: 'yel', size: 12 }, { type: 'line', from: [0, -.8], to: [0, -.8] }] };
+  // signs
+  D['l14-sign'] = { aria: 'Counter-clockwise is positive, clockwise is negative', pad: .5, items: [
+    { type: 'turn', at: [0, 0], r: 1, dir: 1, a1: -30, sweep: 240, color: 'mint' }, { type: 'text', at: [0, 0], text: '+', color: 'mint', size: 40 },
+    { type: 'turn', at: [3.6, 0], r: 1, dir: -1, a1: 210, sweep: 240, color: 'cur' }, { type: 'text', at: [3.6, 0], text: '−', color: 'cur', size: 40 },
+    { type: 'line', from: [-1, -1], to: [-1, -1] }, { type: 'line', from: [4.6, 1.1], to: [4.6, 1.1] }] };
+  // the arm of an inclined force (fig. 5.4.1)
+  D['l14-arm'] = { aria: 'Inclined force: d is the perpendicular distance from O to the line of action, d = L sin θ', pad: .5, items: [
+    { type: 'line', from: [2.3, 2.94], to: [5.2, -2.08], dash: true }, rod([0, 0], [4, 0], { w: 7 }), ...arm('d', [0, 0], [4, 0], 120, 'mint', 'd'), { type: 'right', at: [3, 1.732], a: 210 },
+    { type: 'vec', from: [4, 0], v: pol(1.9, -60), color: 'cur', label: 'F', side: -1, off: 16 }, { type: 'angle', at: [4, 0], a1: 120, a2: 180, label: 'θ', r: .8, color: 'yel' },
+    { type: 'text', at: [2, -.35], text: 'L', color: 'ink', size: 16 }, ...O([0, 0])] };
+  // p.24 example
+  D['l14-ex'] = { aria: '4.0 N at 60 degrees, A 4.0 m to the left, B 3.0 m to the right', pad: .6, items: [
+    { type: 'line', from: pol(-3, 60), to: pol(3.9, 60), dash: true }, rod([-4, 0], [3, 0], { w: 5 }),
+    ...arm('dA', [-4, 0], [0, 0], 60, 'mint', s('d', 'A'), -1), ...arm('dB', [3, 0], [0, 0], 60, 'sky', s('d', 'B'), -1),
+    { id: 'F', type: 'vec', from: [0, 0], v: pol(2.6, 60), color: 'cur', label: '4.0 N', at: .85, side: 1, off: -30 }, { id: 'th', type: 'angle', at: [0, 0], a1: 0, a2: 60, label: '60°', r: .7, lr: 18 },
+    { id: 'LA', type: 'text', at: [-2, .3], text: '4.0 m', color: 'ink' }, { id: 'LB', type: 'text', at: [1.9, -.32], text: '3.0 m', color: 'ink' }, ...O([-4, 0], 'A', -.3, .4), ...O([3, 0], 'B', .3, -.4)] };
+  // p.25 (b)
+  const A45 = pol(3, 45), A30 = pol(4, -30);
+  D['l14-b'] = { aria: 'Rod from O up to the right, 4.0 N upwards at 45 degrees to the rod', pad: .6, items: [
+    { type: 'line', from: [A45[0], -.5], to: [A45[0], A45[1] + 2.1], dash: true }, rod([0, 0], A45), { id: 'L', type: 'text', at: [.7, 1.35], text: '0.30 m', color: 'ink' },
+    { id: 'd', type: 'line', from: [0, 0], to: [A45[0], 0], color: 'mint', w: 4 }, { id: 'd', type: 'text', at: [1.1, -.32], text: 'd = 0.21 m', color: 'mint' }, { id: 'd', type: 'right', at: [A45[0], 0], a: 90 },
+    { id: 'F', type: 'vec', from: A45, v: [0, 1.7], color: 'cur', label: '4.0 N', at: .7, side: 1, off: -30 }, { id: 'th', type: 'line', from: A45, to: pol(4.1, 45), dash: true }, { id: 'th', type: 'angle', at: A45, a1: 45, a2: 90, label: '45°', r: .6, lr: 18 },
+    { id: 'M', type: 'turn', at: [0, 0], r: 1.15, dir: 1, a1: 60, sweep: 90, color: 'yel' }, ...O([0, 0], 'O', -.4, 0)] };
+  // p.25 (c)
+  D['l14-c'] = { aria: 'Rod from O down to the right, 2.0 N to the left at 30 degrees to the rod', pad: .6, items: [
+    { type: 'line', from: [-.9, A30[1]], to: [4.6, A30[1]], dash: true }, rod([0, 0], A30), { id: 'L', type: 'text', at: [2.1, -.6], text: '0.40 m', color: 'ink' },
+    { id: 'd', type: 'line', from: [0, 0], to: [0, A30[1]], color: 'mint', w: 4 }, { id: 'd', type: 'text', at: [-1.15, -1], text: 'd = 0.20 m', color: 'mint' }, { id: 'd', type: 'right', at: [0, A30[1]], a: 0 },
+    { id: 'F', type: 'vec', from: A30, v: [-1.7, 0], color: 'cur', label: '2.0 N', side: -1, off: 18 }, { id: 'th', type: 'angle', at: A30, a1: 150, a2: 180, label: '30°', r: 1, lr: 18 },
+    { id: 'M', type: 'turn', at: [0, 0], r: 1, dir: -1, a1: 10, sweep: 80, color: 'yel' }, ...O([0, 0], 'O', 0, .45)] };
+  // same moment, two wrenches (60 N m)
+  D['l14-wrench'] = { aria: '60 N m with a 0.30 m wrench needs 200 N, with a 0.60 m wrench 100 N', pad: .5, items: [
+    rod([0, 2.6], [3, 2.6]), { type: 'dot', at: [0, 2.6], color: 'org', r: 14 }, { type: 'vec', from: [2.9, 2.6], v: [0, -1.5], color: 'cur', label: '200 N', side: -1, off: 32, w: 6 }, { type: 'dim', from: [0, 3.05], to: [2.9, 3.05], label: '0.30 m', color: 'mint', off: -13 },
+    rod([0, 0], [6, 0]), { type: 'dot', at: [0, 0], color: 'org', r: 14 }, { type: 'vec', from: [5.8, 0], v: [0, -.75], color: 'cur', label: '100 N', side: -1, off: -32 }, { type: 'dim', from: [0, .45], to: [5.8, .45], label: '0.60 m', color: 'mint', off: -13 }] };
+  // p.26 (a)
+  const C = pol(2, -60);
+  D['l14-abc'] = { aria: 'Force up to the left at 60 degrees; C lies on its line of action', pad: .6, items: [
+    { type: 'line', from: pol(2.7, -60), to: pol(3, 120), dash: true }, rod([-4, 0], [3, 0], { w: 5 }), { type: 'vec', from: [0, 0], v: pol(2.4, 120), color: 'cur', label: '4.0 N', side: 1, off: 30 },
+    { type: 'angle', at: [0, 0], a1: 120, a2: 180, label: '60°', r: .7, lr: 18 }, { type: 'text', at: [-2.2, -.32], text: '4.0 m', color: 'ink' }, { type: 'text', at: [1.6, .32], text: '3.0 m', color: 'ink' }, { type: 'text', at: [-.05, -1.1], text: '2.0 m', color: 'ink' },
+    ...O([-4, 0], 'A', 0, .45), ...O([3, 0], 'B', 0, .45), ...O(C, 'C', .4, .1)] };
+  // p.26 (b) ii, iii
+  D['l14-q2'] = { aria: '30 N down to the left at 45 degrees, 0.40 m from O', pad: .5, px: 62, items: [rod([0, 0], [4, 0], { w: 5 }), { type: 'vec', from: [4, 0], v: pol(1.7, -135), color: 'cur', label: '30 N', side: -1, off: 24 }, { type: 'angle', at: [4, 0], a1: 180, a2: 225, label: '45°', r: .7, lr: 18 }, { type: 'text', at: [1.8, .35], text: '0.40 m', color: 'ink' }, ...O([0, 0])] };
+
+  // ---------- 1-5 ----------
+  D['l15-book'] = { aria: 'Book on a table: weight down, normal force up', pad: .4, px: 52, items: [
+    { type: 'box', from: [-3, -.75], to: [3, -.5], color: 'org', o: .7 }, { type: 'box', from: [-1.2, -.5], to: [1.2, .3], color: 'sky', o: .55 },
+    { type: 'vec', from: [-.08, -.1], v: [0, 1.7], color: 'yel', label: s('F', 'N'), side: 1, off: 22 }, { type: 'vec', from: [.08, -.1], v: [0, -1.7], color: 'cur', label: s('F', 'g') + '= mg', side: -1, off: -42 },
+    { type: 'text', at: [2.5, 1.1], text: 'ΣF = 0', color: 'mint', size: 18 }] };
+  /** a load on two cables (a1 left, a2 right, from the horizontal); W is drawn 2 units long, tensions to the same scale */
+  function hang(a1, a2, o = {}) {
+    const H = o.H || 2.6, k = 2 / (o.Wn || 1), r = M.cables(1, a1, a2), kk = 2 * (o.k || 1), t1 = [r.v1.x * kk, r.v1.y * kk], t2 = [r.v2.x * kk, r.v2.y * kk], x1 = -H / Math.tan(a1 * M.RAD), x2 = H / Math.tan(a2 * M.RAD);
+    return [{ type: 'line', from: [x1 - .4, H], to: [x2 + .4, H], color: 'ink', w: 7 }, { type: 'line', from: [0, 0], to: [x1, H], color: '#FFFBF3', w: 2 }, { type: 'line', from: [0, 0], to: [x2, H], color: '#FFFBF3', w: 2 },
+      { type: 'line', from: [x1 * .55, 0], to: [x2 * .55, 0], dash: true },
+      { id: 'v', type: 'line', from: [t1[0], 0], to: t1, dash: true, color: 'mint', w: 3 }, { id: 'v', type: 'line', from: [t2[0], 0], to: t2, dash: true, color: 'mint', w: 3 },
+      { id: 'hz', type: 'line', from: [0, 0], to: [t1[0], 0], color: 'org', w: 4 }, { id: 'hz', type: 'line', from: [0, 0], to: [t2[0], 0], color: 'org', w: 4 },
+      { id: 'T1', type: 'vec', from: [0, 0], v: t1, color: 'sky', label: o.l1 || 'T', at: 1, side: 1, off: 20, w: 5 }, { id: 'T2', type: 'vec', from: [0, 0], v: t2, color: 'yel', label: o.l2 || 'T', at: 1, side: 1, off: -20, w: 5 },
+      { id: 'W', type: 'vec', from: [0, 0], v: [0, -kk], color: 'cur', label: o.lw || 'W', side: -1, off: -(o.wo || 44), w: 5 },
+      { id: 'th', type: 'angle', at: [0, 0], a1: 180 - a1, a2: 180, label: a1 + '°', r: .75, lr: 18 }, { id: 'th', type: 'angle', at: [0, 0], a1: 0, a2, label: a2 + '°', r: .75, lr: 18 }, { type: 'dot', at: [0, 0], color: '#FFFBF3', r: 9 }];
+  }
+  D['l15-lamp'] = { aria: '6.0 kg lamp on two cables at 30 degrees to the horizontal', pad: .3, items: hang(30, 30, { H: 1.6, k: .8, lw: '58.8 N' }) };
+  D['l15-3060'] = { aria: '20 kg street lamp on cables at 30 and 60 degrees', pad: .3, items: hang(30, 60, { H: 2.1, k: .95, l1: s('T', '1'), l2: s('T', '2'), lw: '196 N' }) };
+  D['l15-sign'] = { aria: '8.0 kg sign on cables at 30 and 55 degrees', pad: .3, items: hang(30, 55, { H: 2.1, k: .95, l1: s('T', '1'), l2: s('T', '2'), lw: '78.4 N' }) };
+  D['l15-parts'] = { aria: 'The horizontal parts cancel; the vertical parts add up to the weight', pad: .3, items: hang(50, 50, { H: 2.4, k: 1, l1: s('T', '1'), l2: s('T', '2'), lw: 'mg', wo: 28 }) };
+  // p.32 (b): 3.0 kg, cable 25° from the vertical + horizontal rope
+  const T25 = 1 / Math.cos(25 * M.RAD) * 2, tp = pol(T25, 115), P25 = 2 * Math.tan(25 * M.RAD);
+  D['l15-side'] = { aria: '3.0 kg lamp on a cable at 25 degrees to the vertical, pulled by a horizontal rope', pad: .35, items: [
+    { type: 'line', from: [-2.4, 3], to: [.6, 3], color: 'ink', w: 7 }, { type: 'line', from: [2.9, -1], to: [2.9, 1.2], color: 'ink', w: 7 }, { type: 'line', from: [0, 0], to: [-3 * Math.tan(25 * M.RAD), 3], color: '#FFFBF3', w: 2 }, { type: 'line', from: [0, 0], to: [2.9, 0], color: '#FFFBF3', w: 2 },
+    { id: 'th', type: 'line', from: [0, 0], to: [0, 2.6], dash: true }, { id: 'th', type: 'angle', at: [0, 0], a1: 90, a2: 115, label: '25°', r: 1.3, lr: 16 },
+    { id: 'T', type: 'vec', from: [0, 0], v: tp, color: 'yel', label: 'T', at: .75, side: 1, off: -20, w: 5 }, { id: 'P', type: 'vec', from: [0, 0], v: [P25, 0], color: 'sky', label: 'P', at: 1.35, side: 1, off: -18, w: 5 },
+    { id: 'W', type: 'vec', from: [0, 0], v: [0, -2], color: 'cur', label: '29.4 N', side: -1, off: -40, w: 5 }, { type: 'dot', at: [0, 0], color: '#FFFBF3', r: 9 }] };
+  // springs
+  const f40 = pol(1.3, 130), g40 = pol(1.3, 50), e1 = pol(3, 130), e2 = pol(3, 50);
+  D['l15-springs'] = { aria: '1.5 kg block on two springs at 40 degrees to the vertical', pad: .35, items: [
+    { type: 'line', from: [e1[0] - .4, e1[1]], to: [e2[0] + .4, e2[1]], color: 'ink', w: 7 }, { type: 'spring', from: e1, to: [0, 0], color: '#FFFBF3' }, { type: 'spring', from: e2, to: [0, 0], color: '#FFFBF3' }, { type: 'line', from: [0, 0], to: [0, 2.1], dash: true },
+    { type: 'angle', at: [0, 0], a1: 90, a2: 130, label: '40°', r: 1.5, lr: 16 }, { type: 'angle', at: [0, 0], a1: 50, a2: 90, label: '40°', r: 1.5, lr: 16 },
+    { type: 'box', from: [-.4, -.7], to: [.4, 0], color: 'sky', o: .7 }, { type: 'vec', from: [0, -.35], v: [0, -1.3], color: 'cur', label: '14.7 N', side: -1, off: -42 }] };
+  D['l15-spring'] = { aria: 'Block hanging from a spring stretched by 0.15 m', pad: .35, px: 62, items: [
+    { type: 'line', from: [-1.2, 3], to: [1.2, 3], color: 'ink', w: 7 }, { type: 'spring', from: [0, 3], to: [0, .7], color: '#FFFBF3' }, { type: 'box', from: [-.45, 0], to: [.45, .7], color: 'sky', o: .7 },
+    { id: 'Fe', type: 'vec', from: [-.12, .35], v: [0, 1.35], color: 'yel', label: s('F', 'e') + '= kx', side: 1, off: -44 }, { id: 'W', type: 'vec', from: [.12, .35], v: [0, -1.35], color: 'cur', label: 'W = ?', side: -1, off: -36 }, { type: 'text', at: [2.3, 1.6], text: 'k = 200 N m⁻¹', color: 'ink' }, { type: 'text', at: [2.3, 1.1], text: 'x = 0.15 m', color: 'ink' }, { type: 'line', from: [-3, 0], to: [-3, 0] }, { type: 'line', from: [3.6, 0], to: [3.6, 0] }] };
+})();
