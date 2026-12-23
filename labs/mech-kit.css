@@ -78,3 +78,5 @@ body.mk-noscroll { overflow: hidden; }
 .cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="e"] > svg { max-height: 31vh; }
 @media (max-width: 520px) { .cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="e"] > svg { max-height: 19vh; } }
 @media (min-width: 521px) { .cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="stick"] > svg { max-height: 28vh; } }
+.mk-moons { direction: rtl; }
+@media (max-width: 520px) { .mk-moons .mk-pill { font-size: 12.5px; padding: 0 9px; min-height: 34px; } }

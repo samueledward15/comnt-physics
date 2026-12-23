@@ -172,5 +172,16 @@ eq('  v = √(g l sin tan)', Math.sqrt(9.8 * .5 * Math.sin(60 * M.RAD) * Math.ta
 eq('p69 bowl r 0.20, 45°', Math.sqrt(9.8 * .2), 1.4); eq('p69 bowl T', 2 * Math.PI * Math.sqrt(.2 / 9.8), .898); eq('p70 ramp h = 3r = 0.60: v', Math.sqrt(2 * 9.8 * (.6 - .4)), 1.98);
 eq('p71 b on table: N', .2 * 9.8 - .2 * 9 * .5 * .8, 1.24); const th = 40 * M.RAD, hh = .3; eq('p71 c v = √(gh)', Math.sqrt(9.8 * hh * Math.tan(th) / Math.tan(th)), Math.sqrt(9.8 * hh)); eq('p71 c T', 2 * Math.PI * hh * Math.tan(th) / Math.sqrt(9.8 * hh), 2 * Math.PI * Math.tan(th) * Math.sqrt(hh / 9.8));
 
+console.log('— 1-12 · Kepler and gravitation (p. 72–78)');
+[['Io', 4.22, 1.77, 4.17], ['Europa', 6.71, 3.55, 4.17], ['Ganymede', 10.7, 7.15, 4.17], ['Callisto', 18.8, 16.7, 4.20]].forEach(([k, r, T, q]) => eq('p73 ' + k, T * T / (r * 1e8) ** 3 * 1e26, q));
+eq('Jupiter mass from Io (1e27 kg)', M.centralMass(4.22e8, 1.77 * M.DAY) / 1e27, 1.90);
+eq('p76 a', 1 / 5, .2); eq('p76 b T', Math.sqrt(4 ** 3), 8); eq('p76 c F (1e-8)', M.gravity(60, 60, 3) * 1e8, 2.67);
+eq('p77 try a', 1.5 / 2.5, .6); eq('p77 try b', Math.sqrt(16 ** 3), 64); eq('p77 try c (1e-8)', M.gravity(60, 60, 2) * 1e8, 6.0); eq('p77 Sun (1e30)', M.centralMass(1.496e11, 3.156e7) / 1e30, 1.99);
+const geo = M.orbitR(M.EARTH.M, M.EARTH.day); eq('p77 geo r (1e7)', geo / 1e7, 4.22); eq('  height', (geo - M.EARTH.R) / 1e7, 3.58); eq('  v (km/s)', M.orbitV(M.EARTH.M, geo) / 1e3, 3.07); eq('  T back', M.orbitT(M.EARTH.M, geo), 8.62e4);
+eq('p78 a', 1 / 4, .25); eq('p78 b', Math.sqrt(9 ** 3), 27); eq('p78 c (1e-8)', M.gravity(40, 40, 3) * 1e8, 1.19); eq('p78 d (1e-7)', M.gravity(50, 50, 1) * 1e7, 1.67);
+eq('g surface', M.field(M.EARTH.M, M.EARTH.R), 9.81); eq('g at the ISS, 6.8e6 m', M.field(M.EARTH.M, 6.8e6), 8.61); eq('ISS period (min)', M.orbitT(M.EARTH.M, 6.8e6) / 60, 93);
+{ const e = 2 / 3, a = M.ellipse(e, 0), b = M.ellipse(e, 180); eq('ellipse r2/r1 = 5', b.r / a.r, 5); eq('  v2/v1 = 1/5', b.v / a.v, .2); [30, 100, 250].forEach(m => { const q = M.ellipse(e, m); eq('  area speed at ' + m, Math.abs(q.x * q.vy - q.y * q.vx), Math.sqrt(1 - e * e)); eq('  speed', Math.hypot(q.vx, q.vy), q.v); }); }
+eq('sci', M.sci(6.03e-8, 'N') === '6.0 × 10⁻⁸ N' ? 1 : 0, 1);
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

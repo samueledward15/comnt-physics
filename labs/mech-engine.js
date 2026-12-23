@@ -113,7 +113,24 @@
   /** conical pendulum: length l, angle deg with the vertical */
   function conical({ m, l, deg, g = G }) { const s = Math.sin(deg * RAD), c = Math.cos(deg * RAD), r = l * s, v = Math.sqrt(g * r * s / c); return { r, T: m * g / c, F: m * g * s / c, v, P: 2 * Math.PI * Math.sqrt(l * c / g) }; }
 
+  // ---------- 1-12 · gravitation and orbits (SI units) ----------
+  const GC = 6.67e-11, EARTH = { M: 5.97e24, R: 6.37e6, day: 8.62e4 }, DAY = 86400;   // day = one turn of the Earth (p. 77)
+  const gravity = (m1, m2, r) => GC * m1 * m2 / (r * r);
+  const field = (Mc, r) => GC * Mc / (r * r);                                       // N/kg at r from the centre
+  const orbitV = (Mc, r) => Math.sqrt(GC * Mc / r);
+  const orbitT = (Mc, r) => 2 * Math.PI * Math.sqrt(r ** 3 / (GC * Mc));
+  const orbitR = (Mc, T) => Math.cbrt(GC * Mc * T * T / (4 * Math.PI ** 2));
+  const centralMass = (r, T) => 4 * Math.PI ** 2 * r ** 3 / (GC * T * T);
+  /** ellipse with semi-major axis 1, sun at the origin, nearest point on −x; m = mean anomaly in degrees from the nearest point */
+  function ellipse(e, m) {
+    const q = m * RAD; let E = q; for (let i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - q) / (1 - e * Math.cos(E));
+    const b = Math.sqrt(1 - e * e), r = 1 - e * Math.cos(E), k = 1 / r;             // speed unit: sqrt(GM/a)
+    return { x: -(Math.cos(E) - e), y: b * Math.sin(E), r, v: Math.sqrt(2 / r - 1), vx: Math.sin(E) * k, vy: b * Math.cos(E) * k };
+  }
+
   // ---------- number formatting for read-outs ----------
+  /** 6.03e-8 → "6.0 × 10⁻⁸ N" */
+  function sci(v, unit, dp = 1) { let [a, b] = v.toExponential(dp).split('e'); b = String(+b).replace(/[-\d]/g, c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); return `${a} × 10${b}${unit ? ' ' + unit : ''}`; }
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
   function fmt(v, unit, dp = 1) {
@@ -122,6 +139,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

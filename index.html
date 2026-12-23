@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=2">
   <link rel="stylesheet" href="comnt/comnt-lang.css?v=3">
-  <link rel="stylesheet" href="labs/mech-kit.css?v=7">
+  <link rel="stylesheet" href="labs/mech-kit.css?v=8">
 </head>
 <body data-kit="physics">
 
@@ -2747,7 +2747,276 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l112" data-num="1-12" data-title="قوانين كبلر والجاذبية الكونية" data-soon></article>
+    <!-- ===================== LESSON 1-12 · book p.72–79 ===================== -->
+    <article class="cl-unit" data-id="l112" data-num="1-12" data-title="قوانين كبلر والجاذبية الكونية"
+             data-teaser="ليه طبق الدش ثابت والقمر الصناعي بيلفّ؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-12</span>
+        <h1>كبلر والجاذبية الكونية</h1>
+        <div class="cl-mint ar" data-pose="wow">طبق الدش فوق السطح ثابت، وعمره ما بيلفّ ورا النايل سات. مع إن محطة الفضاء بتعدّي فوقنا بسرعة وتلفّ الأرض كل <b>ساعة ونص</b>!</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">ليه فيه قمر صناعي باين ثابت فوق الأرض؟ وإيه اللي بيحدد زمن دورته؟</span>
+        </div>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تطبق <span class="cl-term" data-ar="قوانين كبلر" data-en="Kepler's laws"></span> التلاتة على الكواكب والمذنبات.</li>
+          <li class="ar">تربط <span class="cl-term" data-ar="الزمن الدوري" data-en="orbital period"></span> بنصف قطر المدار.</li>
+          <li class="ar">تحسب <span class="cl-term" data-ar="قوة الجاذبية" data-en="gravitational force"></span> و<span class="cl-term" data-ar="شدة مجال الجاذبية" data-en="gravitational field strength"></span>.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">قمران صناعيان يدوران حول الأرض، الثاني أبعد عن مركزها. ما الذي يميز القمر <b>الأبعد</b>؟</span><span class="ex-en">Two satellites orbit the Earth and the second is farther from its centre. What is true of the <b>farther</b> one?</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">أسرع، وزمنه الدوري أقصر</span><span class="ex-en">faster, with a shorter period</span></button>
+            <button class="cl-opt"><span class="ex-ar">أسرع، وزمنه الدوري أطول</span><span class="ex-en">faster, with a longer period</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">أبطأ، وزمنه الدوري أطول</span><span class="ex-en">slower, with a longer period</span></button>
+          </div>
+          <div class="cl-why ar">كل ما تبعد الجاذبية بتضعف، فبتكفي تلفّ جسم <b>أبطأ</b>. والطريق كمان أطول، فالزمن بيزيد من الناحيتين.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل أقمار المشتري">
+        <h2>معمل أقمار المشتري <span class="cl-muted" style="font-size:.6em">ص 73</span></h2>
+        <p class="ar">أربع أقمار مختلفة في كل حاجة. احسب <span class="en">T² / r³</span> لكل واحد، وبعدين حط قمر من عندك.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Jupiter's Moons Lab</div>
+          <div data-mk="moons"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="قانون الجذب العام">
+        <h2>نيوتن: كل كتلة بتشد كل كتلة</h2>
+        <div data-mk="diagram" data-d="l112-law"></div>
+        <div class="cl-formula"><span class="cl-math">F = G m₁ m₂ / r²</span><small class="ar"><span class="en">G = 6.67 × 10⁻¹¹ N m² kg⁻²</span> ثابت واحد في الكون كله</small></div>
+        <ul class="cl-goals">
+          <li class="ar">ضعف أي كتلة → ضعف القوة.</li>
+          <li class="ar">ضعف المسافة → <b>ربع</b> القوة (تربيع عكسي).</li>
+          <li class="ar">القوتين متساويتين ومتضادتين، حتى لو كتلة أكبر من التانية بكتير.</li>
+        </ul>
+      </section>
+
+      <section data-step="concept" data-title="ليه النسبة ثابتة؟">
+        <h2>قانون كبلر التالت: ليه الرقم طلع واحد؟</h2>
+        <p class="ar">الجاذبية هي اللي بتقوم بوظيفة القوة المركزية:</p>
+        <ul class="cl-goals">
+          <li><span class="cl-math">G M m / r² = m v² / r</span> <span class="ar">، كتلة القمر m <b>بتتشطب</b></span></li>
+          <li><span class="cl-math">v² = G M / r</span> <span class="ar">، وحط <span class="en">v = 2π r / T</span></span></li>
+        </ul>
+        <div class="cl-formula"><span class="cl-math">T² / r³ = 4π² / (G M)</span><small class="ar">الطرف ده مفيهوش أي حاجة عن القمر، بس كتلة <strong>اللي في المركز</strong> M</small></div>
+        <div class="cl-check ar">عشان كده أقمار المشتري طلعت نفس الرقم. ولو المدار قطع ناقص، حط نصف المحور الأكبر a مكان r.</div>
+        <p class="ar cl-muted">في ص 74 سطر المعادلة (2) جمع معادلتين بعلامات = ورا بعض. هما معادلتين منفصلتين زي ما كتبناهم هنا.</p>
+      </section>
+
+      <section data-step="example" data-title="مثال: جذب بين شخصين">
+        <h2>مثال محلول 1 · <span class="cl-muted" style="font-size:.6em">ص 76 (جـ)</span></h2>
+        <p><span class="ex-ar">يوضع جسمان، كتلة كل منهما <b>60 kg</b>، على بُعد <b>3.0 m</b>. أوجد مقدار قوة الجاذبية بينهما.</span><span class="ex-en">Two bodies, each of mass <b>60 kg</b>, are <b>3.0 m</b> apart. Find the gravitational force between them.</span></p>
+        <div data-mk="diagram" data-d="l112-two"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="القانون" data-hl="F,r"><span class="cl-math">F = G m₁ m₂ / r²</span></li>
+          <li data-label="عوّض" data-hl="r"><span class="cl-math">F = 6.67 × 10⁻¹¹ × 60 × 60 / 3.0²</span></li>
+          <li data-label="القوة" data-hl="F"><span class="cl-math">F = </span><span class="cl-answer">2.7 × 10⁻⁸ N</span></li>
+          <li data-label="منطقي؟" data-hl="F"><span class="ar">وزن الواحد <span class="en">588 N</span>، يعني القوة دي عمرك ما هتحس بيها. الجاذبية بتبان بس لما فيه كتلة <b>ضخمة</b>.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="explore" data-title="معمل القمر الصناعي">
+        <h2>معمل القمر الصناعي</h2>
+        <p class="ar">إحنا بنبص من فوق القطب الشمالي، والرسمة بمقياس الرسم. النقطة <b style="color:#EFD349">الصفرا</b> على الأرض هي الطبق. لاقي المدار اللي القمر يفضل فيه فوقه.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Satellite Lab</div>
+          <div data-mk="sat"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: المدار الثابت">
+        <h2>مثال محلول 2 · <span class="cl-muted" style="font-size:.6em">ص 77</span></h2>
+        <p><span class="ex-ar">قمر صناعي ثابت بالنسبة للأرض، زمنه الدوري <b>8.62 × 10⁴ s</b>. إذا كانت كتلة الأرض <b>5.97 × 10²⁴ kg</b> ونصف قطرها <b>6.4 × 10⁶ m</b>، فأوجد نصف قطر المدار والارتفاع والسرعة.</span><span class="ex-en">A geostationary satellite has a period of <b>8.62 × 10⁴ s</b>. The Earth has mass <b>5.97 × 10²⁴ kg</b> and radius <b>6.4 × 10⁶ m</b>. Find the orbit radius, the height and the speed.</span></p>
+        <div data-mk="diagram" data-d="l112-geo"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="رتّب" data-hl="F"><span class="cl-math">r³ = G M T² / (4π²)</span></li>
+          <li data-label="الجذر التكعيبي"><span class="cl-math">r = ∛(7.5 × 10²²) = </span><span class="cl-answer">4.2 × 10⁷ m</span></li>
+          <li data-label="الارتفاع"><span class="cl-math">4.2 × 10⁷ − 0.64 × 10⁷ = </span><span class="cl-answer">3.6 × 10⁷ m</span></li>
+          <li data-label="السرعة" data-hl="v"><span class="cl-math">v = 2π r / T = </span><span class="cl-answer">3.1 × 10³ m s⁻¹</span></li>
+        </ol>
+      </section>
+
+      <section data-step="concept" data-title="كبلر الأول والتاني">
+        <h2>قانون كبلر الأول والتاني</h2>
+        <div data-mk="diagram" data-d="l112-ellipse"></div>
+        <ul class="cl-goals">
+          <li class="ar"><b>الأول:</b> المدار <span class="cl-term" data-ar="قطع ناقص" data-en="ellipse"></span> والشمس في <b>إحدى البؤرتين</b>، مش في النص.</li>
+          <li class="ar"><b>التاني:</b> الخط من الشمس للكوكب بيمسح <b>مساحات متساوية في أزمنة متساوية</b>.</li>
+        </ul>
+        <div class="cl-formula"><span class="cl-math">r₁ v₁ = r₂ v₂</span><small class="ar">بين أقرب نقطة وأبعد نقطة بس، لأن السرعة هناك عمودية على r</small></div>
+        <p class="ar cl-muted">نصف المحور الأكبر a لمدار الأرض اسمه وحدة فلكية: <span class="en">1 AU = 1.50 × 10¹¹ m</span></p>
+      </section>
+
+      <section data-step="explore" data-title="معمل المساحات">
+        <h2>معمل المساحات المتساوية</h2>
+        <p class="ar">المساحتين الملوّنتين اتمسحوا في <b>نفس الزمن</b>، ومساحتهم متساوية. واحدة قصيرة وعريضة والتانية طويلة ورفيعة.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Equal Areas Lab</div>
+          <div data-mk="orbit"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: مذنّب وكويكب">
+        <h2>مثال محلول 3 · <span class="cl-muted" style="font-size:.6em">ص 76 (أ، ب)</span></h2>
+        <p><span class="ex-ar">(أ) مسافة مذنّب من الشمس عند أبعد نقطة <b>5.0</b> أضعاف مسافته عند أقرب نقطة. أوجد نسبة سرعته عند الأبعد إلى سرعته عند الأقرب. (ب) كويكب نصف محوره الأكبر <b>4.0 AU</b>. أوجد زمنه الدوري.</span><span class="ex-en">(a) A comet's farthest distance from the Sun is <b>5.0</b> times its nearest. Find the ratio of its speed at the farthest point to that at the nearest. (b) An asteroid has semi-major axis <b>4.0 AU</b>. Find its period.</span></p>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="(أ) كبلر 2"><span class="cl-math">r₁ v₁ = (5.0 r₁) v₂</span></li>
+          <li data-label="النسبة"><span class="cl-math">v₂ / v₁ = 1 / 5.0 = </span><span class="cl-answer">0.20</span></li>
+          <li data-label="(ب) كبلر 3"><span class="ar">قارن بالأرض:</span> <span class="cl-math">T² / 4.0³ = 1.0² / 1.0³</span></li>
+          <li data-label="الزمن"><span class="cl-math">T² = 64 → T = </span><span class="cl-answer">8.0 years</span></li>
+        </ol>
+        <div class="cl-check ar">في ص 76 مكتوب <span class="en">T = 0.8</span> سنة، وده خطأ مطبعي. ص 77 كاتبها صح: <span class="en">8.0</span>.</div>
+      </section>
+
+      <section data-step="concept" data-title="مجال الجاذبية">
+        <h2>شدة مجال الجاذبية g</h2>
+        <div data-mk="diagram" data-d="l112-fields"></div>
+        <div class="cl-formula"><span class="cl-math">g = F / m = G M / r²</span><small class="ar">القوة على كل كيلوجرام، ووحدتها <span class="en">N kg⁻¹</span> وهي نفسها <span class="en">m s⁻²</span></small></div>
+        <ul class="cl-goals">
+          <li class="ar"><b>شعاعي</b> (شمال): الخطوط رايحة للمركز، وبتتباعد كل ما نبعد، فـ g بتقل.</li>
+          <li class="ar"><b>منتظم</b> (يمين): جنب سطح الأرض الخطوط متوازية، فـ g ثابتة تقريبًا.</li>
+        </ul>
+      </section>
+
+      <section data-step="explore" data-title="معمل المجال">
+        <h2>معمل مجال الجاذبية</h2>
+        <p class="ar">ابعد عن الأرض وراقب g على الرسم البياني. R هو نصف قطر الأرض.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Gravitational Field Lab</div>
+          <div data-mk="gfield"></div>
+        </div>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 77</span></h2>
+        <p><span class="ex-ar">(أ) مذنّب مسافته من الشمس عند أبعد نقطة <b>2.5 AU</b> وعند أقرب نقطة <b>1.5 AU</b>. أوجد نسبة سرعته عند الأبعد إلى الأقرب. (ب) كويكب نصف محوره الأكبر <b>16 AU</b>. أوجد زمنه الدوري. (جـ) جسمان كتلة كل منهما <b>60 kg</b> على بُعد <b>2.0 m</b>. أوجد القوة (<b>G = 6.7 × 10⁻¹¹ N m² kg⁻²</b>).</span><span class="ex-en">(a) A comet is <b>2.5 AU</b> from the Sun at its farthest and <b>1.5 AU</b> at its nearest. Find the ratio of its speed at the farthest point to the nearest. (b) An asteroid has semi-major axis <b>16 AU</b>. Find its period. (c) Two <b>60 kg</b> bodies are <b>2.0 m</b> apart. Find the force (<b>G = 6.7 × 10⁻¹¹ N m² kg⁻²</b>).</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(أ)</b> <span class="cl-math">v₂ / v₁ = r₁ / r₂ = 1.5 / 2.5 = <b>0.60</b></span></p>
+          <p><b>(ب)</b> <span class="cl-math">T² = 16³ = 4096 → T = <b>64 years</b></span></p>
+          <p><b>(جـ)</b> <span class="cl-math">6.7 × 10⁻¹¹ × 3600 / 4.0 = <b>6.0 × 10⁻⁸ N</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="irl" data-title="النايل سات والدش">
+        <h2>في حياتك · النايل سات مش فوق مصر!</h2>
+        <p class="ar">القمر الثابت لازم يكون فوق <b>خط الاستواء</b>. والنايل سات عند خط طول <span class="en">7° W</span>، يعني غرب مصر كمان. عشان كده أطباق الدش عندنا كلها باصّة ناحية <b>الجنوب الغربي</b>.</p>
+        <div class="cl-check ar">ليه خط الاستواء بالذات؟ لأن الجاذبية بتشد القمر ناحية <b>مركز الأرض</b>، فلازم المركز يكون في مستوى المدار. أي مدار مايل كان هيخلّي القمر يطلع وينزل في السما.</div>
+        <p class="ar"><b>والصواريخ؟</b> بتنطلق ناحية <b>الشرق</b> وقريب من خط الاستواء عشان تاخد دفعة ببلاش من دوران الأرض: حوالي <span class="en">465 m s⁻¹</span>.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">كبلر ما كانش يعرف <b>ليه</b> قوانينه صح! طلّعها من أرقام رصدها تيخو براهي <b>بالعين المجردة</b> من غير تلسكوب. نشر أول قانونين سنة <b>1609</b> والتالت سنة <b>1619</b>، وفضلوا حوالي 70 سنة من غير تفسير، لحد ما نيوتن فسّرهم بالجاذبية سنة <b>1687</b>.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="7gf6YpdvtE0" data-title="Newtonian Gravity: Crash Course Physics #8"></div><figcaption class="ar">إنجليزي · الجاذبية ونيوتن وكبلر من Crash Course</figcaption></figure>
+          <figure><div class="cl-video" data-yt="P7vc4e8efus" data-title="Kepler's Three Laws - Simply Explained with Animation"></div><figcaption class="ar">إنجليزي · قوانين كبلر التلاتة بالأنيميشن</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: r من فين؟">
+        <h2>فخ امتحان · الارتفاع مش هو r</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«القمر على ارتفاع <span class="en">3.6 × 10⁷ m</span>، يبقى <span class="en">r = 3.6 × 10⁷ m</span>.» ده بُعده عن <strong>السطح</strong>.</div>
+          <div class="ar"><b>✓ الصح</b>r دايمًا من <strong>المركز</strong>:<br><span class="en">r = R + h = 4.2 × 10⁷ m</span></div>
+        </div>
+        <div class="cl-trapbox ar">وفي كبلر التالت: <b>كعّب</b> a الأول، وبعدين خد <b>الجذر التربيعي</b>. <span class="en">T = 64</span> لكويكب <span class="en">4.0 AU</span> معناها إنك نسيت الجذر.</div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: مفيش جاذبية فوق؟">
+        <h2>فخ امتحان · رواد الفضاء بيطيروا ليه؟</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«عشان مفيش جاذبية عند محطة الفضاء.» لو مفيش، المحطة كانت مشيت على <strong>المماس</strong> وراحت!</div>
+          <div class="ar"><b>✓ الصح</b>عند <span class="en">r = 6.8 × 10⁶ m</span>:<br><span class="en">g = 8.6 N kg⁻¹</span><br>هما والمحطة في <strong>سقوط حر</strong> مع بعض طول الوقت.</div>
+        </div>
+        <div class="cl-trapbox ar">الجاذبية هناك حوالي <b>88%</b> من اللي على الأرض. ومن غيرها مفيش مدار أصلًا.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>القمر الثابت</b><span class="ar" style="display:block">زمن الدورة بيحدده <strong>نصف قطر المدار وكتلة الأرض</strong> بس. عند <span class="en">4.2 × 10⁷ m</span> بيطلع قد لفة الأرض بالظبط. فلو القمر فوق خط الاستواء وبيلفّ في نفس اتجاهها، بيبان ثابت.</span></div>
+        <ul class="cl-summary">
+          <li><span class="cl-math">F = G m₁ m₂ / r²</span></li>
+          <li><span class="cl-math">v² = G M / r</span> <span class="ar">: أبعد = أبطأ</span></li>
+          <li><span class="cl-math">T² / a³ = 4π² / (G M)</span></li>
+          <li class="ar">الأقرب والأبعد: <span class="en">r₁ v₁ = r₂ v₂</span></li>
+          <li><span class="cl-math">g = G M / r²</span> <span class="ar">، و r من المركز</span></li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 77</span></h2>
+        <p><span class="ex-ar">«زِن» الشمس! الزمن الدوري للأرض حول الشمس <b>3.156 × 10⁷ s</b> ونصف المحور الأكبر لمدارها <b>1.496 × 10¹¹ m</b>. احسب كتلة الشمس.</span><span class="ex-en">Weigh the Sun! The Earth's orbital period is <b>3.156 × 10⁷ s</b> and its semi-major axis is <b>1.496 × 10¹¹ m</b>. Find the mass of the Sun.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><span class="cl-math">T² / a³ = 4π² / (G M)</span></p>
+          <p><span class="cl-math">M = 4π² a³ / (G T²)</span></p>
+          <p><span class="cl-math">M = <b>1.99 × 10³⁰ kg</b></span></p>
+          <p class="ar">نفس الفكرة بتوزن أي كوكب ليه قمر: محتاج بس <b>بُعد القمر وزمنه الدوري</b>. من آيو تطلع كتلة المشتري <span class="en">1.9 × 10²⁷ kg</span>.</p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">إذا تضاعفت المسافة بين جسمين، فإن قوة الجاذبية بينهما:</span><span class="ex-en">If the distance between two bodies doubles, the gravitational force between them:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">تتضاعف</span><span class="ex-en">doubles</span></button><button class="cl-opt"><span class="ex-ar">تقل إلى النصف</span><span class="ex-en">becomes one half</span></button><button class="cl-opt" data-right><span class="ex-ar">تقل إلى الربع</span><span class="ex-en">becomes one quarter</span></button></div>
+            <div class="cl-why ar">تربيع عكسي: <span class="en">1 / 2² = 1 / 4</span>.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">مسافة مذنّب من الشمس عند أبعد نقطة <b>4.0</b> أضعاف مسافته عند أقرب نقطة. نسبة سرعته عند الأبعد إلى الأقرب:</span><span class="ex-en">A comet's farthest distance from the Sun is <b>4.0</b> times its nearest. The ratio of its speed at the farthest point to the nearest is:</span></p>
+            <div class="cl-opts"><button class="cl-opt" data-right>0.25</button><button class="cl-opt">0.50</button><button class="cl-opt">4.0</button><button class="cl-opt">0.063</button></div>
+            <div class="cl-why ar"><span class="en">v₂ / v₁ = r₁ / r₂ = 1 / 4.0</span>. الـ 4.0 مقلوبة: عند الأبعد لازم يكون أبطأ.</div>
+          </div>
+          <div class="cl-q" data-hint="T² = a³ (years, AU)">
+            <p><span class="ex-ar">نصف المحور الأكبر لمدار كويكب <b>9.0 AU</b>. زمنه الدوري:</span><span class="ex-en">An asteroid has semi-major axis <b>9.0 AU</b>. Its period is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">9.0 years</button><button class="cl-opt">81 years</button><button class="cl-opt" data-right>27 years</button><button class="cl-opt">729 years</button></div>
+            <div class="cl-why ar"><span class="en">T² = 9.0³ = 729 → T = 27</span>. الـ 729 نسيت الجذر.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">جسمان كتلة كل منهما <b>40 kg</b> على بُعد <b>3.0 m</b> (<b>G = 6.7 × 10⁻¹¹ N m² kg⁻²</b>). قوة الجاذبية بينهما:</span><span class="ex-en">Two <b>40 kg</b> bodies are <b>3.0 m</b> apart (<b>G = 6.7 × 10⁻¹¹ N m² kg⁻²</b>). The gravitational force between them is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">3.6 × 10⁻⁸ N</button><button class="cl-opt" data-right>1.2 × 10⁻⁸ N</button><button class="cl-opt">3.0 × 10⁻¹⁰ N</button><button class="cl-opt">1.1 × 10⁻⁷ N</button></div>
+            <div class="cl-why ar"><span class="en">6.7 × 10⁻¹¹ × 1600 / 9.0</span>. الـ 3.6 قسمت على 3.0 من غير تربيع.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">تعتمد قيمة <b>T² / r³</b> لأقمار المشتري على:</span><span class="ex-en">The value of <b>T² / r³</b> for Jupiter's moons depends on:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">كتلة القمر</span><span class="ex-en">the mass of the moon</span></button><button class="cl-opt"><span class="ex-ar">سرعة القمر</span><span class="ex-en">the speed of the moon</span></button><button class="cl-opt" data-right><span class="ex-ar">كتلة المشتري</span><span class="ex-en">the mass of Jupiter</span></button></div>
+            <div class="cl-why ar"><span class="en">4π² / (G M)</span>، وM هي كتلة الجسم اللي في المركز.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يكون الكوكب أسرع ما يمكن في مداره حول الشمس عندما يكون:</span><span class="ex-en">A planet moves fastest in its orbit around the Sun when it is:</span></p>
+            <div class="cl-opts"><button class="cl-opt" data-right><span class="ex-ar">أقرب ما يمكن للشمس</span><span class="ex-en">nearest to the Sun</span></button><button class="cl-opt"><span class="ex-ar">أبعد ما يمكن عنها</span><span class="ex-en">farthest from the Sun</span></button><button class="cl-opt"><span class="ex-ar">سرعته ثابتة دائمًا</span><span class="ex-en">its speed is always constant</span></button></div>
+            <div class="cl-why ar">الخط قصير هناك، فلازم يتحرك أسرع عشان يمسح نفس المساحة.</div>
+          </div>
+          <div class="cl-q" data-hint="g = G M / r²">
+            <p><span class="ex-ar">شدة مجال الجاذبية على سطح الأرض <b>9.8 N kg⁻¹</b>. قيمتها على ارتفاع يساوي نصف قطر الأرض فوق السطح:</span><span class="ex-en">The field strength on the Earth's surface is <b>9.8 N kg⁻¹</b>. At a height of one Earth radius above the surface it is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">9.8 N kg⁻¹</button><button class="cl-opt">4.9 N kg⁻¹</button><button class="cl-opt" data-right>2.5 N kg⁻¹</button><button class="cl-opt">0 N kg⁻¹</button></div>
+            <div class="cl-why ar">البُعد عن المركز بقى <span class="en">2R</span>، فالـ g بتبقى الربع.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يبدو القمر الصناعي ثابتًا في السماء لأن:</span><span class="ex-en">A satellite looks fixed in the sky because:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">سرعته تساوي صفرًا</span><span class="ex-en">its speed is zero</span></button><button class="cl-opt" data-right><span class="ex-ar">زمنه الدوري يساوي زمن دوران الأرض</span><span class="ex-en">its period equals the Earth's rotation period</span></button><button class="cl-opt"><span class="ex-ar">لا توجد جاذبية عنده</span><span class="ex-en">there is no gravity there</span></button></div>
+            <div class="cl-why ar">بيتحرك بسرعة حوالي <span class="en">3.1 km s⁻¹</span>، بس بيلفّ مع الأرض.</div>
+          </div>
+        </div>
+      </section>
+    </article>
   </section>
   <!-- CH1:END -->
 
@@ -2777,14 +3046,15 @@
 
 </main>
 
-<script src="labs/mech-engine.js?v=7"></script>
-<script src="labs/ch1-data.js?v=7"></script>
+<script src="labs/mech-engine.js?v=8"></script>
+<script src="labs/ch1-data.js?v=8"></script>
 <script src="labs/mech-kit.js?v=6"></script>
 <script src="labs/mech-projectile.js?v=2"></script>
 <script src="labs/mech-statics.js?v=2"></script>
 <script src="labs/mech-energy.js?v=1"></script>
 <script src="labs/mech-collide.js?v=1"></script>
 <script src="labs/mech-circle.js?v=1"></script>
+<script src="labs/mech-gravity.js?v=1"></script>
 <script src="comnt/comnt-lang.js?v=2"></script>
 <script src="comnt/comnt-lesson.js?v=5"></script>
 <script src="comnt/comnt-nav.js?v=2"></script>
