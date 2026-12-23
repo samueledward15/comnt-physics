@@ -136,5 +136,23 @@ I7 = M.impulse(.4, M.vec(10, 0), M.polar(10, 120)); eq('p45 d', I7.mag, 6.93); e
 eq('p45 exam J', .5 * 8, 4.0); eq('p45 exam F', M.avgForce(4, .04), 100);
 eq('phone from 1.0 m: speed', Math.sqrt(2 * 9.8), 4.43); eq('phone 0.20 kg: Δp', .2 * Math.sqrt(19.6), .885); eq('  tile 5 ms', M.avgForce(.8854, .005), 177); eq('  bed 100 ms', M.avgForce(.8854, .1), 8.85);
 
+console.log('— 1-8 · conservation of momentum (p. 46–52), right = +');
+eq('p48 quick', 3 * 4 - 2 * 6, 0); eq('p49 a', M.collide(1.2, 3, 2.8, -2).vA, -.50);
+let S8 = M.split2d(.2 * 2, 90, 30); eq('p49 b vA', S8.pA / .2, 1.155); eq('p49 b vB', S8.pB / .8, .577);
+eq('p50 a', (2 * 4 - 3 * 4 - 3 * 2) / 2, -5.0); eq('p50 b', 3 * 10 / 5, 6.0); S8 = M.split2d(4, 45, 45); eq('p50 c vA', S8.pA / 1, 2.83); eq('p50 c vB', S8.pB / 2, 1.41);
+eq('p51 exam', M.collide(1.5, 2, .5, 0).vA, 1.5); eq('p51 a', M.collide(2, 3, 1, 0).vA, 2.0); eq('p51 b', (2 * 4.5 + 5 * .4 - 5 * 2.6) / 2, -1.0);
+eq('p52 c', 4 * 9 / 3, 12); eq('p52 d with (2/3)m', -(2 / 3) / (1 / 3), -2); S8 = M.split2d(.4, 60, 30); eq('p52 e vA', S8.pA / .2, 1.0); eq('p52 e vB', S8.pB / .6, .577);
+S8 = M.split2d(10, 60, 90); eq('p52 f vA', S8.pA / 4, 5.0); eq('p52 f vB', S8.pB / 1, 17.3); eq('l18 trap: sizes do not add', .2 * 1.155 + .8 * .577, .693);
+eq('l18 boat: 60 kg at 2.0, boat 120 kg', 60 * 2 / 120, 1.0); eq('l18 boat 300 kg', 120 / 300, .40);
+
+console.log('— 1-9 · momentum and energy (p. 53–58), right = +');
+let C9 = M.collide(1, 4, 1.5, 0, .25); eq('p56 vA', C9.vA, 1.0); eq('p56 vB', C9.vB, 2.0); eq('p56 before', C9.k0, 8.0); eq('p56 after', C9.k1, 3.5); eq('p56 lost', C9.lost, 4.5);
+eq('p55 quick', M.ke(2, 4), 16); C9 = M.collide(2, 4, 3, 0); eq('p57 v', C9.vA, 1.6); eq('p57 after', C9.k1, 6.4); eq('p57 lost', C9.lost, 9.6);
+C9 = M.collide(2, 4, 1, -6, .5); eq('p57 a: A goes LEFT', C9.vA, -1.0); eq('p57 a: B', C9.vB, 4.0); eq('p57 a before', C9.k0, 34); eq('p57 a after', C9.k1, 9); eq('p57 a lost', C9.lost, 25); eq('  as printed Σp after = 6, not 2', 2 * 1 + 1 * 4, 6);
+eq('p58 a p before', 2 * 8 + 1 * 2, 18); eq('p58 a p after', 2 * 5 + 1 * 8, 18); eq('p58 a lost', M.ke(2, 8) + M.ke(1, 2) - M.ke(2, 5) - M.ke(1, 8), 9.0); eq('p58 a e', M.restitution(8, 2, 5, 8), .5);
+eq('p58 b p', .1 * 3 - .2 * 2, .1 * -1); eq('p58 b lost', M.ke(.1, 3) + M.ke(.2, 2) - M.ke(.1, 1), .80);
+C9 = M.collide(1, 4, 1.5, 0); eq('p58 c v', C9.vA, 1.6); eq('p58 c lost', C9.lost, 4.8); C9 = M.collide(.2, 10, .3, -5); eq('p58 d v', C9.vA, 1.0); eq('p58 d before', C9.k0, 13.75); eq('p58 d lost', C9.lost, 13.5);
+C9 = M.collide(2, 3, 2, 0, 1); eq('equal masses, elastic: A stops', C9.vA, 0); eq('  B takes its speed', C9.vB, 3); eq('  no loss', C9.lost, 0);
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

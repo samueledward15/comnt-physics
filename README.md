@@ -6,6 +6,7 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `index.html` – the app shell; chapter folders are generated from `src/ch<N>-l*.html` by `python3 src/build.py`
 - `labs/mech-engine.js` – the physics (pure functions); `tests/mech.test.js` checks every number against the book
 - `labs/mech-kit.js|css`, `labs/mech-projectile.js`, `labs/ch1-data.js` – vector diagrams and labs
+- `labs/mech-collide.js`: push-off, head-on collision (stick / e) and 2-D collision labs (1-8, 1-9)
 - `labs/mech-energy.js`: lifts, stairs, Sankey, phone-landing and ball-and-bat labs (1-6, 1-7)
 - `labs/mech-statics.js`: ruler, moment, cables, free-body and power-line labs (1-4, 1-5)
 - `comnt/` – Comnt lesson engine, navigation, exam-language switch (`comnt-lang.*`)

@@ -91,6 +91,18 @@
   function impulse(m, vi, vf) { const p1 = scale(vi, m), p2 = scale(vf, m), J = sub(p2, p1); return { p1, p2, J, mag: mag(J), dir: mag(J) < 1e-9 ? null : angle(J) }; }
   const avgForce = (J, dt) => J / dt;
 
+  // ---------- 1-8 / 1-9 · conservation of momentum, collisions ----------
+  const ke = (m, v) => m * v * v / 2;
+  /** head-on collision on a line, right = +. e = coefficient of restitution (0 = they stick, 1 = elastic) */
+  function collide(mA, vA, mB, vB, e = 0) {
+    const p = mA * vA + mB * vB, u = p / (mA + mB), r = e * (vA - vB), a = u - mB * r / (mA + mB), b = u + mA * r / (mA + mB);
+    const k0 = ke(mA, vA) + ke(mB, vB), k1 = ke(mA, a) + ke(mB, b);
+    return { p, vA: a, vB: b, p2: mA * a + mB * b, k0, k1, lost: k0 - k1 };
+  }
+  const restitution = (vA, vB, a, b) => (b - a) / (vA - vB);
+  /** total momentum p along +x splits: A leaves at a° above, B at b° below the axis → the two momenta */
+  function split2d(p, a, b) { const s = Math.sin((a + b) * RAD); return { pA: p * Math.sin(b * RAD) / s, pB: p * Math.sin(a * RAD) / s }; }
+
   // ---------- number formatting for read-outs ----------
   /** Round to `sig` significant figures and drop trailing zeros only when asked. */
   function round(v, dp = 2) { const k = 10 ** dp; return Math.round(v * k) / k; }
@@ -100,6 +112,6 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, round, fmt };
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

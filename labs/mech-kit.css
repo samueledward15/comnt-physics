@@ -74,3 +74,7 @@ body.mk-noscroll { overflow: hidden; }
 .cl-answer { white-space: nowrap; display: inline-block; }
 .cl-table td .cl-term, .cl-table td .cl-term * { color: #013869; }
 [data-kit="physics"] .cl-wrongright > div:last-child { color: #013869; }  /* white on mint was hard to read */
+.mk-read.is-bad { border-color: #FFA94D; }
+.cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="e"] > svg { max-height: 31vh; }
+@media (max-width: 520px) { .cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="e"] > svg { max-height: 19vh; } }
+@media (min-width: 521px) { .cl-lab:not(.mk-fs) [data-mk="collide"][data-mode="stick"] > svg { max-height: 28vh; } }

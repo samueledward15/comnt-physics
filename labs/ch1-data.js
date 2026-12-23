@@ -290,3 +290,45 @@
     { id: 'v', type: 'vec', from: [-.8, 1], v: [1.4, 0], color: 'mint', label: '2.0 m s⁻¹', side: -1, off: 16 }, { id: 'F', type: 'vec', from: [.8, 0], v: [2.2, 0], color: 'cur', label: '5.0 N', side: -1, off: 16 },
     { type: 'box', from: [4.2, -.55], to: [6, .6], color: 'sky', o: .25 }, { id: 'vf', type: 'vec', from: [4, 1], v: [2.2, 0], color: 'yel', label: s('v', 'f') + '= ?', side: -1, off: 16 }] };
 })();
+
+/* ---------- conservation of momentum (1-8), collisions and energy (1-9) ---------- */
+(function () {
+  'use strict';
+  const M = window.ComntMech, D = window.MK.diagrams, pol = (r, a) => { const v = M.polar(r, a); return [v.x, v.y]; };
+  const s = (b, x) => `${b}<tspan dy="5" font-size="11">${x}</tspan><tspan dy="-5"> </tspan>`;
+  const CO = { A: 'sky', B: 'cur', AB: 'yel' };
+  /** one body on the track: x, name, mass text, velocity (signed length) and its text */
+  const body = (id, x, y, n, m, v, t) => [{ id, type: 'dot', at: [x, y], color: CO[n] || 'sky', r: 14 }, { id, type: 'text', at: [x, y - .62], text: `${n}  ${m}`, color: 'ink', size: 13 },
+    ...(v ? [{ id, type: 'vec', from: [x - Math.sign(v) * .3, y + .62], v: [v, 0], color: CO[n] || 'sky', w: 4 }] : []), { id, type: 'text', at: [x + v / 2 - (v ? Math.sign(v) * .3 : 0), y + 1.02], text: t, color: CO[n] || 'sky', size: 14 }];
+  const line = (x0, x1, y) => ({ type: 'line', from: [x0, y - .3], to: [x1, y - .3], color: 'ink', w: 2.5 });
+  const mid = { type: 'vec', from: [3.4, 0], v: [.9, 0], color: 'org', w: 4 };
+  const two = (aria, items) => ({ aria, pad: .45, items: [line(-.6, 3.1, 0), mid, line(4.6, 8.3, 0), { type: 'line', from: [0, 1.15], to: [0, 1.15] }, { type: 'line', from: [0, -.7], to: [0, -.7] }].concat(...items) });
+
+  D['l18-inside'] = { aria: 'During the collision A and B push each other with equal and opposite forces', pad: .5, items: [
+    { type: 'dot', at: [0, 0], color: 'sky', r: 24 }, { type: 'dot', at: [.92, 0], color: 'cur', r: 24 }, { type: 'text', at: [0, .8], text: 'A', color: 'sky', size: 18 }, { type: 'text', at: [.92, .8], text: 'B', color: 'cur', size: 18 },
+    { type: 'vec', from: [-.5, 0], v: [-1.8, 0], color: 'org', label: '−F', side: 1, off: 18 }, { type: 'vec', from: [1.42, 0], v: [1.8, 0], color: 'org', label: '+F', side: -1, off: 18 }, { type: 'line', from: [0, -.6], to: [0, -.6] }] };
+  D['l18-a'] = two('Before: A 1.2 kg at +3.0, B 2.8 kg at −2.0. After: together to the left', [body('A', .3, 0, 'A', '1.2 kg', 1.2, '+3.0'), body('B', 2.4, 0, 'B', '2.8 kg', -.8, '−2.0'), body('AB', 6.6, 0, 'AB', '4.0 kg', -.7, 'v′ = ?')]);
+  D['l18-c'] = two('Before: A 2.0 kg at +4.0, B 3.0 kg at −4.0. After: B at +2.0', [body('A', .3, 0, 'A', '2.0 kg', 1, '+4.0'), body('B', 2.4, 0, 'B', '3.0 kg', -1, '−4.0'), body('Aa', 5.4, 0, 'A', '2.0 kg', 0, 'v′ = ?'), body('Ba', 7.2, 0, 'B', '3.0 kg', .7, '+2.0')]);
+  D['l18-split'] = two('A body at rest breaks into A 3.0 kg to the left at 10 and B 5.0 kg', [body('AB', 1.3, 0, 'AB', '8.0 kg', 0, 'v = 0'), body('A', 6, 0, 'A', '3.0 kg', -1.3, '−10'), body('B', 7, 0, 'B', '5.0 kg', .8, 'v = ?')]);
+  /** 2-D: A comes in along +x, leaves at a° up; B leaves at b° down */
+  const flat = (aria, a, b, o) => ({ aria, pad: .5, items: [{ type: 'line', from: [-3.2, 0], to: [3, 0], dash: true }, { id: 'in', type: 'dot', at: [-3, 0], color: 'sky', r: 13 }, { id: 'in', type: 'vec', from: [-2.6, 0], v: [1.7, 0], color: 'sky', label: o.v, side: -1, off: 16 }, { id: 'in', type: 'text', at: [-3, -.55], text: 'A ' + o.ma, size: 13 },
+    { type: 'dot', at: [0, 0], color: 'cur', r: 13 }, { type: 'text', at: [-.5, -.55], text: 'B ' + o.mb, size: 13 }, { id: 'A', type: 'vec', from: pol(.25, a), v: pol(o.la, a), color: 'sky', label: s('v′', 'A'), side: 1, off: 20, at: .8 }, { id: 'B', type: 'vec', from: pol(.25, -b), v: pol(o.lb, -b), color: 'cur', label: s('v′', 'B'), side: 1, off: 20, at: .85 },
+    ...(a < 90 ? [{ type: 'angle', at: [0, 0], a1: 0, a2: a, label: a + '°', r: .8, lr: 18 }] : []), { id: 'B', type: 'angle', at: [0, 0], a1: -b, a2: 0, label: b + '°', r: 1.1, lr: 20 },
+    { id: 'By', type: 'line', from: [pol(o.lb + .25, -b)[0], 0], to: pol(o.lb + .25, -b), dash: true, color: 'mint', w: 3 }, { id: 'Bx', type: 'line', from: [.2, 0], to: [pol(o.lb + .25, -b)[0], 0], color: 'org', w: 4 }] });
+  D['l18-b'] = flat('A leaves straight up, B leaves 30 degrees below the line', 90, 30, { v: '2.0 m s⁻¹', ma: '0.20 kg', mb: '0.80 kg', la: 1.7, lb: 2 });
+  D['l18-e'] = flat('A leaves at 60 degrees above, B at 30 degrees below', 60, 30, { v: '2.0 m s⁻¹', ma: '0.20 kg', mb: '0.60 kg', la: 1.8, lb: 1.7 });
+  D['l18-rocket'] = { aria: 'The gases get momentum backwards, the rocket gets equal momentum forwards', pad: .5, items: [{ type: 'box', from: [-.9, -.35], to: [1.3, .35], color: '#FFFBF3', o: .85 }, { type: 'box', from: [-1.15, -.5], to: [-.85, .5], color: 'cur', o: .9 },
+    { type: 'vec', from: [1.5, 0], v: [2.2, 0], color: 'yel', label: '+Δp', side: -1, off: 18 }, { type: 'vec', from: [-1.4, 0], v: [-2.2, 0], color: 'org', label: '−Δp', side: 1, off: 18 }, { type: 'line', from: [0, .8], to: [0, .8] }] };
+
+  // 1-9
+  const bar = (x, h, c, o) => ({ type: 'box', from: [x, 0], to: [x + 1, h], color: c, o: o || .75 }), tx = (x, y, t, c, z) => ({ type: 'text', at: [x, y], text: t, color: c || 'ink', size: z || 14 });
+  D['l19-bars'] = { aria: 'Momentum bars are equal before and after; the kinetic energy bar is shorter after', pad: .4, items: [
+    { type: 'line', from: [-.3, 0], to: [2.8, 0], color: 'ink', w: 3 }, bar(0, 2.4, 'sky'), bar(1.5, 2.4, 'sky'), tx(1.25, 2.85, 'Σp', 'sky', 18), tx(1.25, 1.2, '=', 'yel', 22),
+    { type: 'line', from: [4, 0], to: [7.1, 0], color: 'ink', w: 3 }, bar(4.3, 2.4, 'mint'), bar(5.8, 1.1, 'mint'), bar(5.8, 2.4, 'org', .22), tx(5.55, 2.85, s('E', 'k'), 'mint', 18), tx(5.55, .6, '&gt;', 'yel', 22), tx(6.3, 1.75, '♨', 'org', 18),
+    tx(.5, -.35, '1'), tx(2, -.35, '2'), tx(4.8, -.35, '1'), tx(6.3, -.35, '2')] };
+  D['l19-ex'] = two('Before: A 1.0 kg at +4.0, B 1.5 kg at rest. After: both velocities unknown', [body('A', .3, 0, 'A', '1.0 kg', 1.2, '+4.0'), body('B', 2.4, 0, 'B', '1.5 kg', 0, '0'), body('Aa', 5.2, 0, 'A', '1.0 kg', 0, 'v′ = ?'), body('Ba', 7, 0, 'B', '1.5 kg', 0, 'v′ = ?')]);
+  D['l19-after'] = two('Before: A +4.0, B at rest. After: A +1.0, B +2.0', [body('b', .3, 0, 'A', '1.0 kg', 1.2, '+4.0'), body('b', 2.4, 0, 'B', '1.5 kg', 0, '0'), body('a', 5.2, 0, 'A', '1.0 kg', .45, '+1.0'), body('a', 7, 0, 'B', '1.5 kg', .8, '+2.0')]);
+  D['l19-stick'] = two('A 2.0 kg at +4.0 hits B 3.0 kg at rest and they stick', [body('A', .3, 0, 'A', '2.0 kg', 1.2, '+4.0'), body('B', 2.4, 0, 'B', '3.0 kg', 0, '0'), body('AB', 6.2, 0, 'AB', '5.0 kg', .7, 'v′ = ?')]);
+  D['l19-chase'] = two('Before: A +8.0, B +2.0. After: A +5.0, B +8.0', [body('b', .2, 0, 'A', '2.0 kg', 1.5, '+8.0'), body('b', 2.2, 0, 'B', '1.0 kg', .5, '+2.0'), body('a', 5, 0, 'A', '2.0 kg', 1, '+5.0'), body('a', 6.8, 0, 'B', '1.0 kg', 1.5, '+8.0')]);
+  D['l19-wrong'] = two('As printed: before A +4.0, B −6.0; after A +1.0, B +4.0', [body('b', .3, 0, 'A', '2.0 kg', .9, '+4.0'), body('b', 2.5, 0, 'B', '1.0 kg', -1.2, '−6.0'), body('a', 5.2, 0, 'A', '2.0 kg', .4, '+1.0 ؟'), body('a', 7, 0, 'B', '1.0 kg', .9, '+4.0')]);
+})();

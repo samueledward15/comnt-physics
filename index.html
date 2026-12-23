@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="comnt/comnt-lesson.css?v=3">
   <link rel="stylesheet" href="comnt/comnt-nav.css?v=2">
   <link rel="stylesheet" href="comnt/comnt-lang.css?v=3">
-  <link rel="stylesheet" href="labs/mech-kit.css?v=5">
+  <link rel="stylesheet" href="labs/mech-kit.css?v=6">
 </head>
 <body data-kit="physics">
 
@@ -1727,8 +1727,516 @@
         </div>
       </section>
     </article>
-    <article class="cl-unit" data-id="l18" data-num="1-8" data-title="حفظ كمية الحركة" data-soon></article>
-    <article class="cl-unit" data-id="l19" data-num="1-9" data-title="كمية التحرك والطاقة الميكانيكية" data-soon></article>
+    <!-- ===================== LESSON 1-8 · book p.46–52 ===================== -->
+    <article class="cl-unit" data-id="l18" data-num="1-8" data-title="حفظ كمية الحركة"
+             data-teaser="نزلت من القارب لقدّام، فالقارب جري لورا. مين زقّه؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-8</span>
+        <h1>حفظ كمية الحركة</h1>
+        <div class="cl-mint ar" data-pose="wow">رحلة في النيل خلصت، وإنت بتنزل من قارب صغير على الرصيف. خطيت لقدّام، فالقارب جري لورا من تحتك! مع إن محدش زقّه.</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">ليه القارب بيرجع لورا؟ وإيه اللي بيحدد سرعته؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">لو القارب محمّل صناديق، هيجري أسرع ولا أبطأ؟</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تشرح ليه كمية التحرك الكلية لـ<span class="cl-term" data-ar="نظام معزول" data-en="isolated system"></span> بتفضل ثابتة.</li>
+          <li class="ar">تحسب سرعة مجهولة قبل أو بعد <span class="cl-term" data-ar="التصادم" data-en="collision"></span> أو الانفجار.</li>
+          <li class="ar">تطبّق القانون على محورين لما الحركة تبقى في مستوى.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">يتلقى قارب فارغ وقارب محمَّل بصناديق الدفع نفسه. أي القاربين يرتد بسرعة أكبر؟</span><span class="ex-en">An empty boat and a boat loaded with boxes receive the same impulse. Which one recoils faster?</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt" data-right><span class="ex-ar">الفارغ</span><span class="ex-en">the empty one</span></button>
+            <button class="cl-opt"><span class="ex-ar">المحمَّل</span><span class="ex-en">the loaded one</span></button>
+            <button class="cl-opt"><span class="ex-ar">السرعتان متساويتان</span><span class="ex-en">both have the same speed</span></button>
+          </div>
+          <div class="cl-why ar">نفس الدفع يعني نفس كمية التحرك <span class="en">mv</span>. الكتلة الصغيرة لازم سرعتها تبقى أكبر عشان توصل لنفس الرقم.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل الزقّة">
+        <h2>معمل الزقّة</h2>
+        <p class="ar">تجربة الكتاب (ص 47): اتنين على كراسي بعجل بيزقّوا بعض من السكون. غيّر الكتل وقوة الزقّة، وقارن <b style="color:#EFD349">كمية التحرك</b> بالسرعة.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Push-Off Lab</div>
+          <div data-mk="push"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="قوى داخلية وقوى خارجية">
+        <h2>ليه محفوظة؟ القوى جوه البيت</h2>
+        <div data-mk="diagram" data-d="l18-inside"></div>
+        <p class="ar">A بيزقّ B، وB بيزقّ A <b>بنفس القوة، عكس الاتجاه، ولنفس الزمن</b>. يبقى اللي واحد بيكسبه من كمية التحرك، التاني بيخسره بالظبط.</p>
+        <p class="ar">دي <span class="cl-term" data-ar="قوى داخلية" data-en="internal forces"></span>. اللي يقدر يغيّر المجموع هو <span class="cl-term" data-ar="قوة خارجية" data-en="external force"></span> من برّه النظام، زي احتكاك الأرض.</p>
+        <div class="cl-check ar">نظام معزول = <b>الدفع الخارجي المحصل صفر</b>.</div>
+      </section>
+
+      <section data-step="concept" data-title="القانون">
+        <h2>المجموع قبل = المجموع بعد</h2>
+        <div class="cl-formula"><span class="cl-math">m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</span><small class="ar">الشرطة ′ يعني «بعد التصادم»</small></div>
+        <p class="ar">خطوات ثابتة لأي مسألة:</p>
+        <ul class="cl-goals">
+          <li class="ar">حدد <b>النظام</b>: مين الأجسام اللي بتحسبها؟</li>
+          <li class="ar">اختار <b>الاتجاه الموجب</b>، واللي عكسه سالب.</li>
+          <li class="ar">اكتب <span class="en">Σp</span> قبل، وساويها بـ <span class="en">Σp</span> بعد، وبعدها عوّض.</li>
+        </ul>
+        <div class="cl-check ar">لو التحموا: سرعة واحدة <span class="en">v′</span> والكتلتين مجموعين.</div>
+      </section>
+
+      <section data-step="explore" data-title="معمل التصادم والالتحام">
+        <h2>معمل التصادم والالتحام</h2>
+        <p class="ar">العربيتين بيلزقوا في بعض. أسهم كمية التحرك قبل وبعد لازم تنتهي عند <b style="color:#EFD349">نفس الخط الأصفر</b>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Sticky Carts Lab</div>
+          <div data-mk="collide" data-mode="stick"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: اتصادموا والتحموا">
+        <h2>مثال محلول 1 · <span class="cl-muted" style="font-size:.6em">ص 49 (أ)</span></h2>
+        <p><span class="ex-ar">يتحرك A كتلته <b>1.2 kg</b> في الاتجاه الموجب بسرعة <b>3.0 m s⁻¹</b>، وB كتلته <b>2.8 kg</b> في الاتجاه السالب بسرعة <b>2.0 m s⁻¹</b>، فيتصادمان ويلتصقان. أوجد سرعتهما بعد التصادم.</span><span class="ex-en">A (<b>1.2 kg</b>) moves in the positive direction at <b>3.0 m s⁻¹</b> and B (<b>2.8 kg</b>) in the negative direction at <b>2.0 m s⁻¹</b>. They collide and stick. Find their velocity afterwards.</span></p>
+        <div data-mk="diagram" data-d="l18-a"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="قبل" data-hl="A,B"><span class="cl-math">1.2 × 3.0 + 2.8 × (−2.0) = −2.0</span></li>
+          <li data-label="بعد" data-hl="AB"><span class="cl-math">(1.2 + 2.8) v′ = 4.0 v′</span></li>
+          <li data-label="ساوي" data-hl="AB"><span class="cl-math">v′ = −2.0 / 4.0 = </span><span class="cl-answer">−0.50 m s⁻¹</span></li>
+          <li data-label="منطقي؟" data-hl="A,B,AB"><span class="ar">B كمية تحركه أكبر (5.6 ضد 3.6)، فالاتنين راحوا في اتجاهه.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: كل واحد في سكة">
+        <h2>مثال محلول 2 · <span class="cl-muted" style="font-size:.6em">ص 50 (أ)</span></h2>
+        <p><span class="ex-ar">يتحرك A كتلته <b>2.0 kg</b> بسرعة <b>+4.0 m s⁻¹</b>، وB كتلته <b>3.0 kg</b> بسرعة <b>−4.0 m s⁻¹</b>، فيتصادمان. إذا أصبحت سرعة B بعد التصادم <b>+2.0 m s⁻¹</b>، فأوجد سرعة A.</span><span class="ex-en">A (<b>2.0 kg</b>) moves at <b>+4.0 m s⁻¹</b> and B (<b>3.0 kg</b>) at <b>−4.0 m s⁻¹</b>. They collide and B then moves at <b>+2.0 m s⁻¹</b>. Find the velocity of A.</span></p>
+        <div data-mk="diagram" data-d="l18-c"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="قبل" data-hl="A,B"><span class="cl-math">2.0 × 4.0 + 3.0 × (−4.0) = −4.0</span></li>
+          <li data-label="بعد" data-hl="Aa,Ba"><span class="cl-math">2.0 v<sub>A</sub>′ + 3.0 × 2.0 = 2.0 v<sub>A</sub>′ + 6.0</span></li>
+          <li data-label="ساوي" data-hl="Aa"><span class="cl-math">2.0 v<sub>A</sub>′ = −10 → v<sub>A</sub>′ = </span><span class="cl-answer">−5.0 m s⁻¹</span></li>
+          <li data-label="المعنى" data-hl="A,Aa"><span class="ar">السالب: A ارتد وراح عكس اتجاهه الأصلي.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: جسم ساكن انقسم">
+        <h2>مثال محلول 3 · <span class="cl-muted" style="font-size:.6em">ص 50 (ب)</span></h2>
+        <p><span class="ex-ar">ينقسم جسم ساكن كتلته <b>8.0 kg</b> إلى A كتلته <b>3.0 kg</b> وB كتلته <b>5.0 kg</b>. إذا تحرك A يسارًا بسرعة <b>10 m s⁻¹</b>، فأوجد سرعة B واتجاهه.</span><span class="ex-en">A body of mass <b>8.0 kg</b> at rest breaks into A (<b>3.0 kg</b>) and B (<b>5.0 kg</b>). A moves left at <b>10 m s⁻¹</b>. Find the velocity of B.</span></p>
+        <div data-mk="diagram" data-d="l18-split"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="قبل" data-hl="AB"><span class="ar">ساكن، يعني المجموع <b>صفر</b>، ولازم يفضل صفر</span></li>
+          <li data-label="بعد" data-hl="A,B"><span class="cl-math">3.0 × (−10) + 5.0 v<sub>B</sub> = 0</span></li>
+          <li data-label="الناتج" data-hl="B"><span class="cl-math">v<sub>B</sub> = 30 / 5.0 = </span><span class="cl-answer">6.0 m s⁻¹</span> <span class="ar">يمينًا</span></li>
+        </ol>
+        <p class="ar cl-muted">الكتاب كاتب «يصطدم جسم ساكن إلى جسمين»، والمقصود «ينقسم».</p>
+      </section>
+
+      <section data-step="concept" data-title="في مستوى: محور محور">
+        <h2>طلعوا بزاوية؟ محور محور</h2>
+        <p class="ar">كمية التحرك متجهة، فمحفوظة على <b>كل محور لوحده</b>:</p>
+        <div class="cl-formula"><span class="cl-math">Σp<sub>x</sub> = Σp<sub>x</sub>′ &nbsp;·&nbsp; Σp<sub>y</sub> = Σp<sub>y</sub>′</span></div>
+        <p class="ar">لو A كان جاي على محور x وB ساكن، يبقى مجموع y <b>صفر</b> قبل وبعد. يعني اللي طالع لفوق لازم يساوي اللي نازل لتحت.</p>
+      </section>
+
+      <section data-step="explore" data-title="معمل التصادم بزاوية">
+        <h2>معمل التصادم بزاوية</h2>
+        <p class="ar">A كتلته <span class="en">1.0 kg</span> بيخبط B الساكن. غيّر الزوايا وشوف السرعات. المثلث اليمين بيجمع كميتي التحرك، ولازم يقفل على <b style="color:#EFD349">الأصلية</b>.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">2-D Collision Lab</div>
+          <div data-mk="glance"></div>
+        </div>
+      </section>
+
+      <section data-step="example" data-title="مثال: واحد لفوق وواحد لتحت">
+        <h2>مثال محلول 4 · <span class="cl-muted" style="font-size:.6em">ص 49 (ب)</span></h2>
+        <p><span class="ex-ar">على سطح أملس، يصطدم A (<b>0.20 kg</b>، <b>2.0 m s⁻¹</b>) بالجسم B الساكن (<b>0.80 kg</b>). يتحرك A بعدها عموديًا على اتجاهه، وB بزاوية <b>30°</b> كما بالشكل. أوجد السرعتين.</span><span class="ex-en">On a smooth surface A (<b>0.20 kg</b>, <b>2.0 m s⁻¹</b>) hits B (<b>0.80 kg</b>) at rest. A then moves at right angles to its path and B at <b>30°</b> as shown. Find both speeds.</span></p>
+        <div data-mk="diagram" data-d="l18-b"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="محور x" data-hl="in,B,Bx"><span class="cl-math">0.20 × 2.0 = 0.80 v<sub>B</sub>′ cos 30°</span></li>
+          <li data-label="B" data-hl="B,Bx"><span class="cl-math">v<sub>B</sub>′ = 0.40 / 0.693 = </span><span class="cl-answer">0.58 m s⁻¹</span></li>
+          <li data-label="محور y" data-hl="A,B,By"><span class="cl-math">0 = 0.20 v<sub>A</sub>′ − 0.80 v<sub>B</sub>′ sin 30°</span></li>
+          <li data-label="A" data-hl="A,By"><span class="cl-math">v<sub>A</sub>′ = 0.231 / 0.20 = </span><span class="cl-answer">1.2 m s⁻¹</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 50 و51</span></h2>
+        <p><span class="ex-ar"><b>1)</b> تصطدم العربة A (<b>2.0 kg</b>، <b>4.5 m s⁻¹</b>) بالعربة B (<b>5.0 kg</b>، <b>0.40 m s⁻¹</b>) المتحركة في الاتجاه نفسه. تصبح سرعة B <b>2.6 m s⁻¹</b> في اتجاهها الأصلي. أوجد سرعة A واتجاهها.</span><span class="ex-en"><b>1)</b> Cart A (<b>2.0 kg</b>, <b>4.5 m s⁻¹</b>) hits cart B (<b>5.0 kg</b>, <b>0.40 m s⁻¹</b>) moving the same way. B then moves at <b>2.6 m s⁻¹</b> in its original direction. Find the velocity of A.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary><p><span class="cl-math">9.0 + 2.0 = 2.0 v<sub>A</sub>′ + 13<br>v<sub>A</sub>′ = <b>−1.0 m s⁻¹</b></span></p><p class="ar">يعني A ارتدت عكس اتجاهها.</p></details>
+        <p style="margin-top:10px"><span class="ex-ar"><b>2)</b> يصطدم A (<b>1.0 kg</b>، <b>4.0 m s⁻¹</b>) بـ B الساكن (<b>2.0 kg</b>). ينحرف A بزاوية <b>45°</b> فوق الأفقي وB بزاوية <b>45°</b> أسفله. أوجد السرعتين.</span><span class="ex-en"><b>2)</b> A (<b>1.0 kg</b>, <b>4.0 m s⁻¹</b>) hits B (<b>2.0 kg</b>) at rest. A goes off <b>45°</b> above the horizontal and B <b>45°</b> below. Find both speeds.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary><p><b>y:</b> <span class="cl-math">v<sub>A</sub>′ = 2 v<sub>B</sub>′</span></p><p><b>x:</b> <span class="cl-math">4.0 = (v<sub>A</sub>′ + 2 v<sub>B</sub>′) cos 45°</span></p><p><span class="cl-math">v<sub>A</sub>′ = <b>2.8 m s⁻¹</b> , v<sub>B</sub>′ = <b>1.4 m s⁻¹</b></span></p></details>
+      </section>
+
+      <section data-step="irl" data-title="الصاروخ بيزقّ مين؟">
+        <h2>في حياتك · الصاروخ بيزقّ مين في الفضا؟</h2>
+        <div data-mk="diagram" data-d="l18-rocket"></div>
+        <p class="ar">مفيش هوا في الفضا يتزقّ عليه، ومع ذلك بيتسارع! الصاروخ بيزقّ <b>غازاته هو</b> لورا بسرعة رهيبة، فالغازات بتزقّه لقدّام. كمية تحرك الغازات لورا = كمية تحرك الصاروخ لقدّام.</p>
+        <p class="ar">جرّبها في البيت: انفخ بالونة وسيبها. نفس الفكرة بالظبط.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">سنة <b>1930</b>، قياسات اضمحلال بيتا كانت بتقول إن في طاقة وكمية تحرك <b>ناقصين</b>. بدل ما يرمي قانون الحفظ، <b>باولي</b> قال: أكيد في جسيم متعادل مستخبي شايلهم! بعد 26 سنة، في <b>1956</b>، رينز وكاوان لقوه فعلًا: <b>النيوترينو</b>.</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="2AbjTs2OdW4" data-title="الزخم الخطي وسرعة الارتداد - منصة مدرسة"></div><figcaption class="ar">عربي · منصة مدرسة المجانية: سرعة الارتداد (4 دقايق)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="BHJZBaKwAcg" data-title="الزخم في بعدين - منصة مدرسة"></div><figcaption class="ar">عربي · منصة مدرسة: كمية التحرك في بعدين (13 دقيقة)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="8HXISImmGuQ" data-title="Conservation of momentum - Khan Academy"></div><figcaption class="ar">إنجليزي · خان أكاديمي: حفظ كمية التحرك بأمثلة (11 دقيقة)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان · نسيت السالب</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>جايين في وش بعض، فتجمع:<br><span class="en">1.2 × 3.0 + 2.8 × 2.0 = 9.2</span></div>
+          <div class="ar"><b>✓ الصح</b>واحد فيهم <strong>عكس</strong> الموجب:<br><span class="en">1.2 × 3.0 − 2.8 × 2.0 = −2.0</span></div>
+        </div>
+        <div class="cl-trapbox ar">نصيحة الكتاب: اكتب «الاتجاه الموجب: يمين» و<span class="en">Σp = Σp′</span> <b>قبل أي رقم</b>.</div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: جمع المقادير في المستوى">
+        <h2>فخ امتحان · جمعت المقادير وهم بزاوية</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>في مثال 4 تجمع <span class="en">0.23 + 0.46 = 0.69</span> وتستغرب إنها مش <span class="en">0.40</span>.</div>
+          <div class="ar"><b>✓ الصح</b>دي <strong>متجهات</strong>. اللي بيساوي <span class="en">0.40</span> هو مجموع المركبات على x، ومجموع y بيساوي صفر.</div>
+        </div>
+        <div class="cl-trapbox ar">وكمان: المحفوظ هو <b>المجموع</b>. كمية تحرك كل جسم لوحده بتتغير عادي.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>إنت والقارب</b><span class="ar" style="display:block">إنتوا الاتنين نظام واحد بدأ من السكون، فالمجموع صفر. لما أخدت كمية تحرك لقدّام، القارب أخد قدها لورا. وسرعته بتتحدد بكتلته: الأخف أسرع.</span></div>
+        <ul class="cl-summary">
+          <li><span class="cl-math">m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</span></li>
+          <li class="ar">الشرط: الدفع الخارجي المحصل صفر</li>
+          <li class="ar">التحام: <span class="en">Σp = (m<sub>1</sub> + m<sub>2</sub>) v′</span></li>
+          <li class="ar">انقسام من السكون: كميتين متساويتين وعكس بعض</li>
+          <li class="ar">في مستوى: اشتغل على x لوحده وy لوحده</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 52 (هـ)</span></h2>
+        <p><span class="ex-ar">يصطدم A (<b>0.20 kg</b>، <b>2.0 m s⁻¹</b>) بالجسم B الساكن (<b>0.60 kg</b>) على سطح أملس. ينحرف A بزاوية <b>60°</b> فوق الأفقي وB بزاوية <b>30°</b> أسفله. أوجد السرعتين.</span><span class="ex-en">A (<b>0.20 kg</b>, <b>2.0 m s⁻¹</b>) hits B (<b>0.60 kg</b>) at rest on a smooth surface. A goes off <b>60°</b> above the horizontal and B <b>30°</b> below. Find both speeds.</span></p>
+        <div data-mk="diagram" data-d="l18-e"></div>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>y:</b> <span class="cl-math">p<sub>A</sub> sin 60° = p<sub>B</sub> sin 30° → p<sub>B</sub> = 1.73 p<sub>A</sub></span></p>
+          <p><b>x:</b> <span class="cl-math">0.5 p<sub>A</sub> + 1.5 p<sub>A</sub> = 0.40 → p<sub>A</sub> = 0.20</span></p>
+          <p><span class="cl-math">v<sub>A</sub>′ = 0.20 / 0.20 = <b>1.0 m s⁻¹</b><br>v<sub>B</sub>′ = 0.346 / 0.60 = <b>0.58 m s⁻¹</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">تصطدم عربة كتلتها <b>1.5 kg</b> وسرعتها <b>2.0 m s⁻¹</b> بعربة ساكنة كتلتها <b>0.50 kg</b> وتتحركان معًا. السرعة النهائية:</span><span class="ex-en">A <b>1.5 kg</b> cart at <b>2.0 m s⁻¹</b> hits a <b>0.50 kg</b> cart at rest and they move together. The final speed is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.0 m s⁻¹</button><button class="cl-opt" data-right>1.5 m s⁻¹</button><button class="cl-opt">6.0 m s⁻¹</button><button class="cl-opt">1.0 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">3.0 / 2.0 = 1.5</span>. الـ 6.0 قسمت على كتلة التانية بس.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">تكون كمية التحرك الكلية لنظام محفوظة عندما يكون:</span><span class="ex-en">The total momentum of a system is conserved when:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">كل جسم في النظام ساكنًا</span><span class="ex-en">every body in the system is at rest</span></button><button class="cl-opt" data-right><span class="ex-ar">الدفع الخارجي المحصل صفرًا</span><span class="ex-en">the net external impulse is zero</span></button><button class="cl-opt"><span class="ex-ar">القوى الداخلية تساوي صفرًا</span><span class="ex-en">the internal forces are zero</span></button></div>
+            <div class="cl-why ar">القوى الداخلية ممكن تبقى ضخمة عادي، بس بتلغي بعضها.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">ينقسم جسم ساكن كتلته <b>7.0 kg</b> إلى A (<b>4.0 kg</b>) وB (<b>3.0 kg</b>). يتحرك A يسارًا بسرعة <b>9.0 m s⁻¹</b>. سرعة B:</span><span class="ex-en">A <b>7.0 kg</b> body at rest breaks into A (<b>4.0 kg</b>) and B (<b>3.0 kg</b>). A moves left at <b>9.0 m s⁻¹</b>. The velocity of B is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">12 m s⁻¹ يسارًا</span><span class="ex-en">12 m s⁻¹ left</span></button><button class="cl-opt" data-right><span class="ex-ar">12 m s⁻¹ يمينًا</span><span class="ex-en">12 m s⁻¹ right</span></button><button class="cl-opt"><span class="ex-ar">9.0 m s⁻¹ يمينًا</span><span class="ex-en">9.0 m s⁻¹ right</span></button><button class="cl-opt"><span class="ex-ar">6.8 m s⁻¹ يمينًا</span><span class="ex-en">6.8 m s⁻¹ right</span></button></div>
+            <div class="cl-why ar"><span class="en">36 / 3.0 = 12</span>، وعكس A عشان المجموع يفضل صفر.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يصطدم A (<b>2.0 kg</b>، <b>3.0 m s⁻¹</b>) بـ B الساكن (<b>1.0 kg</b>) ويلتصقان. السرعة بعد التصادم:</span><span class="ex-en">A (<b>2.0 kg</b>, <b>3.0 m s⁻¹</b>) hits B (<b>1.0 kg</b>) at rest and they stick. Their speed afterwards is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">1.5 m s⁻¹</button><button class="cl-opt" data-right>2.0 m s⁻¹</button><button class="cl-opt">3.0 m s⁻¹</button><button class="cl-opt">6.0 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">6.0 / 3.0 = 2.0</span>. الـ 1.5 نص السرعة، ودي بتحصل بس لو الكتلتين متساويتين.</div>
+          </div>
+          <div class="cl-q" data-hint="كتلة B هي الباقي: ثلث الكتلة.">
+            <p><span class="ex-ar">ينقسم جسم ساكن كتلته m إلى A وB. كتلة A تساوي <b>2m/3</b> ويتحرك بسرعة v في الاتجاه الموجب. سرعة B:</span><span class="ex-en">A body of mass m at rest breaks into A and B. A has mass <b>2m/3</b> and moves at v in the positive direction. The velocity of B is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">−v</button><button class="cl-opt" data-right>−2v</button><button class="cl-opt">+2v</button><button class="cl-opt">−v/2</button></div>
+            <div class="cl-why ar">كتلة B نص كتلة A، فسرعته الضعف وعكس الاتجاه. (في الكتاب ص 52 مكتوبة <span class="en">3/2</span>، ومستحيل الجزء يبقى أكبر من الكل!)</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">جسم ساكن كتلته <b>5 kg</b> ينقسم إلى <b>3 kg</b> شرقًا بسرعة <b>4 m s⁻¹</b> و<b>2 kg</b> غربًا بسرعة <b>6 m s⁻¹</b>. كمية التحرك الكلية بعد الانقسام:</span><span class="ex-en">A <b>5 kg</b> body at rest breaks into <b>3 kg</b> moving east at <b>4 m s⁻¹</b> and <b>2 kg</b> moving west at <b>6 m s⁻¹</b>. The total momentum afterwards is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">24 kg m s⁻¹</button><button class="cl-opt">12 kg m s⁻¹</button><button class="cl-opt" data-right>0 kg m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">+12 − 12 = 0</span>، زي ما كانت قبل الانقسام.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يتسارع الصاروخ في الفضاء لأن:</span><span class="ex-en">A rocket can accelerate in space because:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">غازاته تدفع الهواء خلفه</span><span class="ex-en">its gases push on the air behind it</span></button><button class="cl-opt" data-right><span class="ex-ar">الغازات تكتسب كمية تحرك خلفية فيكتسب مثلها للأمام</span><span class="ex-en">the gases gain backward momentum, so it gains equal forward momentum</span></button><button class="cl-opt"><span class="ex-ar">كتلته صفر في الفضاء</span><span class="ex-en">it has no mass in space</span></button></div>
+            <div class="cl-why ar">مفيش هوا هناك أصلًا. النظام هو الصاروخ والغازات مع بعض.</div>
+          </div>
+          <div class="cl-q" data-hint="محور x: اللي كان 10 لازم يفضل 10، وB نازل رأسي فمالوش مركبة x.">
+            <p><span class="ex-ar">جسم كتلته <b>5.0 kg</b> يتحرك أفقيًا بسرعة <b>2.0 m s⁻¹</b> وينقسم إلى A (<b>4.0 kg</b>) بزاوية <b>60°</b> فوق الأفقي وB (<b>1.0 kg</b>) رأسيًا لأسفل. سرعة A:</span><span class="ex-en">A <b>5.0 kg</b> body moving horizontally at <b>2.0 m s⁻¹</b> splits into A (<b>4.0 kg</b>) at <b>60°</b> above the horizontal and B (<b>1.0 kg</b>) straight down. The speed of A is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.5 m s⁻¹</button><button class="cl-opt" data-right>5.0 m s⁻¹</button><button class="cl-opt">2.9 m s⁻¹</button><button class="cl-opt">10 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">10 = 4.0 v cos 60° → v = 5.0</span>. الـ 2.5 نسيت الزاوية، والـ 2.9 استخدمت sin.</div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <!-- ===================== LESSON 1-9 · book p.53–58 ===================== -->
+    <article class="cl-unit" data-id="l19" data-num="1-9" data-title="كمية التحرك والطاقة الميكانيكية"
+             data-teaser="كمية التحرك محفوظة، طب الطاقة راحت فين؟">
+
+      <section data-step="hook">
+        <span class="cl-num">1-9</span>
+        <h1>كمية التحرك والطاقة الميكانيكية</h1>
+        <div class="cl-mint ar" data-pose="think">عربية معمل خبطت في عربية واقفة ولزقوا في بعض. مشيوا مع بعض بس أبطأ، وسمعنا «تك!». حسبنا كمية التحرك: زي ما هي. حسبنا طاقة الحركة: ناقصة!</div>
+        <div class="cl-question"><b>سؤال الدرس</b>
+          <span class="ar" style="display:block">لو كمية التحرك محفوظة، ليه طاقة الحركة قلّت؟ وراحت فين؟</span>
+        </div>
+        <p class="ar cl-muted" style="margin-top:12px">خلي بالك من الـ«تك» دي، هي أول خيط.</p>
+      </section>
+
+      <section data-step="goals">
+        <h2>في آخر الدرس هتكون قادر إنك:</h2>
+        <ul class="cl-goals">
+          <li class="ar">تفرّق بين التصادم <span class="cl-term" data-ar="المرن" data-en="elastic"></span> و<span class="cl-term" data-ar="غير المرن" data-en="inelastic"></span>.</li>
+          <li class="ar">تستخدم <span class="cl-term" data-ar="معامل الارتداد" data-en="coefficient of restitution"></span> عشان تجيب سرعتين مجهولتين.</li>
+          <li class="ar">تحسب طاقة الحركة المفقودة، وتقول اتحولت لإيه.</li>
+        </ul>
+      </section>
+
+      <section data-step="predict">
+        <h2>توقّع الأول!</h2>
+        <div class="cl-predict">
+          <p><span class="ex-ar">تصطدم عربة متحركة بعربة ساكنة وتلتصقان. بعد التصادم، ماذا يحدث لكمية التحرك الكلية وطاقة الحركة الكلية؟</span><span class="ex-en">A moving cart hits a cart at rest and they stick. After the collision, what happens to the total momentum and the total kinetic energy?</span></p>
+          <div class="cl-opts">
+            <button class="cl-opt"><span class="ex-ar">تقل الاثنتان</span><span class="ex-en">both decrease</span></button>
+            <button class="cl-opt" data-right><span class="ex-ar">تثبت كمية التحرك وتقل طاقة الحركة</span><span class="ex-en">momentum stays the same, kinetic energy decreases</span></button>
+            <button class="cl-opt"><span class="ex-ar">تثبت الاثنتان</span><span class="ex-en">both stay the same</span></button>
+          </div>
+          <div class="cl-why ar">كمية التحرك مالهاش مهرب: القوى الداخلية بتلغي بعضها. إنما الطاقة تقدر <b>تغيّر شكلها</b>: صوت، وتشوّه، واهتزاز، وسخونة.</div>
+        </div>
+      </section>
+
+      <section data-step="explore" data-title="معمل الطاقة في التصادم">
+        <h2>معمل الطاقة في التصادم</h2>
+        <p class="ar">غيّر «نطّاطية» التصادم e. الجزء المنقّط هو طاقة الحركة المفقودة.</p>
+        <div class="cl-lab" data-fs>
+          <div class="cl-lab__head">Collision Energy Lab</div>
+          <div data-mk="collide" data-mode="e"></div>
+        </div>
+      </section>
+
+      <section data-step="concept" data-title="واحدة ثابتة وواحدة بتنقص">
+        <h2>واحدة ثابتة، وواحدة بتنقص</h2>
+        <div data-mk="diagram" data-d="l19-bars"></div>
+        <p class="ar">(1 قبل التصادم، 2 بعده)</p>
+        <div class="cl-formula"><span class="cl-math">E<sub>k</sub> = ½ m v²</span><small class="ar">والمفقود هو <span class="en">ΣE<sub>k</sub></span> قبل ناقص <span class="en">ΣE<sub>k</sub></span> بعد</small></div>
+        <p class="ar">الطاقة <b>ما اختفتش</b>. اتحولت لطاقة داخلية (تشوّه واهتزاز وتسخين)، وجزء صغير صوت.</p>
+        <div class="cl-check ar">تحت الرسمة دي في الكتاب (ص 55) مكتوب إن كمية الحركة قبل مش قد بعد. ده خطأ مطبعي: هم <b>متساويين</b>، زي العمودين.</div>
+      </section>
+
+      <section data-step="concept" data-title="معامل الارتداد e">
+        <h2>معامل الارتداد: التصادم نطّاط قد إيه؟</h2>
+        <p class="ar">نسبة سرعة <b>ابتعادهم</b> عن بعض بعد التصادم، لسرعة <b>اقترابهم</b> قبله:</p>
+        <div class="cl-formula"><span class="cl-math">v<sub>1</sub>′ − v<sub>2</sub>′ = −e (v<sub>1</sub> − v<sub>2</sub>)</span><small class="ar">بلا وحدة، ومن 0 لـ 1، وبيعتمد على مادة الجسمين</small></div>
+        <table class="cl-table">
+          <tr><th class="ar">التصادم</th><th>e</th><th class="ar">طاقة الحركة</th></tr>
+          <tr><td class="ar">مرن تمامًا</td><td>1</td><td class="ar">محفوظة</td></tr>
+          <tr><td class="ar">غير مرن</td><td><span class="en">0 ≤ e &lt; 1</span></td><td class="ar">بتقل</td></tr>
+          <tr><td class="ar">غير مرن تمامًا (التحام)</td><td>0</td><td class="ar">أكبر فقد ممكن</td></tr>
+        </table>
+        <div class="cl-check ar">في <b>التلات</b> حالات كمية التحرك محفوظة.</div>
+      </section>
+
+      <section data-step="example" data-title="مثال: سرعتين مجهولتين">
+        <h2>مثال محلول 1 · <span class="cl-muted" style="font-size:.6em">ص 56 (أ)</span></h2>
+        <p><span class="ex-ar">تتحرك كرة A كتلتها <b>1.0 kg</b> يمينًا بسرعة <b>4.0 m s⁻¹</b> وتصطدم أماميًا بكرة ساكنة B كتلتها <b>1.5 kg</b>. معامل الارتداد <b>0.25</b>. أوجد السرعتين بعد التصادم.</span><span class="ex-en">Ball A (<b>1.0 kg</b>) moves right at <b>4.0 m s⁻¹</b> and hits ball B (<b>1.5 kg</b>) at rest head-on. The coefficient of restitution is <b>0.25</b>. Find both velocities afterwards.</span></p>
+        <div data-mk="diagram" data-d="l19-ex"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="الحفظ (1)" data-hl="A,B,Aa,Ba"><span class="cl-math">v<sub>A</sub>′ + 1.5 v<sub>B</sub>′ = 4.0</span></li>
+          <li data-label="الارتداد (2)" data-hl="A,Aa,Ba"><span class="cl-math">v<sub>B</sub>′ − v<sub>A</sub>′ = 0.25 × 4.0 = 1.0</span></li>
+          <li data-label="اجمعهم" data-hl="Ba"><span class="cl-math">2.5 v<sub>B</sub>′ = 5.0 → v<sub>B</sub>′ = </span><span class="cl-answer">+2.0 m s⁻¹</span></li>
+          <li data-label="عوّض" data-hl="Aa"><span class="cl-math">v<sub>A</sub>′ = 2.0 − 1.0 = </span><span class="cl-answer">+1.0 m s⁻¹</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: الطاقة المفقودة">
+        <h2>مثال محلول 2 · <span class="cl-muted" style="font-size:.6em">ص 56 (ب)</span></h2>
+        <p><span class="ex-ar">في المثال السابق، أوجد الطاقة الميكانيكية المفقودة في التصادم.</span><span class="ex-en">For the previous example, find the mechanical energy lost in the collision.</span></p>
+        <div data-mk="diagram" data-d="l19-after"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="قبل" data-hl="b"><span class="cl-math">½ × 1.0 × 4.0² = 8.0 J</span></li>
+          <li data-label="بعد" data-hl="a"><span class="cl-math">½ × 1.0 × 1.0² + ½ × 1.5 × 2.0² = 3.5 J</span></li>
+          <li data-label="المفقود"><span class="cl-math">8.0 − 3.5 = </span><span class="cl-answer">4.5 J</span></li>
+          <li data-label="منطقي؟"><span class="ar">الـ e أقل من 1، يبقى غير مرن ولازم يبقى في فقد. لو طلع المفقود <b>سالب</b> راجع حساباتك.</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: التصقوا ببعض">
+        <h2>مثال محلول 3 · <span class="cl-muted" style="font-size:.6em">ص 57 (ب)</span></h2>
+        <p><span class="ex-ar">تتحرك كرة A كتلتها <b>2.0 kg</b> يمينًا بسرعة <b>4.0 m s⁻¹</b> وتصطدم بكرة ساكنة B كتلتها <b>3.0 kg</b> وتلتصقان. أوجد (i) السرعة النهائية، (ii) طاقة الحركة المفقودة.</span><span class="ex-en">Ball A (<b>2.0 kg</b>) moves right at <b>4.0 m s⁻¹</b>, hits ball B (<b>3.0 kg</b>) at rest and they stick. Find (i) the final velocity, (ii) the kinetic energy lost.</span></p>
+        <div data-mk="diagram" data-d="l19-stick"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="السرعة" data-hl="A,AB"><span class="cl-math">8.0 = 5.0 v′ → v′ = </span><span class="cl-answer">1.6 m s⁻¹</span></li>
+          <li data-label="قبل" data-hl="A"><span class="cl-math">½ × 2.0 × 4.0² = 16 J</span></li>
+          <li data-label="بعد" data-hl="AB"><span class="cl-math">½ × 5.0 × 1.6² = 6.4 J</span></li>
+          <li data-label="المفقود"><span class="cl-math">16 − 6.4 = </span><span class="cl-answer">9.6 J</span> <span class="ar">أكتر من نص الطاقة!</span></li>
+        </ol>
+      </section>
+
+      <section data-step="example" data-title="مثال: واحدة لحقت التانية">
+        <h2>مثال محلول 4 · <span class="cl-muted" style="font-size:.6em">ص 58 (أ)</span></h2>
+        <p><span class="ex-ar">تلحق كرة A (<b>2.0 kg</b>، <b>8.0 m s⁻¹</b>) بكرة B أمامها (<b>1.0 kg</b>، <b>2.0 m s⁻¹</b>). بعد التصادم تصبح سرعة A <b>5.0 m s⁻¹</b> وB <b>8.0 m s⁻¹</b>، والكل يمينًا. (i) بيّن أن كمية التحرك محفوظة، (ii) أوجد الطاقة المفقودة.</span><span class="ex-en">Ball A (<b>2.0 kg</b>, <b>8.0 m s⁻¹</b>) catches ball B (<b>1.0 kg</b>, <b>2.0 m s⁻¹</b>). Afterwards A moves at <b>5.0 m s⁻¹</b> and B at <b>8.0 m s⁻¹</b>, all to the right. (i) Show that momentum is conserved, (ii) find the energy lost.</span></p>
+        <div data-mk="diagram" data-d="l19-chase"></div>
+        <ol class="cl-steps" data-reveal>
+          <li data-label="p قبل وبعد" data-hl="a,b"><span class="cl-math">16 + 2.0 = 18 , 10 + 8.0 = 18</span> ✓</li>
+          <li data-label="Eₖ قبل" data-hl="b"><span class="cl-math">½ × 2.0 × 8.0² + ½ × 1.0 × 2.0² = 66 J</span></li>
+          <li data-label="Eₖ بعد" data-hl="a"><span class="cl-math">½ × 2.0 × 5.0² + ½ × 1.0 × 8.0² = 57 J</span></li>
+          <li data-label="المفقود"><span class="cl-math">66 − 57 = </span><span class="cl-answer">9.0 J</span></li>
+        </ol>
+      </section>
+
+      <section data-step="try" data-title="حاول بنفسك">
+        <h2>جرّب! <span class="cl-muted" style="font-size:.6em">ص 58 (ب)</span></h2>
+        <p><span class="ex-ar">تتحرك كرة A (<b>0.10 kg</b>) يمينًا بسرعة <b>3.0 m s⁻¹</b> وتصطدم بكرة B (<b>0.20 kg</b>) تتحرك يسارًا بسرعة <b>2.0 m s⁻¹</b>. بعد التصادم تتحرك A يسارًا بسرعة <b>1.0 m s⁻¹</b> وتسكن B. (i) بيّن أن كمية التحرك محفوظة، (ii) أوجد الطاقة المفقودة.</span><span class="ex-en">Ball A (<b>0.10 kg</b>) moves right at <b>3.0 m s⁻¹</b> and hits ball B (<b>0.20 kg</b>) moving left at <b>2.0 m s⁻¹</b>. Afterwards A moves left at <b>1.0 m s⁻¹</b> and B is at rest. (i) Show that momentum is conserved, (ii) find the energy lost.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>(i)</b> <span class="cl-math">0.30 − 0.40 = −0.10 , 0.10 × (−1.0) = −0.10</span> ✓</p>
+          <p><b>(ii)</b> <span class="cl-math">0.45 + 0.40 = 0.85 J → 0.05 J</span></p>
+          <p><span class="ar">المفقود:</span> <span class="cl-math">0.85 − 0.05 = <b>0.80 J</b></span></p>
+          <p class="ar">الإشارة مهمة في كمية التحرك. في الطاقة السرعة متربّعة، فالسالب بيروح.</p>
+        </details>
+      </section>
+
+      <section data-step="try" data-title="اكتشف الغلطة!">
+        <h2>إنت المصحّح! <span class="cl-muted" style="font-size:.6em">ص 57 (أ)</span></h2>
+        <p class="ar">الأرقام دي مكتوبة في كتاب الوزارة، ومعامل الارتداد <span class="en">0.5</span>. في رقم منهم مستحيل. طلّعه!</p>
+        <div data-mk="diagram" data-d="l19-wrong"></div>
+        <details class="cl-reveal"><summary>لقيتها؟</summary>
+          <p><span class="ar">قبل:</span> <span class="cl-math">8.0 − 6.0 = +2.0</span></p>
+          <p><span class="ar">بعد:</span> <span class="cl-math">2.0 + 4.0 = +6.0</span> ✗ <span class="ar">مش محفوظة!</span></p>
+          <p class="ar">الصح إن A بترتد <b>شمال</b> بسرعة <span class="en">1.0 m s⁻¹</span>:</p>
+          <p><span class="cl-math">2.0 × (−1.0) + 4.0 = +2.0</span> ✓</p>
+          <p><span class="cl-math">e = (4.0 + 1.0) / (4.0 + 6.0) = 0.5</span> ✓</p>
+          <p><span class="ar">والطاقة المفقودة:</span> <span class="cl-math">34 − 9.0 = <b>25 J</b></span></p>
+        </details>
+      </section>
+
+      <section data-step="irl" data-title="العربية اللي بتتطبّق">
+        <h2>في حياتك · ليه العربية بتتطبّق من قدّام؟</h2>
+        <p class="ar">مقدمة العربيات الحديثة معمولة <b>عشان تتكسر</b>! دي <span class="cl-term" data-ar="منطقة التشوّه" data-en="crumple zone"></span>، وبتعمل حاجتين مع بعض:</p>
+        <ul class="cl-goals">
+          <li class="ar"><b>الطاقة:</b> بتحوّل طاقة الحركة لتشوّه في المعدن بدل ما توصل للركاب.</li>
+          <li class="ar"><b>الزمن:</b> بتطوّل زمن التوقف، فمتوسط القوة بيقل (فاكر الموبايل والسرير؟).</li>
+        </ul>
+        <p class="ar">عربية صلبة زي الصخرة هترتد من غير خدش، واللي هياخد الصدمة هو إنت.</p>
+      </section>
+
+      <section data-step="khamseena">
+        <h2>في الخمسينة</h2>
+        <div class="cl-khamseena">
+          <p class="ar">سنة <b>1850</b>، جيمس جول نشر تجربة عبقرية: أثقال بتنزل، فتلفّ مجداف جوه ماية، <b>والماية تسخن</b>. قاس السخونة وأثبت إن الشغل ما ضاعش، اتحول لطاقة داخلية. نفس اللي بيحصل لطاقة العربيات لما يلزقوا في بعض!</p>
+        </div>
+      </section>
+
+      <section data-step="video" data-title="فيديوهات">
+        <h2>اتفرّج وافهم</h2>
+        <div class="cl-videos">
+          <figure><div class="cl-video" data-yt="3tTuGd56bao" data-title="التصادم المرن وغير المرن - منصة مدرسة"></div><figcaption class="ar">عربي · منصة مدرسة المجانية: التصادم المرن وغير المرن (20 دقيقة)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="DyfGzKOwtYU" data-title="Coefficient of Restitution"></div><figcaption class="ar">إنجليزي · معامل الارتداد بمسائل محلولة (15 دقيقة)</figcaption></figure>
+          <figure><div class="cl-video" data-yt="LgMqBRpUhWY" data-title="Elastic and Inelastic Collisions"></div><figcaption class="ar">إنجليزي · مرن وغير مرن: إزاي تفرّق؟ (16 دقيقة، مستوى متقدم)</figcaption></figure>
+        </div>
+      </section>
+
+      <section data-step="trap">
+        <h2>فخ امتحان · «الطاقة ضاعت، يبقى القانون وقع»</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>«التصادم غير مرن، يبقى كمية التحرك مش محفوظة.»</div>
+          <div class="ar"><b>✓ الصح</b>كمية التحرك محفوظة في <strong>كل</strong> أنواع التصادم (نظام معزول). اللي بتقل في غير المرن هي <strong>طاقة الحركة</strong> بس.</div>
+        </div>
+        <div class="cl-trapbox ar">وما تكتبش «الطاقة فُقدت» وتسكت. اكتب <b>اتحولت لإيه</b>: طاقة داخلية وصوت.</div>
+      </section>
+
+      <section data-step="trap" data-title="فخ: سرعة الاقتراب">
+        <h2>فخ امتحان · سرعة الاقتراب وهم جايين لبعض</h2>
+        <div class="cl-wrongright">
+          <div class="ar"><b>✗ الفخ</b>A بسرعة 4.0 يمين وB بسرعة 6.0 شمال، فتكتب:<br><span class="en">4.0 − 6.0 = −2.0</span></div>
+          <div class="ar"><b>✓ الصح</b>سرعة B إشارتها <strong>سالبة</strong> أصلًا:<br><span class="en">4.0 − (−6.0) = 10 m s⁻¹</span></div>
+        </div>
+        <div class="cl-trapbox ar">اختبار سريع: جايين <b>لبعض</b> اجمع المقدارين، وماشيين في <b>نفس الاتجاه</b> اطرحهم.</div>
+      </section>
+
+      <section data-step="summary">
+        <h2>الملخص وإجابة سؤال الدرس</h2>
+        <div class="cl-question"><b>العربيتين اللي لزقوا</b><span class="ar" style="display:block">كمية التحرك محفوظة لأن مفيش دفع خارجي. أما طاقة الحركة فاتحول جزء منها لطاقة داخلية (تشوّه واهتزاز وتسخين)، وجزء صغير لصوت: الـ«تك» اللي سمعناها.</span></div>
+        <ul class="cl-summary">
+          <li><span class="cl-math">E<sub>k</sub> = ½ m v²</span></li>
+          <li><span class="cl-math">v<sub>1</sub>′ − v<sub>2</sub>′ = −e (v<sub>1</sub> − v<sub>2</sub>)</span></li>
+          <li class="ar">مرن: <span class="en">e = 1</span>، وطاقة الحركة محفوظة</li>
+          <li class="ar">التحام: <span class="en">e = 0</span>، وأكبر فقد</li>
+          <li class="ar">كمية التحرك محفوظة في كل الحالات</li>
+        </ul>
+      </section>
+
+      <section data-step="challenge">
+        <h2>تحدّي! <span class="cl-muted" style="font-size:.6em">ص 58 (د)</span></h2>
+        <p><span class="ex-ar">تتحرك كرة A (<b>0.20 kg</b>) يمينًا بسرعة <b>10 m s⁻¹</b> وتصطدم أماميًا بكرة B (<b>0.30 kg</b>) تتحرك يسارًا بسرعة <b>5.0 m s⁻¹</b>، وتلتصقان. أوجد السرعة النهائية وطاقة الحركة المفقودة.</span><span class="ex-en">Ball A (<b>0.20 kg</b>) moves right at <b>10 m s⁻¹</b> and hits ball B (<b>0.30 kg</b>) moving left at <b>5.0 m s⁻¹</b> head-on. They stick. Find the final velocity and the kinetic energy lost.</span></p>
+        <details class="cl-reveal"><summary>شوف الحل</summary>
+          <p><b>1)</b> <span class="cl-math">2.0 − 1.5 = 0.50 v′ → v′ = <b>+1.0 m s⁻¹</b></span></p>
+          <p><b>2)</b> <span class="ar">قبل:</span> <span class="cl-math">10 + 3.75 = 13.75 J</span></p>
+          <p><b>3)</b> <span class="ar">بعد:</span> <span class="cl-math">½ × 0.50 × 1.0² = 0.25 J</span></p>
+          <p><b>4)</b> <span class="ar">المفقود:</span> <span class="cl-math">13.75 − 0.25 = <b>13.5 J</b></span></p>
+          <p class="ar">حوالي <span class="en">98%</span> من طاقة الحركة اتحولت، ومع ذلك كمية التحرك ما نقصتش حاجة!</p>
+        </details>
+      </section>
+
+      <section data-step="quiz">
+        <h2>الكويز</h2>
+        <div class="cl-quiz">
+          <div class="cl-q">
+            <p><span class="ex-ar">طاقة حركة عربة كتلتها <b>2.0 kg</b> وسرعتها <b>4.0 m s⁻¹</b>:</span><span class="ex-en">The kinetic energy of a <b>2.0 kg</b> cart moving at <b>4.0 m s⁻¹</b> is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">8.0 J</button><button class="cl-opt" data-right>16 J</button><button class="cl-opt">32 J</button><button class="cl-opt">4.0 J</button></div>
+            <div class="cl-why ar"><span class="en">½ × 2.0 × 16 = 16 J</span>. الـ 8.0 دي كمية التحرك، والـ 32 نسيت النص.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">تصطدم عربة A (<b>1.0 kg</b>، <b>4.0 m s⁻¹</b>) بعربة ساكنة B (<b>1.5 kg</b>) وتلتصقان. السرعة النهائية:</span><span class="ex-en">Cart A (<b>1.0 kg</b>, <b>4.0 m s⁻¹</b>) hits cart B (<b>1.5 kg</b>) at rest and they stick. The final speed is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.7 m s⁻¹</button><button class="cl-opt" data-right>1.6 m s⁻¹</button><button class="cl-opt">2.0 m s⁻¹</button><button class="cl-opt">4.0 m s⁻¹</button></div>
+            <div class="cl-why ar"><span class="en">4.0 / 2.5 = 1.6</span>. الـ 2.7 قسمت على 1.5 بس.</div>
+          </div>
+          <div class="cl-q" data-hint="السرعة بعد الالتحام 1.6، والكتلة 2.5 kg.">
+            <p><span class="ex-ar">طاقة الحركة المفقودة في السؤال السابق:</span><span class="ex-en">The kinetic energy lost in the previous question is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">3.2 J</button><button class="cl-opt" data-right>4.8 J</button><button class="cl-opt">8.0 J</button><button class="cl-opt">0 J</button></div>
+            <div class="cl-why ar"><span class="en">8.0 − 3.2 = 4.8 J</span>. الـ 3.2 دي اللي <b>فضلت</b>.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في تصادم غير مرن لنظام معزول، الكمية المحفوظة:</span><span class="ex-en">In an inelastic collision of an isolated system, the conserved quantity is:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">طاقة الحركة فقط</span><span class="ex-en">kinetic energy only</span></button><button class="cl-opt" data-right><span class="ex-ar">كمية التحرك</span><span class="ex-en">momentum</span></button><button class="cl-opt"><span class="ex-ar">كمية التحرك وطاقة الحركة</span><span class="ex-en">momentum and kinetic energy</span></button></div>
+            <div class="cl-why ar">الاتنين مع بعض بيتحفظوا في المرن بس.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">يكون معامل الارتداد في التصادم غير المرن تمامًا (الالتحام):</span><span class="ex-en">In a perfectly inelastic collision (the bodies stick), the coefficient of restitution is:</span></p>
+            <div class="cl-opts"><button class="cl-opt" data-right>0</button><button class="cl-opt">0.5</button><button class="cl-opt">1</button></div>
+            <div class="cl-why ar">بيمشوا مع بعض، يعني سرعة ابتعادهم عن بعض صفر.</div>
+          </div>
+          <div class="cl-q" data-hint="ابتعاد على اقتراب.">
+            <p><span class="ex-ar">قبل التصادم: A بسرعة <b>+8.0</b> وB بسرعة <b>+2.0 m s⁻¹</b>. وبعده: A بسرعة <b>+5.0</b> وB بسرعة <b>+8.0 m s⁻¹</b>. معامل الارتداد:</span><span class="ex-en">Before: A at <b>+8.0</b> and B at <b>+2.0 m s⁻¹</b>. After: A at <b>+5.0</b> and B at <b>+8.0 m s⁻¹</b>. The coefficient of restitution is:</span></p>
+            <div class="cl-opts"><button class="cl-opt">2.0</button><button class="cl-opt" data-right>0.50</button><button class="cl-opt">0.30</button><button class="cl-opt">1.0</button></div>
+            <div class="cl-why ar"><span class="en">(8.0 − 5.0) / (8.0 − 2.0) = 0.50</span>. الـ 2.0 قسمة مقلوبة، ومستحيل e تعدّي 1.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">في تصادم سيارة، يتحول معظم النقص في طاقة الحركة إلى:</span><span class="ex-en">In a car crash, most of the lost kinetic energy becomes:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">طاقة صوتية</span><span class="ex-en">sound energy</span></button><button class="cl-opt" data-right><span class="ex-ar">طاقة داخلية عبر التشوّه والتسخين</span><span class="ex-en">internal energy through deformation and heating</span></button><button class="cl-opt"><span class="ex-ar">كمية تحرك</span><span class="ex-en">momentum</span></button></div>
+            <div class="cl-why ar">الصوت جزء صغير بس، وكمية التحرك مش نوع من الطاقة.</div>
+          </div>
+          <div class="cl-q">
+            <p><span class="ex-ar">تصطدم كرة تصادمًا مرنًا تمامًا بكرة ساكنة لها <b>الكتلة نفسها</b> على خط مستقيم. بعد التصادم:</span><span class="ex-en">A ball makes a perfectly elastic head-on collision with a ball at rest of <b>the same mass</b>. Afterwards:</span></p>
+            <div class="cl-opts"><button class="cl-opt"><span class="ex-ar">تتحركان معًا بنصف السرعة</span><span class="ex-en">they move together at half the speed</span></button><button class="cl-opt" data-right><span class="ex-ar">تتوقف الأولى وتأخذ الثانية سرعتها</span><span class="ex-en">the first stops and the second takes its velocity</span></button><button class="cl-opt"><span class="ex-ar">ترتد الأولى بالسرعة نفسها</span><span class="ex-en">the first bounces back at the same speed</span></button></div>
+            <div class="cl-why ar">جرّبتها في المعمل: بيبدّلوا السرعات. زي كور البلياردو لما تخبط في النص بالظبط.</div>
+          </div>
+        </div>
+      </section>
+    </article>
     <article class="cl-unit" data-id="l110" data-num="1-10" data-title="الحركة الدائرية المنتظمة والقوة المركزية" data-soon></article>
     <article class="cl-unit" data-id="l111" data-num="1-11" data-title="الحركة الدائرية: الأفقية والرأسية" data-soon></article>
     <article class="cl-unit" data-id="l112" data-num="1-12" data-title="قوانين كبلر والجاذبية الكونية" data-soon></article>
@@ -1757,16 +2265,17 @@
 
   <section class="cl-folder" data-id="v1" data-icon="🗂️" data-href="v1/"
            data-title="النسخة الأولى من التطبيق"
-           data-sub="الدرس 1-8 + الألعاب + الأساسيات، لحد ما نعيد بناءهم بالشكل الجديد"></section>
+           data-sub="الألعاب + الأساسيات، لحد ما نعيد بناءهم بالشكل الجديد"></section>
 
 </main>
 
-<script src="labs/mech-engine.js?v=5"></script>
-<script src="labs/ch1-data.js?v=5"></script>
+<script src="labs/mech-engine.js?v=6"></script>
+<script src="labs/ch1-data.js?v=6"></script>
 <script src="labs/mech-kit.js?v=5"></script>
 <script src="labs/mech-projectile.js?v=2"></script>
 <script src="labs/mech-statics.js?v=2"></script>
 <script src="labs/mech-energy.js?v=1"></script>
+<script src="labs/mech-collide.js?v=1"></script>
 <script src="comnt/comnt-lang.js?v=2"></script>
 <script src="comnt/comnt-lesson.js?v=5"></script>
 <script src="comnt/comnt-nav.js?v=2"></script>
