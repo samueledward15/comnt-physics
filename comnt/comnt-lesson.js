@@ -82,7 +82,7 @@
   function fixBidi(block) {
     if (block.closest('.cl-formula') && !block.matches('.cl-formula small, .cl-formula small *')) return;
     const nodes = Array.from(block.childNodes), own = formulaBrackets(nodes), out = []; let off = 0;
-    nodes.forEach(n => {
+    nodes.forEach((n, ni) => {
       const base = off; if (n.nodeType === 1 || n.nodeType === 3) off += n.textContent.length;
       if (n.nodeType === 3) {
         const t = n.nodeValue; let last = 0; RUN.lastIndex = 0; let m;
@@ -92,7 +92,8 @@
           cuts.push(m.index + m[0].length);
           for (let c = 1; c < cuts.length; c++) {
             const p = t.slice(cuts[c - 1] + 1, cuts[c]); if (!LAT.test(p) && !/[()]/.test(p)) continue;
-            const st = cuts[c - 1] + 1 + p.match(/^[\s.,:;]*/)[0].length, en = cuts[c] - p.match(/[\s.,:;]*$/)[0].length;
+            const lat = x => x && x.nodeType === 1 && LAT.test(x.textContent) && !ARB.test(x.textContent);
+            const st = cuts[c - 1] + 1 + p.match(cuts[c - 1] < 0 && lat(nodes[ni - 1]) ? /^[\s.,:;]*/ : /^[\s.,:;·]*/)[0].length, en = cuts[c] - p.match(cuts[c] === t.length && lat(nodes[ni + 1]) ? /[\s.,:;]*$/ : /[\s.,:;·]*$/)[0].length;
             if (en <= st) continue;
             if (st > last) out.push({ t: t.slice(last, st) });
             out.push({ t: t.slice(st, en), lat: true }); last = en;
@@ -213,7 +214,8 @@
       S[key] = Math.max(S[key] || 0, right); save();
       qs.forEach(q => { q.hidden = true; }); nextBtn.hidden = true;
       score.hidden = false;
-      score.innerHTML = `<span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
+      const face = right === qs.length ? 'starry' : right >= qs.length * .6 ? 'laugh' : 'think';
+      score.innerHTML = `<img src="${BASE}mint/face-${face}.svg" alt="" width="92" height="92"><span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
     };
     quiz.addEventListener('click', e => {
       const h = e.target.closest('.cl-hint'); if (h) { h.nextElementSibling.classList.toggle('is-open'); return; }
@@ -302,7 +304,7 @@
     if (!f.dataset.id) f.dataset.id = 'f' + (i + 1);
     const parent = f.parentElement.closest('.cl-folder');
     return {
-      id: f.dataset.id, title: f.dataset.title || '', sub: f.dataset.sub || '', lead: f.dataset.lead || '', icon: f.dataset.icon || 'folder',
+      id: f.dataset.id, title: f.dataset.title || '', sub: f.dataset.sub || '', lead: f.dataset.lead || '', icon: f.dataset.icon || 'folder', scene: f.dataset.scene ? BASE + 'art/' + f.dataset.scene + '.svg' : '',
       big: f.hasAttribute('data-big'), href: f.dataset.href, soon: f.hasAttribute('data-soon'), parent: parent ? parent.dataset.id : undefined,
       units: $$(':scope > .cl-unit:not([data-soon])', f).map(u => u.dataset.id || u.id),
       soonRows: $$(':scope > .cl-unit[data-soon]', f).map(u => ({ num: u.dataset.num || '', title: u.dataset.title || '' })),

@@ -165,9 +165,9 @@
       <h2 class="cn-h2">${esc(H.foldersTitle || 'افتح فولدر')}</h2>
       <div class="cn-folders">${folders.filter(f => !f.parent).map(f => {
         const p = f.soon ? null : folderProgress(f);
-        return `<a class="cn-folder ${f.big ? 'cn-folder--big' : ''} ${f.soon ? 'cn-folder--soon' : ''}" href="${f.href || '#f-' + f.id}" ${f.soon ? 'aria-disabled="true" tabindex="-1"' : ''}>
+        return `<a class="cn-folder ${f.big ? 'cn-folder--big' : ''} ${f.soon ? 'cn-folder--soon' : ''} ${f.scene ? 'cn-folder--scene' : ''}" href="${f.href || '#f-' + f.id}" ${f.soon ? 'aria-disabled="true" tabindex="-1"' : ''}>
           ${f.soon ? `<span class="cn-tag">${T.soon}</span>` : ''}
-          <span class="cn-folder__icon" aria-hidden="true">${pic(f.icon)}</span>
+          ${f.scene ? `<span class="cn-folder__art" aria-hidden="true"><img src="${f.scene}" alt=""></span>` : `<span class="cn-folder__icon" aria-hidden="true">${pic(f.icon)}</span>`}
           <b>${esc(f.title)}</b><small>${esc(f.sub || '')}</small>${p ? meter(p) : ''}</a>`;
       }).join('')}</div>`;
     if (H.art) { const a = $(H.art); if (a) $('[data-art]', viewEl).appendChild(a.cloneNode(true)); }

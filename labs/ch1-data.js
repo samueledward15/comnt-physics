@@ -12,7 +12,7 @@
     { id: 'vb', type: 'vec', from: [0, 0], v: [0, 4], color: 'sky', label: s('v', 'b') + '= 4.0', side: 1, off: 40 },
     { id: 'vc', type: 'vec', from: [0, 4], v: [3, 0], color: 'cur', label: s('v', 'c') + '= 3.0', side: 1, off: 18 },
     { type: 'right', at: [0, 4], a: -90 },
-    { id: 'v', type: 'vec', from: [0, 0], v: [3, 4], color: 'yel', label: 'v = ?', side: -1, off: 28 },
+    { id: 'v', type: 'vec', from: [0, 0], v: [3, 4], color: 'yel', label: 'v = ?', side: 1, off: 28 },
     { id: 'th', type: 'angle', at: [0, 0], a1: M.angle(M.vec(3, 4)), a2: 90, label: 'θ', r: 1.1 },
   ] };
   // vector addition vs adding numbers (trap)

@@ -16,3 +16,7 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `QUALITY.md` – the checklist every lesson passes before it ships
 
 Comnt Academy · كومنت أكاديمي
+
+## Look (Dec 2026, brand 1.1)
+Dr. Mint (`comnt/mint`), the scenes (`comnt/art`) and the colored icons come from the `brand-site` branch of comnt-academy: copy new versions, never redraw them here.
+Yellow boxes are formulas and answers only; sky = the question and things to do; soft mint, coral and orange tints = checked, wrong, exam trap.
