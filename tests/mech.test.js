@@ -183,5 +183,26 @@ eq('g surface', M.field(M.EARTH.M, M.EARTH.R), 9.81); eq('g at the ISS, 6.8e6 m'
 { const e = 2 / 3, a = M.ellipse(e, 0), b = M.ellipse(e, 180); eq('ellipse r2/r1 = 5', b.r / a.r, 5); eq('  v2/v1 = 1/5', b.v / a.v, .2); [30, 100, 250].forEach(m => { const q = M.ellipse(e, m); eq('  area speed at ' + m, Math.abs(q.x * q.vy - q.y * q.vx), Math.sqrt(1 - e * e)); eq('  speed', Math.hypot(q.vx, q.vy), q.v); }); }
 eq('sci', M.sci(6.03e-8, 'N') === '6.0 × 10⁻⁸ N' ? 1 : 0, 1);
 
+// ---------- 2-1 simple harmonic motion (book p.80–85) ----------
+{ let q = M.shm({ m: .3, k: 30 }); eq('p.83 ω', q.w, 10); eq('  T', q.T, .63);
+  q = M.shm({ m: .2, k: 80 }); eq('p.84 ω', q.w, 20); eq('  T', q.T, .31); eq('  f', q.f, 3.18);
+  q = M.shm({ m: .8, k: 20 }); eq('p.84 try ω', q.w, 5); eq('  T', q.T, 1.26);
+  eq('p.84 (a) T', 2 * Math.PI / (8 * Math.PI), .25); q = M.shm({ m: .5, k: 2 }); eq('p.84 (b) ω', q.w, 2); eq('  T', q.T, 3.14);
+  eq('p.85 (a) T', 2 * Math.PI / (4 * Math.PI), .5); eq('p.85 (b) T', M.shm({ m: .5, k: 50 }).T, .63); eq('p.85 (c) T', M.shm({ m: 7.5, k: 30 }).T, 3.14);
+  eq('p.85 exam k = mω²', .2 * 25, 5); eq('  T', 2 * Math.PI / 5, 1.26);
+  q = M.shm({ m: .3, k: 30, A: .1, phi: Math.PI / 2 }); [0, .1, .23, .4].forEach(t => { const s = q.at(t); eq('energy constant at ' + t, s.pe + s.ke, q.E, 1e-9); eq('  a = −ω²x', s.a, -100 * s.x, 1e-9); eq('  F = ma', s.F, .3 * s.a, 1e-9); eq('  v from x', q.speed(s.x), Math.abs(s.v), 1e-6); });
+  eq('ends: v = 0', q.at(0).v, 0, 1e-9); eq('centre: a = 0', q.at(q.T / 4).a, 0, 1e-9); eq('centre: |v| = Aω', Math.abs(q.at(q.T / 4).v), q.vmax); }
+eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT(.12) < M.rulerT(.2), true);
+// ---------- 2-2 spring pendulum (book p.86–92) ----------
+{ let q = M.shm({ m: .1, k: 40, A: .05 }); eq('p.89 ω', q.w, 20); eq('  vmax', q.vmax, 1); eq('  T/4', q.T / 4, .079);
+  q = M.shm({ m: 2, k: 50, A: .8 }); eq('p.89 ex ω', q.w, 5); eq('  T', q.T, 1.256); eq('  vmax', q.vmax, 4); eq('  amax', q.amax, 20); eq('  x0', M.hang(2, 50).x0, .392); eq('  T/4', q.T / 4, .314);
+  eq('p.90 try T', M.shm({ m: .2, k: 80 }).T, .31); q = M.shm({ m: 2.4, k: 15 }); eq('p.90 (a) ω', q.w, 2.5); eq('  T', q.T, 2.51);
+  q = M.hang(.3, 12); eq('p.90 (b) k = mg/x0', M.springK(.3, q.x0), 12); eq('  v at O = √(g x0)', q.vmax, Math.sqrt(9.8 * q.x0)); eq('  = g√(m/k)', q.vmax, 9.8 * Math.sqrt(.3 / 12));
+  eq('p.92 (a) T', M.shm({ m: 1, k: 25 }).T, 1.26); q = M.shm({ m: .8, k: 25, A: .2 }); eq('p.92 (b) k = 25: T', q.T, 1.12); eq('  v', q.vmax, 1.12); eq('  a', q.amax, 6.25);
+  q = M.shm({ m: .02, k: 9.8, A: .02 }); eq('p.92 (c) ω', q.w, 22.1); eq('  T', q.T, .284); eq('  vmax', q.vmax, .443);
+  const k = M.springK(.2, .049); eq('p.92 exam k', k, 40); eq('  T', M.shm({ m: .2, k }).T, .444);
+  q = M.hang(.3, 12); eq('p.92 (e) v = d√(g/x0)', M.shm({ m: .3, k: 12, A: .1 }).vmax, .1 * Math.sqrt(9.8 / q.x0));
+  eq('g does not change T', M.hang(.3, 12, 1.6).T, M.hang(.3, 12).T); eq('g changes x0', M.hang(.3, 12, 1.6).x0, .04); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

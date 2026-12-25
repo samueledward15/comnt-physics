@@ -7,6 +7,8 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `labs/mech-engine.js` – the physics (pure functions); `tests/mech.test.js` checks every number against the book
 - `labs/mech-kit.js|css`, `labs/mech-projectile.js`, `labs/ch1-data.js` – vector diagrams and labs
 - `labs/mech-circle.js`: ball on a string, washers, bucket and conical-pendulum labs (1-10, 1-11)
+- `labs/mech-osc.js`, `labs/ch2-data.js`: oscillation labs and diagrams (chapter 2)
+- `photos/ch2/` real photos (credit under each one), `photos/guides/` numbered lab pictures
 - `labs/mech-gravity.js`: Jupiter moons, elliptical orbit, satellite and field-strength labs (1-12)
 - `labs/mech-collide.js`: push-off, head-on collision (stick / e) and 2-D collision labs (1-8, 1-9)
 - `labs/mech-energy.js`: lifts, stairs, Sankey, phone-landing and ball-and-bat labs (1-6, 1-7)

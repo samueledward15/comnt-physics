@@ -139,6 +139,20 @@
     return unit ? `${s} ${unit}` : s;
   }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, sci, round, fmt };
+  // ---------- simple harmonic motion (chapter 2) ----------
+  /** mass m on a spring k, amplitude A: x = A sin(ωt + φ) (φ in radians; π/2 = released at +A) */
+  function shm({ m, k, A = 0, phi = 0 }) {
+    const w = Math.sqrt(k / m), T = 2 * Math.PI / w, E = .5 * k * A * A;
+    return { w, T, f: 1 / T, vmax: A * w, amax: A * w * w, E,
+      at(t) { const x = A * Math.sin(w * t + phi), v = A * w * Math.cos(w * t + phi); return { x, v, a: -w * w * x, F: -k * x, pe: .5 * k * x * x, ke: .5 * m * v * v }; },
+      speed: x => w * Math.sqrt(Math.max(0, A * A - x * x)) };
+  }
+  /** hanging mass: static extension x0 = mg/k; the period is the same as on a table */
+  const hang = (m, k, g = G) => ({ x0: m * g / k, ...shm({ m, k, A: m * g / k }) });
+  const springK = (m, x0, g = G) => m * g / x0;
+  /** free length L (m) of a clamped ruler with a small mass at the tip: stiffness ∝ 1/L³, so T ∝ L^1.5. c = T at 0.20 m */
+  const rulerT = (L, c = .32) => c * (L / .2) ** 1.5;
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);
