@@ -204,5 +204,17 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
   q = M.hang(.3, 12); eq('p.92 (e) v = d√(g/x0)', M.shm({ m: .3, k: 12, A: .1 }).vmax, .1 * Math.sqrt(9.8 / q.x0));
   eq('g does not change T', M.hang(.3, 12, 1.6).T, M.hang(.3, 12).T); eq('g changes x0', M.hang(.3, 12, 1.6).x0, .04); }
 
+// ---------- 2-3 simple pendulum (book p.93–98) ----------
+{ const T = L => M.pendulum({ L }).T; eq('p.96 L = 1.8', T(1.8), 2.69); eq('p.97 half the period: L', M.pendL(T(1.8) / 2), .45); eq('p.97 (a) 0.36 m', T(.36), 1.2); eq('p.97 L/4 halves T', T(.5) / T(2), .5);
+  eq('p.97 Alexandria 15 m', T(15), 7.77); eq('  times the swing', T(15) / T(1.8), 2.89); eq('p.98 (a) 5.0 m', T(5), 4.49); eq('p.98 (b) 7.2 m', T(7.2), 5.39); eq('p.98 (c ii) doubled L', T(2) / T(1), Math.SQRT2); eq('p.98 exam 2.0 m', T(2), 2.84);
+  eq('g back from T', M.gFrom(1.8, T(1.8)), 9.8); eq('effective k', M.pendulum({ L: 2 }).k(.5), 2.45); eq('T from m and k = mg/L', M.shm({ m: .5, k: 2.45 }).T, T(2));
+  const x = d => { const p = M.pendulum({ L: 1, deg: d }); return p.Tx / p.T; }; eq('10° error < 0.2 %', x(10), 1.0019, 1e-3); eq('60° is 7 % longer', x(60), 1.073, 1e-3); same('13° is the last angle under 1 %', [13, 14].map(d => d * M.RAD / Math.sin(d * M.RAD) - 1 < .01).join(), 'true,false'); }
+// ---------- 2-4 sine waves (book p.99–106) ----------
+{ let w = M.wave({ A: 1, lam: 4, f: 1 / .48, phi: Math.PI }); eq('p.103 y–x at 1.0 m', w.y(1, 0), -1); eq('  y–x at 3.0 m', w.y(3, 0), 1); eq('  y–t at x = 3: 0.12 s', w.y(3, .12), 0, 1e-9); eq('  0.24 s', w.y(3, .24), -1); eq('  v', w.v, 8.33);
+  w = M.wave({ A: 1.5, lam: 2, f: 2.5, phi: Math.PI }); eq('p.104 (c) y–t at x = 2 starts up', w.y(2, .1), 1.5); eq('  v', w.v, 5); eq('p.104 (a)', 1 / 2, .5); eq('p.104 (b)', M.wave({ lam: 2, f: 3 }).v, 6);
+  w = M.wave({ A: .2, lam: 1.6, v: 4, phi: Math.PI / 2 }); eq('p.104 (d) shift', 4 * .5, 2); eq('  crest from 0 to 2.0 m', w.y(2, .5), .2); eq('  T', w.T, .4);
+  eq('p.106 (a)', 1 / .1, 10); eq('p.106 (b)', 1 / 4, .25); eq('p.106 (c)', M.wave({ lam: 3, f: 1 / .2 }).v, 15); eq('p.106 (d)', M.wave({ lam: 1.5, f: 4 }).v, 6);
+  w = M.wave({ A: 3, lam: 4, f: 5, phi: Math.PI }); eq('p.106 (e) y–t at x = 2 starts down', w.y(2, .05), -3); eq('  v', w.v, 20); w = M.wave({ A: 2, lam: 4, v: 1 }); eq('p.106 (f) crest from 1 to 2 m', w.y(2, 1), 2); eq('p.106 exam v', .6 / .2, 3); eq('quake gap 300 km', M.quake(300).gap, 35.7); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

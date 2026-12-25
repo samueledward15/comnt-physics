@@ -8,6 +8,7 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `labs/mech-kit.js|css`, `labs/mech-projectile.js`, `labs/ch1-data.js` – vector diagrams and labs
 - `labs/mech-circle.js`: ball on a string, washers, bucket and conical-pendulum labs (1-10, 1-11)
 - `labs/mech-osc.js`, `labs/ch2-data.js`: oscillation labs and diagrams (chapter 2)
+- `labs/mech-pend.js` (2-3) and `labs/mech-wave.js` (2-4): pendulum and wave labs
 - `photos/ch2/` real photos (credit under each one), `photos/guides/` numbered lab pictures
 - `labs/mech-gravity.js`: Jupiter moons, elliptical orbit, satellite and field-strength labs (1-12)
 - `labs/mech-collide.js`: push-off, head-on collision (stick / e) and 2-D collision labs (1-8, 1-9)

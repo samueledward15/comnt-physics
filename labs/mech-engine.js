@@ -153,6 +153,21 @@
   /** free length L (m) of a clamped ruler with a small mass at the tip: stiffness ∝ 1/L³, so T ∝ L^1.5. c = T at 0.20 m */
   const rulerT = (L, c = .32) => c * (L / .2) ** 1.5;
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, sci, round, fmt };
+  // ---------- simple pendulum (2-3) and sine waves (2-4) ----------
+  /** T = small-angle period; Tx = the true period released from deg (arithmetic-geometric mean) */
+  function pendulum({ L, g = G, deg = 5 }) {
+    const T = 2 * Math.PI * Math.sqrt(L / g); let a = 1, b = Math.cos(deg * RAD / 2); while (Math.abs(a - b) > 1e-12) [a, b] = [(a + b) / 2, Math.sqrt(a * b)];
+    return { T, Tx: T / a, w: 2 * Math.PI / T, k: m => m * g / L };
+  }
+  const gFrom = (L, T) => 4 * Math.PI ** 2 * L / (T * T), pendL = (T, g = G) => g * T * T / (4 * Math.PI ** 2);
+  /** wave moving in +x: y = A sin(2π(x/λ − t/T) + phi). Give v with f (or lam with f) */
+  function wave({ A = 1, f, v, lam, phi = 0 }) {
+    if (lam == null) lam = v / f; else if (v == null) v = f * lam; else if (f == null) f = v / lam;
+    return { A, f, v, lam, T: 1 / f, y: (x, t) => A * Math.sin(2 * Math.PI * (x / lam - t * f) + phi) };
+  }
+  /** earthquake at distance d (km): arrival times of the P and S waves and the gap between them */
+  const quake = (d, vp = 6, vs = 3.5) => ({ tp: d / vp, ts: d / vs, gap: d / vs - d / vp });
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

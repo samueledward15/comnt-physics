@@ -33,6 +33,8 @@
   }
   const watchBar = `<div class="mk-bar"><button class="mk-pill" type="button" data-n="1">${tr('قيس هزّة واحدة', 'Time 1 oscillation')}</button><button class="mk-pill mk-pill--y" type="button" data-n="10">${tr('قيس 10 هزّات', 'Time 10 oscillations')}</button></div>`;
 
+  K.osc = { loop, dash, pill, quiet, pairIn, stopwatch, watchBar };                          // used by mech-pend.js and mech-wave.js
+
   // ============ ruler at the edge of the desk ============
   K.MOUNT.twang = function (n) {
     const X0 = 170, Y0 = 118, S = 13.5, svg = el('svg', { viewBox: '0 0 560 214', role: 'img', 'aria-label': 'Ruler clamped at the edge of a desk with an eraser taped to its free end, vibrating up and down' }, n);
