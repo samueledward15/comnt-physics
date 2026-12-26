@@ -202,6 +202,12 @@
   /** thin lens: a and f positive, kind 'convex' or 'concave'. b > 0 real, b < 0 virtual, b = Infinity at the focus */
   function lens({ a, f, kind = 'convex' }) { const q = (kind === 'convex' ? 1 : -1) / f - 1 / a, b = Math.abs(q) < 1e-12 ? Infinity : 1 / q; return { b, M: Math.abs(b / a), real: b > 0 && b !== Infinity }; }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, quincke, doppler, redshift, light, critical, disc, lens, sci, round, fmt };
+  // ---------- Young's double slit (2-11), lengths in metres ----------
+  /** distance between neighbouring bright fringes; n = refractive index between the slits and the screen */
+  const fringe = ({ lam, d, D, n = 1 }) => lam * D / (n * d);
+  /** at a distance x from the centre: path difference, the same in wavelengths, and the brightness 0…1 (w = width of one slit, 0 = ignore it) */
+  function slits({ x, lam, d, D, n = 1, w = 0 }) { const delta = d * x / D, k = delta * n / lam, b = Math.PI * w * x * n / (lam * D), e = Math.abs(b) < 1e-9 ? 1 : (Math.sin(b) / b) ** 2; return { delta, k, I: Math.cos(Math.PI * k) ** 2 * e, one: e / 4 }; }
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, quincke, doppler, redshift, light, critical, disc, lens, fringe, slits, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

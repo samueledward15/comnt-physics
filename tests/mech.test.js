@@ -253,5 +253,9 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
   eq('p.148 i', l(30, 20).b, 60); eq('  M', l(30, 20).M, 2); eq('p.148 ii', l(4, 6).b, -12); eq('  M', l(4, 6).M, 3); eq('p.148 iii', l(6, 12, 'concave').b, -4); eq('  M', l(6, 12, 'concave').M, .67, .005); eq('p.148 (b) 30', l(30, 20).b + 30, 90); eq('  60', l(60, 20).b + 60, 90);
   eq('p.150 i', l(50, 30).b, 75); eq('  M', l(50, 30).M, 1.5); eq('p.150 ii', l(8, 10).b, -40); eq('  M', l(8, 10).M, 5); eq('p.150 iii', l(10, 15, 'concave').b, -6); eq('  M', l(10, 15, 'concave').M, .6); eq('p.150 (b) 20', l(20, 12).b + 20, 50); eq('  30', l(30, 12).b + 30, 50); eq('object at F', l(10, 10).b === Infinity ? 1 : 0, 1); eq('object at 2F', l(20, 10).M, 1); }
 
+// ---------- 2-11 Young (book p.151–156) ----------
+{ const F = M.fringe, S = M.slits, mm = 1e-3, nm = 1e-9; eq('p.154 (a) λ ×10⁻⁷', .6 * mm * 2.9 * mm / 3 / 1e-7, 5.8); eq('p.154 Δy', F({ lam: 580 * nm, d: .6 * mm, D: 3 }) / mm, 2.9); eq('p.154 (b) water', F({ lam: 580 * nm, d: .6 * mm, D: 3, n: 1.3 }) / mm, 2.2, .05); eq('p.156 (a) i ×10⁻⁷', .2 * mm * 4.5 * mm / 1.5 / 1e-7, 6); eq('  ii water', F({ lam: 600 * nm, d: .2 * mm, D: 1.5, n: 1.3 }) / mm, 3.5, .05); eq('p.156 exam', F({ lam: 600 * nm, d: .4 * mm, D: 2 }) / mm, 3);
+  const at = (x, o = {}) => S({ x: x * mm, lam: 580 * nm, d: .6 * mm, D: 3, ...o }); eq('centre is bright', at(0).I, 1); eq('first dark', at(1.45).I, 0, 1e-9); eq('  half a wavelength', at(1.45).k, .5); eq('first bright', at(2.9).I, 1, 1e-9); eq('  one wavelength', at(2.9).k, 1); eq('one slit is a quarter as bright', at(0).one, .25); eq('water: k grows', at(2.9, { n: 1.3 }).k, 1.3); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);
