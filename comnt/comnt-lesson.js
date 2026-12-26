@@ -14,6 +14,9 @@
   const course = $('#course');
   if (!course) return;
   const BASE = course.dataset.assets || 'comnt/';
+  // Dr. Mint moves unless motion is off (the device setting, or the reader's own choice on the home page)
+  const still = () => document.documentElement.dataset.motion ? document.documentElement.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MINT = pose => `${BASE}mint/${still() ? 'still' : 'live'}/${pose}.svg`;
   const STORE = course.dataset.store || 'comnt:' + location.pathname;
 
   // ---------- Step names (Arabic / English) ----------
@@ -139,7 +142,7 @@
     if ($('img', m)) return;
     const pose = m.dataset.pose || 'explain';
     const txt = m.innerHTML; m.innerHTML = '';
-    const img = new Image(); img.src = `${BASE}mint/${pose}.svg`; img.alt = AR ? 'دكتور نعناع' : 'Dr. Mint'; img.width = 130; img.height = 150; img.loading = 'lazy';
+    const img = new Image(); img.src = MINT(pose); img.alt = AR ? 'دكتور نعناع' : 'Dr. Mint'; img.width = 130; img.height = 150; img.loading = 'lazy';
     const b = document.createElement('div'); b.className = 'cl-bubble'; b.innerHTML = txt;
     m.append(img, b);
   });
@@ -215,7 +218,7 @@
       qs.forEach(q => { q.hidden = true; }); nextBtn.hidden = true;
       score.hidden = false;
       const face = right === qs.length ? 'starry' : right >= qs.length * .6 ? 'laugh' : 'think';
-      score.innerHTML = `<img src="${BASE}mint/face-${face}.svg" alt="" width="92" height="92"><span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
+      score.innerHTML = `<img src="${MINT('face-' + face)}" alt="" width="92" height="92"><span>${T.score}</span><b>${right} / ${qs.length}</b><span>· ${T.best}: ${S[key]}</span><button type="button" class="cl-btn cl-btn--ghost" data-retry>${T.retry}</button>`;
     };
     quiz.addEventListener('click', e => {
       const h = e.target.closest('.cl-hint'); if (h) { h.nextElementSibling.classList.toggle('is-open'); return; }
@@ -260,7 +263,7 @@
     if ($('.cl-comment', sec)) return;
     const u = sec.closest('.cl-unit'), key = 'note:' + u.id, title = u.dataset.title || '';
     sec.insertAdjacentHTML('beforeend', `<h2>${stepName('comment')}</h2><div class="cl-mint" data-pose="tea"></div><div class="cl-comment"><label class="sr" for="${u.id}-note">${stepName('comment')}</label><textarea id="${u.id}-note" placeholder="${T.commentQ}"></textarea><div class="cl-row"><button type="button" class="cl-btn">${T.copy}</button><small>${T.saved}</small></div></div>`);
-    const m = $('.cl-mint', sec), img = new Image(); img.src = `${BASE}mint/tea.svg`; img.alt = ''; img.width = 130; img.height = 150; img.loading = 'lazy';
+    const m = $('.cl-mint', sec), img = new Image(); img.src = MINT('tea'); img.alt = ''; img.width = 130; img.height = 150; img.loading = 'lazy';
     const b = document.createElement('div'); b.className = 'cl-bubble'; b.textContent = AR ? 'كل سؤال بتسأله بيقرّبك خطوة. مفيش سؤال تافه!' : 'Every question moves you forward. No silly questions!'; m.append(img, b);
     const ta = $('textarea', sec); ta.value = S[key] || '';
     ta.addEventListener('input', () => { S[key] = ta.value; save(); });
@@ -296,7 +299,7 @@
 
   // ---------- Build the Comnt Nav config from the page ----------
   const art = document.createElement('div');
-  art.className = 'cn-off'; art.innerHTML = `<img id="cl-home-art" src="${BASE}mint/${course.dataset.mint || 'wave'}.svg" alt="" width="150" height="172">`;
+  art.className = 'cn-off'; art.innerHTML = `<img id="cl-home-art" src="${MINT(course.dataset.mint || 'wave')}" alt="" width="150" height="172">`;
   document.body.appendChild(art);
   const titles = {};
   units.forEach(u => $$(':scope > section[data-step]', u).forEach(s => { titles[s.id] = s.dataset.title || s.dataset.tag || stepName(s.dataset.step); }));
@@ -323,7 +326,7 @@
     folders,
     units: units.map(u => ({ id: u.dataset.id || u.id, container: '#' + u.id, steps: ':scope > section[data-step]', title: u.dataset.title || '', num: u.dataset.num || '', teaser: u.dataset.teaser || '' })),
     titles,
-    text: AR ? {} : { home: 'Home', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
+    text: AR ? {} : { home: 'Home', motionOn: 'Turn motion on', motionOff: 'Turn motion off', resume: 'Continue where you stopped', index: 'Contents', prev: 'Back', next: 'Next', nextUnit: 'Next lesson', backTo: 'Back to', done: 'Done', soon: 'Soon', close: 'Close', of: 'of', hub: 'All Comnt apps', steps: 'Step' },
     // Labs can listen for this to start/redraw only when their step is on screen
     onShow: (u, s) => { document.dispatchEvent(new CustomEvent('comnt:step', { detail: { unit: u.id, step: s && s.id } })); if (s && s.el) fitStep(s.el); },
   };
