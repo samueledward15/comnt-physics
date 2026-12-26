@@ -181,6 +181,14 @@
   /** refraction at a boundary, angles in degrees from the normal; t2 is null when the wave cannot pass */
   function refract({ t1, v1, v2, f = 1 }) { const s = Math.sin(t1 * RAD) * v2 / v1; return { n: v1 / v2, t2: s > 1 ? null : Math.asin(s) * DEG, l1: v1 / f, l2: v2 / f }; }
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, sci, round, fmt };
+  // ---------- sound: Quincke tube (2-7) and the Doppler effect (2-8) ----------
+  /** slide pulled out by x: path difference 2x and the loudness (0…1) at the outlet */
+  const quincke = (x, f, v = 340) => ({ dd: 2 * x, lam: v / f, first: v / f / 4, loud: Math.abs(Math.cos(2 * Math.PI * x * f / v)) });
+  /** observed frequency. vs > 0: the source moves towards the observer · vo > 0: the observer moves towards the source */
+  const doppler = ({ fs, vs = 0, vo = 0, v = 340 }) => fs * (v + vo) / (v - vs);
+  /** speed along the line of sight from the fractional shift of a spectral line (v much less than c) */
+  const redshift = (z, c = 3e8) => z * c;
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, quincke, doppler, redshift, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -233,5 +233,16 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
   r = M.refract({ t1: 30, v1: 10, v2: 10 * Math.sqrt(3), f: 5 }); eq('p.120 (c) θ₂', r.t2, 60); eq('  λ₂', r.l2, 3.46); eq('p.120 exam n', Math.sin(Math.PI / 3) / Math.sin(Math.PI / 4), 1.22);
   eq('cannot pass', M.refract({ t1: 60, v1: 30, v2: 60 }).t2 === null ? 1 : 0, 1); }
 
+// ---------- 2-7 interference of sound (book p.121–127) ----------
+{ const q = (x) => 340 / (4 * x); eq('p.124 f', q(.085), 1000); eq('p.125 try', q(.05), 1700); eq('p.127 (b)', q(.17), 500); eq('p.127 (c)', q(.1), 850); eq('  doubled f: x', M.quincke(0, 1700).first, .05); eq('  silent at the first minimum', M.quincke(.085, 1000).loud, 0, 1e-9); eq('  loud when pushed in', M.quincke(0, 1000).loud, 1);
+  eq('p.125 quick, half waves', M.paths(0, .51, .34).half, 3); const AQ = Math.hypot(3, 4), BQ = 4; eq('p.125 (a) AQ − BQ', AQ - BQ, 1); eq('  antiphase: P silent', M.paths(4.272, 4.272, 2, true).amp, 0, 1e-9); eq('  antiphase: Q loudest', M.paths(AQ, BQ, 2, true).amp, 2); eq('p.126 (a) λ', 340 / 170, 2); eq('  in phase: Q silent', M.paths(AQ, BQ, 2).amp, 0, 1e-9);
+  const x1 = (a, d = .5, D = 2) => a * Math.sqrt(1 + D * D / (d * d / 4 - a * a)); eq('p.122 quiet spots 1700 Hz', 2 * x1(.05), .82, .01); eq('  3400 Hz', 2 * x1(.025), .405, .01); }
+// ---------- 2-8 Doppler (book p.128–134) ----------
+{ const d = (fs, vs, vo) => M.doppler({ fs, vs, vo }); eq('p.131 (a) approaching', d(720, 20, 0), 765); eq('  receding', d(720, -20, 0), 680); eq('p.131 (b) before', d(660, 34, 17), 770); eq('  after', d(660, -34, -17), 570); eq('p.131 galaxy', M.redshift(.003), 9e5); eq('p.132 galaxy', M.redshift(4e-4), 1.2e5);
+  eq('p.132 (a) ii', d(640, -20, 0), 604.4, .1); eq('  iii', d(850, 0, 34), 935); eq('  iv', d(510, 0, -20), 480); eq('p.132 (b) before', d(720, 20, 20), 810); eq('  after', d(720, -20, -20), 640); eq('p.132 (c) ratio 800/600', d(1, 340 / 7, 0) / d(1, -340 / 7, 0), 4 / 3);
+  eq('p.132 (d) i', d(640, 20, -10), 660); eq('  ii', d(660, 10, 20), 720); eq('  iii', d(720, -20, -10), 660); eq('  iv', d(500, -20, 20), 500);
+  eq('p.134 (a) i', d(800, 20, 0), 850); eq('  ii', d(720, -20, 0), 680); eq('  iii', d(510, 0, 20), 540); eq('  iv', d(850, 0, -34), 765); eq('p.134 (b) after', d(576, -20, -10), 528); eq('  before', d(576, 20, 10), 630); eq('p.134 (c) near', d(864, 20, 0), 918); eq('  away', d(864, -20, 0), 816);
+  eq('p.134 (d) i', d(640, 30, -10), 681.3, .1); eq('  ii', d(960, 20, 10), 1050); eq('  iii', d(288, -20, -10), 264); eq('  iv', d(700, -10, 30), 740); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

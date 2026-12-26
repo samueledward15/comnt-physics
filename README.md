@@ -10,6 +10,7 @@ Explanations in Egyptian Arabic; questions and exam terms switch between Arabic 
 - `labs/mech-osc.js`, `labs/ch2-data.js`: oscillation labs and diagrams (chapter 2)
 - `labs/mech-pend.js` (2-3) and `labs/mech-wave.js` (2-4): pendulum and wave labs
 - `labs/mech-interf.js` (2-5) and `labs/mech-refract.js` (2-6): interference, standing wave and refraction labs
+- `labs/mech-sound.js` (2-7, also the real tone) and `labs/mech-doppler.js` (2-8): sound interference and Doppler labs
 - `photos/ch2/` real photos (credit under each one), `photos/guides/` numbered lab pictures
 - `labs/mech-gravity.js`: Jupiter moons, elliptical orbit, satellite and field-strength labs (1-12)
 - `labs/mech-collide.js`: push-off, head-on collision (stick / e) and 2-D collision labs (1-8, 1-9)
