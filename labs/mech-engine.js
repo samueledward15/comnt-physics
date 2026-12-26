@@ -168,6 +168,19 @@
   /** earthquake at distance d (km): arrival times of the P and S waves and the gap between them */
   const quake = (d, vp = 6, vs = 3.5) => ({ tp: d / vp, ts: d / vs, gap: d / vs - d / vp });
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, sci, round, fmt };
+  // ---------- interference and standing waves (2-5), refraction (2-6) ----------
+  /** two coherent sources: path difference, how many half wavelengths, the kind, and the amplitude for sources of amplitude A */
+  function paths(d1, d2, lam, anti = false, A = 1, tol = .06) {
+    const dd = Math.abs(d1 - d2), half = dd / (lam / 2), r = Math.round(half), exact = Math.abs(half - r) < tol, con = (r % 2 === 0) !== anti, c = Math.cos(Math.PI * dd / lam), s = Math.sin(Math.PI * dd / lam);
+    return { dd, half, kind: exact ? (con ? 'con' : 'des') : 'mid', amp: 2 * A * Math.abs(anti ? s : c) };
+  }
+  /** nodal lines that cross the segment between two sources d apart (points at the sources themselves are not counted) */
+  function nodalLines(d, lam, anti = false) { let n = 0; for (let k = -200; k <= 200; k++) if (Math.abs((anti ? k : k + .5) * lam) < d - 1e-9) n++; return n; }
+  /** standing wave number n on a string fixed at both ends */
+  const standing = (n, L, v) => ({ lam: 2 * L / n, f: n * v / (2 * L), nodes: n + 1, antinodes: n });
+  /** refraction at a boundary, angles in degrees from the normal; t2 is null when the wave cannot pass */
+  function refract({ t1, v1, v2, f = 1 }) { const s = Math.sin(t1 * RAD) * v2 / v1; return { n: v1 / v2, t2: s > 1 ? null : Math.asin(s) * DEG, l1: v1 / f, l2: v2 / f }; }
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

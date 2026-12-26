@@ -60,6 +60,7 @@
    *   { type:'line', from:[x,y], to:[x,y], dash:true }
    *   { id, type:'path', v0, angle, h, x0, every:0.5 }  a real trajectory from the engine, a dot every 0.5 s
    *   { id, type:'curve', fn, x0, x1, y0, y1 }          a graph y = fn(x)
+   *   { id, type:'poly', pts, dash }                    a line through many points
    *   { id, type:'dim', from, to, label, off }          a dimension arrow · { type:'turn', at, r, dir:±1 } rotation · { type:'spring', from, to } · { type:'box', from, to, color } a tower/table ],
    *   pad: 1 (world units), aria: '…' } — world units, y up */
   function mountDiagram(n) {
@@ -76,6 +77,7 @@
       if (it.type === 'vec') { pts.push(it.from, [it.from[0] + it.v[0], it.from[1] + it.v[1]]); }
       else if (it.type === 'line' || it.type === 'dim' || it.type === 'box' || it.type === 'spring') pts.push(it.from, it.to);
       else if (it.type === 'curve') pts.push([it.x0, it.y0], [it.x1, it.y1]);
+      else if (it.type === 'poly') pts.push(...it.pts);
       else if (it.type === 'path') { const r = M.projectile(it); pts.push([it.x0 || 0, it.h || 0], [(it.x0 || 0) + r.vx * r.tTop, r.hMax], [(it.x0 || 0) + r.range, 0]); }
       else if (it.type === 'circle') { const q = it.ry != null ? it.ry : it.r; pts.push([it.at[0] - it.r, it.at[1] - q], [it.at[0] + it.r, it.at[1] + q]); }
       else if (it.at) pts.push(it.at);
@@ -109,6 +111,8 @@
       } else if (it.type === 'curve') {                                               // y = fn(x) from x0 to x1 (y0, y1 = its lowest and highest value)
         const q = []; for (let i = 0; i <= 120; i++) { const x = it.x0 + (it.x1 - it.x0) * i / 120; q.push(P([x, it.fn(x)]).map(v => v.toFixed(1)).join(',')); }
         el('polyline', { points: q.join(' '), fill: 'none', stroke: c, 'stroke-width': it.w || 3.5, 'stroke-linejoin': 'round' }, g);
+      } else if (it.type === 'poly') {                                                // { pts, color, w, dash }: any line through points
+        el('polyline', { points: it.pts.map(q => P(q).map(v => v.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: c, 'stroke-width': it.w || 2.5, 'stroke-dasharray': it.dash ? '3 5' : null, 'stroke-linejoin': 'round', opacity: it.o || 1 }, g);
       } else if (it.type === 'dim') {                                                // a dimension: ↔ with its value
         const a = P(it.from), b = P(it.to), col = arrowHead(svg, c);
         el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': 2, 'marker-start': col, 'marker-end': col }, g);

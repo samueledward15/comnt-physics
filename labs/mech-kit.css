@@ -37,7 +37,7 @@
 
 /* full-screen labs */
 .cl-lab:has(> .mk-fsbtn) { position: relative; }
-.mk-fsbtn { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; }
+.mk-fsbtn { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; background: #013869; }
 .cl-lab.mk-fs { position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0; overflow: auto; background: #013869; padding: 56px 12px 20px; display: flex; flex-direction: column; justify-content: center; }
 .cl-lab.mk-fs .mk-board { margin: 0 auto; width: min(100%, 980px); }
 .cl-lab.mk-fs .mk-board svg { max-height: 56vh; }

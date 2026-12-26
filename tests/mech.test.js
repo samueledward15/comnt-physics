@@ -216,5 +216,22 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
   eq('p.106 (a)', 1 / .1, 10); eq('p.106 (b)', 1 / 4, .25); eq('p.106 (c)', M.wave({ lam: 3, f: 1 / .2 }).v, 15); eq('p.106 (d)', M.wave({ lam: 1.5, f: 4 }).v, 6);
   w = M.wave({ A: 3, lam: 4, f: 5, phi: Math.PI }); eq('p.106 (e) y–t at x = 2 starts down', w.y(2, .05), -3); eq('  v', w.v, 20); w = M.wave({ A: 2, lam: 4, v: 1 }); eq('p.106 (f) crest from 1 to 2 m', w.y(2, 1), 2); eq('p.106 exam v', .6 / .2, 3); eq('quake gap 300 km', M.quake(300).gap, 35.7); }
 
+// ---------- 2-5 interference and standing waves (book p.107–113) ----------
+{ const P = M.paths, D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); let q;
+  q = P(5, 1, 4, false, .3); eq('p.111 A kind', q.kind === 'con' ? 1 : 0, 1); eq('p.111 A', q.amp, .6); q = P(2, 8, 4, false, .3); eq('p.111 B', q.amp, 0, 1e-9); eq('p.111 C', P(8, 10, 4, false, .3).amp, 0, 1e-9); eq('p.111 D', P(5, 5, 4, false, .3).amp, .6); eq('p.111 D antiphase', P(5, 5, 4, true, .3).amp, 0, 1e-9); eq('p.111 S2C', D([0, 6], [8, 0]), 10); eq('p.111 D is the midpoint', D([4, 3], [0, 0]), 5);
+  eq('p.111 3 bright points between', [...Array(59)].filter((_, i) => { const a = (i + 1) / 10; return Math.abs(P(a, 6 - a, 4).half % 2) < 1e-6; }).length, 3);
+  eq('p.111 try half waves', P(28, 37, 6).half, 3); eq('  in phase', P(28, 37, 6, false, .5).amp, 0, 1e-9); eq('  antiphase', P(28, 37, 6, true, .5).amp, 1);
+  eq('p.111 (a) lines', M.nodalLines(9, 3), 6); eq('p.112 (b)', P(30, 37.5, 5, true, 1).amp, 2); eq('p.113 (a) lines', M.nodalLines(8, 2), 8);
+  eq('p.113 (b) P', P(10, 14, 4, false, .3).amp, .6); eq('p.113 (b) R', P(9, 15, 4, false, .3).amp, 0, 1e-9); eq('p.113 (c)', P(20, 35, 6, true, .4).amp, .8); eq('  half waves', P(20, 35, 6).half, 5);
+  eq('antiphase centre line', M.nodalLines(8, 2, true), 7); eq('string n = 1', M.standing(1, .6, 60).f, 50); eq('  n = 3 nodes', M.standing(3, .6, 60).nodes, 4); eq('  n = 2 λ', M.standing(2, .6, 60).lam, .6); }
+// ---------- 2-6 refraction (book p.114–120) ----------
+{ let r = M.refract({ t1: 45, v1: 70, v2: 70 / Math.SQRT2, f: 50 }); eq('p.117 θ₂', r.t2, 30); eq('  n', r.n, 1.41); eq('  λ₁', r.l1, 1.4); eq('  λ₂', r.l2, .99);
+  r = M.refract({ t1: 45, v1: 60, v2: 60 / (Math.SQRT2 / Math.sqrt(3)), f: 5 }); eq('p.118 45→60', r.t2, 60); eq('  n', r.n, .816); eq('  v₂ (exact)', 60 / r.n, 73.5);
+  r = M.refract({ t1: 60, v1: 30, v2: 30 / Math.sqrt(3), f: 4 }); eq('p.118 60→30', r.t2, 30); eq('  λ₁', r.l1, 7.5); eq('  λ₂', r.l2, 4.33); eq('  book value with 1.7', 7.5 / 1.7, 4.41);
+  r = M.refract({ t1: 30, v1: 35, v2: 35 * Math.SQRT2, f: 50 }); eq('p.120 (a) θ₂', r.t2, 45); eq('  v₂', 35 * 1.4, 49); eq('  λ₂', r.l2, .99);
+  r = M.refract({ t1: 45, v1: 2, v2: Math.SQRT2, f: 5 }); eq('p.120 (b) θ₂', r.t2, 30); eq('  λ₁', r.l1, .4); eq('  λ₂', r.l2, .283);
+  r = M.refract({ t1: 30, v1: 10, v2: 10 * Math.sqrt(3), f: 5 }); eq('p.120 (c) θ₂', r.t2, 60); eq('  λ₂', r.l2, 3.46); eq('p.120 exam n', Math.sin(Math.PI / 3) / Math.sin(Math.PI / 4), 1.22);
+  eq('cannot pass', M.refract({ t1: 60, v1: 30, v2: 60 }).t2 === null ? 1 : 0, 1); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);
