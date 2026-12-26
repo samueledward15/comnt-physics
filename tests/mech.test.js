@@ -257,5 +257,9 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
 { const F = M.fringe, S = M.slits, mm = 1e-3, nm = 1e-9; eq('p.154 (a) λ ×10⁻⁷', .6 * mm * 2.9 * mm / 3 / 1e-7, 5.8); eq('p.154 Δy', F({ lam: 580 * nm, d: .6 * mm, D: 3 }) / mm, 2.9); eq('p.154 (b) water', F({ lam: 580 * nm, d: .6 * mm, D: 3, n: 1.3 }) / mm, 2.2, .05); eq('p.156 (a) i ×10⁻⁷', .2 * mm * 4.5 * mm / 1.5 / 1e-7, 6); eq('  ii water', F({ lam: 600 * nm, d: .2 * mm, D: 1.5, n: 1.3 }) / mm, 3.5, .05); eq('p.156 exam', F({ lam: 600 * nm, d: .4 * mm, D: 2 }) / mm, 3);
   const at = (x, o = {}) => S({ x: x * mm, lam: 580 * nm, d: .6 * mm, D: 3, ...o }); eq('centre is bright', at(0).I, 1); eq('first dark', at(1.45).I, 0, 1e-9); eq('  half a wavelength', at(1.45).k, .5); eq('first bright', at(2.9).I, 1, 1e-9); eq('  one wavelength', at(2.9).k, 1); eq('one slit is a quarter as bright', at(0).one, .25); eq('water: k grows', at(2.9, { n: 1.3 }).k, 1.3); }
 
+// ---------- every lab name is defined once: a second K.MOUNT.x silently replaces the first ----------
+{ const fs = require('fs'), dir = require('path').join(__dirname, '../labs'), seen = {}; for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) for (const m of fs.readFileSync(dir + '/' + f, 'utf8').matchAll(/MOUNT\.(\w+)\s*=[^=]/g)) (seen[m[1]] = seen[m[1]] || []).push(f);
+  const twice = Object.keys(seen).filter(k => seen[k].length > 1); if (twice.length) console.log('used twice:', twice.join()); eq('lab names used twice', twice.length, 0); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

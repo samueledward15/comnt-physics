@@ -2,7 +2,7 @@
  *   <div data-mk="twang"></div>                       ruler clamped at the desk edge: time 1 or 10 oscillations (book p.81)
  *   <div data-mk="shm"></div>                         mass on a spring with a live x–t graph; stop it at an end or at O
  *   <div data-mk="shmE"></div>                        energy bars at any position x
- *   <div data-mk="coins"></div>                       bag of coins on a spring: more coins / a bigger pull (book p.87)
+ *   <div data-mk="coinbag"></div>                     bag of coins on a spring: more coins / a bigger pull (book p.87)
  *   <div data-mk="twosprings"></div>                  the same mass and spring on a table and hanging, on the Earth or the Moon
  *   <div data-mk="release"></div>                     let the mass go from the natural length: O at x₀, lowest point at 2x₀ */
 (function () {
@@ -114,7 +114,7 @@
   };
 
   // ============ bag of coins ============
-  K.MOUNT.coins = function (n) {
+  K.MOUNT.coinbag = function (n) {
     const X = 250, C = 16, S = 560, N0 = 62, k = 8, svg = el('svg', { viewBox: '0 0 560 278', role: 'img', 'aria-label': 'Bag of coins hanging from a spring, oscillating up and down' }, n);
     el('rect', { x: X - 70, y: C - 10, width: 140, height: 10, fill: COL.org, opacity: .85 }, svg);
     const g = el('g', {}, svg), st = { c: 4, A: .02, t: 0, got: [] }, q = () => M.shm({ m: st.c * .01, k, A: st.A, phi: Math.PI / 2 }), T = () => q().T;
