@@ -244,5 +244,14 @@ eq('ruler 20 cm', M.rulerT(.2), .32); same('shorter ruler = shorter T', M.rulerT
   eq('p.134 (a) i', d(800, 20, 0), 850); eq('  ii', d(720, -20, 0), 680); eq('  iii', d(510, 0, 20), 540); eq('  iv', d(850, 0, -34), 765); eq('p.134 (b) after', d(576, -20, -10), 528); eq('  before', d(576, 20, 10), 630); eq('p.134 (c) near', d(864, 20, 0), 918); eq('  away', d(864, -20, 0), 816);
   eq('p.134 (d) i', d(640, 30, -10), 681.3, .1); eq('  ii', d(960, 20, 10), 1050); eq('  iii', d(288, -20, -10), 264); eq('  iv', d(700, -10, 30), 740); }
 
+// ---------- 2-9 light, total internal reflection (book p.135–141) ----------
+{ const L = M.light, r2 = Math.SQRT2; eq('p.138 v', 3 / 1.5, 2); eq('  λ', 6 / 1.5, 4); eq('p.138 sin θc', Math.sin(M.critical(r2) * Math.PI / 180), .71, .005); eq('  θc', M.critical(r2), 45); eq('p.136 water 30°', L({ n1: 1.333, n2: 1, t1: 30 }).t2, 41.8, .05); eq('  water θc', M.critical(4 / 3), 48.6, .05); eq('  60° stays inside', L({ n1: 1.33, n2: 1, t1: 60 }).t2 === null ? 1 : 0, 1);
+  eq('p.139 disc', M.disc(.3, r2), .3); eq('p.139 (a) v', 3 / 1.4, 2.14); eq('  λ', 5.8 / 1.4, 4.14); eq('  sin r', L({ n1: r2, n2: 1, t1: 45 }).s, 1, 1e-9); eq('p.141 (a) λ₀', 4 * 1.5, 6); eq('  sin r', L({ n1: 1.5, n2: 1, t1: 30 }).s, .75); eq('p.141 (b)', M.disc(.2, Math.sqrt(5)), .1); eq('p.141 exam θc', M.critical(1.5), 41.8, .05);
+  eq('air to water always passes', L({ n1: 1, n2: 1.33, t1: 89 }).t2 !== null ? 1 : 0, 1); eq('reflection at 0°', L({ n1: 1, n2: 1.5, t1: 0 }).R, .04, 1e-6); eq('all reflected past θc', L({ n1: 1.5, n2: 1, t1: 50 }).R, 1); eq('diamond θc', M.critical(2.42), 24.4, .05); }
+// ---------- 2-10 lenses (book p.142–150) ----------
+{ const l = (a, f, kind) => M.lens({ a, f, kind }); eq('p.146 quick b', l(40, 10).b, 13.3, .05); eq('  M', l(40, 10).M, .33, .005); eq('p.147 (a) b', l(60, 20).b, 30); eq('  M', l(60, 20).M, .5); eq('p.147 (b) b', l(20, 10, 'concave').b, -6.67); eq('  M', l(20, 10, 'concave').M, .33, .005);
+  eq('p.148 i', l(30, 20).b, 60); eq('  M', l(30, 20).M, 2); eq('p.148 ii', l(4, 6).b, -12); eq('  M', l(4, 6).M, 3); eq('p.148 iii', l(6, 12, 'concave').b, -4); eq('  M', l(6, 12, 'concave').M, .67, .005); eq('p.148 (b) 30', l(30, 20).b + 30, 90); eq('  60', l(60, 20).b + 60, 90);
+  eq('p.150 i', l(50, 30).b, 75); eq('  M', l(50, 30).M, 1.5); eq('p.150 ii', l(8, 10).b, -40); eq('  M', l(8, 10).M, 5); eq('p.150 iii', l(10, 15, 'concave').b, -6); eq('  M', l(10, 15, 'concave').M, .6); eq('p.150 (b) 20', l(20, 12).b + 20, 50); eq('  30', l(30, 12).b + 30, 50); eq('object at F', l(10, 10).b === Infinity ? 1 : 0, 1); eq('object at 2F', l(20, 10).M, 1); }
+
 console.log(fail ? `\n${fail} of ${n} FAILED` : `\nALL PASS (${n})`);
 process.exit(fail ? 1 : 0);

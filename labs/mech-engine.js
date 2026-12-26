@@ -189,6 +189,19 @@
   /** speed along the line of sight from the fractional shift of a spectral line (v much less than c) */
   const redshift = (z, c = 3e8) => z * c;
 
-  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, quincke, doppler, redshift, sci, round, fmt };
+  // ---------- light: refraction and total internal reflection (2-9), thin lenses (2-10) ----------
+  /** light from n1 to n2, angles in degrees from the normal. t2 = null means total internal reflection; R = reflected fraction (unpolarised) */
+  function light({ n1, n2, t1 }) {
+    const a = t1 * RAD, s = n1 * Math.sin(a) / n2; if (s > 1 + 1e-12) return { t2: null, R: 1, s }; const b = Math.asin(Math.min(1, s)), ca = Math.cos(a), cb = Math.cos(b);
+    const rs = (n1 * ca - n2 * cb) / (n1 * ca + n2 * cb), rp = (n1 * cb - n2 * ca) / (n1 * cb + n2 * ca); return { t2: b * DEG, R: (rs * rs + rp * rp) / 2, s };
+  }
+  /** critical angle in degrees, or null when light goes into the denser medium */
+  const critical = (n1, n2 = 1) => n1 > n2 ? Math.asin(n2 / n1) * DEG : null;
+  /** smallest radius of a disc that hides a lamp at depth h under a medium of index n */
+  const disc = (h, n) => h / Math.sqrt(n * n - 1);
+  /** thin lens: a and f positive, kind 'convex' or 'concave'. b > 0 real, b < 0 virtual, b = Infinity at the focus */
+  function lens({ a, f, kind = 'convex' }) { const q = (kind === 'convex' ? 1 : -1) / f - 1 / a, b = Math.abs(q) < 1e-12 ? Infinity : 1 / q; return { b, M: Math.abs(b / a), real: b > 0 && b !== Infinity }; }
+
+  const api = { RAD, DEG, vec, polar, add, sub, scale, mag, angle, angleFromY, resolve, relative, compass, river, rain, G, projectile, fallTime, fallHeight, moment, momentArm, rodMoment, cables, lift, efficiency, impulse, avgForce, ke, collide, restitution, split2d, circle, springSpin, vcircle, conical, GC, EARTH, DAY, gravity, field, orbitV, orbitT, orbitR, centralMass, ellipse, shm, hang, springK, rulerT, pendulum, gFrom, pendL, wave, quake, paths, nodalLines, standing, refract, quincke, doppler, redshift, light, critical, disc, lens, sci, round, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ComntMech = api;
 })(typeof window !== 'undefined' ? window : globalThis);
