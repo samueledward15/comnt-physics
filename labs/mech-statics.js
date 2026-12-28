@@ -13,7 +13,7 @@
   /** tasks that stay ticked once done */
   function tasker(box, tasks) {
     return () => { tasks.forEach(t => { if (!t.ok && t.test()) t.ok = true; });
-      box.innerHTML = `<b>${tr('مهمتك', 'Your tasks')}</b>` + tasks.map(t => `<div class="mk-task${t.ok ? ' is-done' : ''}"><i>${t.ok ? '✓' : '○'}</i><span>${t.text}</span></div>`).join(''); };
+      K.putTasks(box, `<b>${tr('مهمتك', 'Your tasks')}</b>` + tasks.map(t => `<div class="mk-task${t.ok ? ' is-done' : ''}"><i>${t.ok ? '✓' : '○'}</i><span>${t.text}</span></div>`).join('')); };
   }
   function lab(n, sliders, units, st, draw, extra = '') {
     n.classList.add('mk-board', 'mk-lab');

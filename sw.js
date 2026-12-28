@@ -1,6 +1,6 @@
 // Comnt فيزياء 2 ث service worker: network-first (every update shows up at once), cache as the offline fallback.
 // Fonts are cache-first. Bump V only to wipe old caches.
-const V = 'comnt-g11-v38';
+const V = 'comnt-g11-v39';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'comnt/comnt-icons.js', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-skin.css', 'comnt/comnt-nav.js',
   'comnt/comnt-lang.css', 'comnt/comnt-lang.js', 'labs/mech-engine.js', 'labs/mech-kit.js', 'labs/mech-projectile.js', 'labs/mech-statics.js', 'labs/mech-energy.js', 'labs/mech-collide.js', 'labs/mech-circle.js', 'labs/mech-gravity.js', 'labs/mech-osc.js', 'labs/mech-pend.js', 'labs/mech-wave.js', 'labs/mech-interf.js', 'labs/mech-refract.js', 'labs/mech-sound.js', 'labs/mech-doppler.js', 'labs/mech-light.js', 'labs/mech-lens.js', 'labs/mech-young.js', 'labs/mech-kit.css', 'labs/ch1-data.js', 'labs/ch2-data.js',
   'comnt/logo.svg', 'comnt/logo-reverse.svg', 'comnt/mint/live/wave.svg', 'comnt/mint/still/wave.svg', 'comnt/mint/live/explain.svg', 'comnt/mint/still/explain.svg', 'comnt/mint/live/tea.svg', 'comnt/mint/still/tea.svg', 'comnt/mint/live/think.svg', 'comnt/mint/still/think.svg', 'comnt/mint/live/wow.svg', 'comnt/mint/still/wow.svg', 'comnt/art/throw.svg', 'comnt/comnt-bidi.js', 'icons/icon-192.png', 'icons/favicon.svg'];

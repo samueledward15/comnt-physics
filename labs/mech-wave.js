@@ -21,7 +21,7 @@
       { text: tr('كبّر ارتفاع النبضة بس: وصلت أسرع؟', 'Increase only the pulse height: does it arrive sooner?'), test: () => pair((a, b) => a.F === b.F && b.A > a.A) },
       { text: tr('ضاعف سرعة النبضة', 'Double the speed of the pulse'), test: () => pair((a, b) => b.F === 4 * a.F) }]);
     L.ui.querySelector('[data-b="go"]').onclick = () => { st.x = -.35; st.arr = false; read(); };
-    function read() { L.read.innerHTML = st.arr ? `v = 2.0 m ÷ ${f(R / v(), 's')} = <b>${f(v(), 'm s⁻¹', 1)}</b><br>${tr('الشريط: طلع ونزل، ومشي مع الحبل', 'ribbon: up and down; along the rope')} <b>0 m</b>` : st.x == null ? tr('الشريط مربوط على بُعد 2.0 m من الإيد', 'The ribbon is tied 2.0 m from the hand') : tr('النبضة ماشية... (العرض أبطأ 5 مرات)', 'The pulse is moving... (shown 5 times slower)'); tick(); }
+    function read() { L.read.innerHTML = st.arr ? `v = 2.0 m ÷ ${f(R / v(), 's')} = <b>${f(v(), 'm s⁻¹', 1)}</b><br>${tr('الشريط: طلع ونزل، ومشي مع الحبل', 'ribbon: up and down; along the rope')} <b>0 m</b>` : st.x == null ? tr('الشريط مربوط على بُعد <bdi dir="ltr">2.0 m</bdi> من الإيد', 'The ribbon is tied 2.0 m from the hand') : tr('النبضة ماشية... (العرض أبطأ 5 مرات)', 'The pulse is moving... (shown 5 times slower)'); tick(); }
     const y = x => st.x == null ? 0 : st.A * 2.3 * Math.exp(-(((x - st.x) / .17) ** 2));
     function draw(dt) {
       if (st.x != null) { st.x += v() * dt * SLOW; if (!st.arr && st.x >= R) { st.arr = true; st.got.push({ F: st.F, A: st.A }); read(); } if (st.x > 4.6) st.x = null; } g.innerHTML = ''; const p = []; for (let i = 0; i <= 160; i++) { const x = 4 * i / 160; p.push([X0 + x * S, Y - y(x) * Math.min(1, (4 - x) / .25)]); }

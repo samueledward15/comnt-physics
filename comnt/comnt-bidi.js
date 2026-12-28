@@ -13,7 +13,7 @@
   const SKIP = 'script,style,svg,canvas,textarea,input,select,option,code,pre,math,[contenteditable="true"],[data-nobidi]';
   const done = new WeakSet();
   const isRtl = el => { try { return getComputedStyle(el).direction === 'rtl'; } catch (e) { return false; } };
-  const ltrEl = n => n.nodeType === 1 && (n.classList.contains('cl-ltr') || n.getAttribute('dir') === 'ltr' || n.tagName === 'BDI');
+  const ltrEl = n => n.nodeType === 1 && (n.classList.contains('cl-ltr') || n.getAttribute('dir') === 'ltr' || (n.tagName === 'BDI' && n.getAttribute('dir') !== 'rtl'));
 
   // Which brackets belong to a formula? Pair them over the whole block ("(I<sub>1</sub> + I<sub>2</sub>)" spans several nodes):
   // a pair with no Arabic between is part of the formula; any other bracket stays with the Arabic text ("ص 13 (جـ)", "(الكلي 3.6 s)").
@@ -85,20 +85,26 @@
     if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
     const blocks = new Set();
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: t => LAT.test(t.nodeValue) && t.parentElement && !t.parentElement.closest(SKIP + ',.cl-ltr,[dir="ltr"],bdi') ? 1 : 3,
+      acceptNode: t => {
+        const p = t.parentElement; if (!LAT.test(t.nodeValue) || !p || p.closest(SKIP)) return 3;
+        const near = p.closest('.cl-ltr,[dir],bdi');   // the nearest element that sets a direction decides
+        return !near || near.getAttribute('dir') === 'rtl' ? 1 : 3;
+      },
     });
     let t; while ((t = w.nextNode())) { const b = blockFor(t.parentElement); if (b && !done.has(b)) blocks.add(b); }
     blocks.forEach(b => { if (b.isConnected && isRtl(b) && !b.closest(SKIP)) { observer.disconnect(); try { fixBlock(b); } finally { watch(); } } });
   }
 
   // re-run on whatever the page adds later (views, quiz questions, lab read-outs)
-  let queue = new Set(), timer = 0;
+  let queue = new Set(), timer = 0, first = 0;
   const observer = new MutationObserver(ms => {
     ms.forEach(m => {
       if (m.type === 'characterData') { const b = blockFor(m.target.parentElement); if (b) { done.delete(b); queue.add(b); } return; }
       if (m.target.nodeType === 1) { done.delete(blockFor(m.target)); queue.add(m.target); }
     });
-    clearTimeout(timer); timer = setTimeout(() => { const q = queue; queue = new Set(); q.forEach(el => { if (el.isConnected) scan(blockFor(el)); }); }, 60);
+    // wait for a quiet moment, but never longer than 300 ms (a running lab changes the page on every frame)
+    const now = Date.now(); if (!first) first = now;
+    clearTimeout(timer); timer = setTimeout(() => { first = 0; const q = queue; queue = new Set(); q.forEach(el => { if (el.isConnected) scan(blockFor(el)); }); }, now - first > 300 ? 0 : 60);
   });
   const watch = () => observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 

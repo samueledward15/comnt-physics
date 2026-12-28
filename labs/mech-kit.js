@@ -17,6 +17,8 @@
   const COL = { sky: '#8FD3FF', yel: '#EFD349', cur: '#FF8A7A', mint: '#7FE0A8', org: '#FFA94D', ink: '#C9E6FF', navy: '#013869', dim: 'rgba(201,230,255,.22)', water: '#0B4F86', bank: '#2C9B5E' };
   const f1 = (v, u) => M.fmt(v, u, 1), f2 = (v, u) => M.fmt(v, u, 2);
   const exam = () => document.documentElement.dataset.exam === 'en' ? 'en' : 'ar';
+  /** draw a task list: only when it changed, and with numbers put in reading order at once */
+  const putTasks = (box, html) => { if (box._html === html) return; box._html = html; box.innerHTML = html; if (window.ComntBidi) window.ComntBidi.scan(box); };
   const tr = (ar, en) => `<bdi class="ex-ar" dir="rtl">${ar}</bdi><bdi class="ex-en" dir="ltr">${en}</bdi>`;
 
   // ============ mounting ============
@@ -202,7 +204,7 @@
     ];
     const tasksEl = ui.querySelector('.mk-tasks');
     function drawTasks() {
-      tasksEl.innerHTML = `<b>${tr('مهمتك', 'Your tasks')}</b>` + TASKS.map(t => `<div class="mk-task${t.done() ? ' is-done' : ''}"><i>${t.done() ? '✓' : '○'}</i><span>${t.text}</span></div>`).join('');
+      putTasks(tasksEl, `<b>${tr('مهمتك', 'Your tasks')}</b>` + TASKS.map(t => `<div class="mk-task${t.done() ? ' is-done' : ''}"><i>${t.done() ? '✓' : '○'}</i><span>${t.text}</span></div>`).join(''));
     }
     const out = () => M.river({ boat: st.boat, current: st.current, heading: st.heading, width: W });
     function drawVecs(pos, r) {
@@ -374,5 +376,5 @@
   document.addEventListener('comnt:step', e => { const s = e.detail && e.detail.step && document.getElementById(e.detail.step); if (!s) return;
     requestAnimationFrame(() => requestAnimationFrame(() => { const li = [...s.querySelectorAll('.cl-steps > li:not(.is-hidden)')].pop(); if (li) hlFor(li); })); });
 
-  window.MechKit = { mountIn, drawDiagram, MOUNT, el, h, arrow, label, tr, exam, COL };   // other kit files add their labs to MOUNT
+  window.MechKit = { mountIn, drawDiagram, MOUNT, el, h, arrow, label, tr, putTasks, exam, COL };   // other kit files add their labs to MOUNT
 })();

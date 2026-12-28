@@ -9,7 +9,7 @@
   const f1 = (v, u) => M.fmt(v, u, 1), f2 = (v, u) => M.fmt(v, u, 2);
   const V = (b, s) => `${b}<tspan font-size="11" dy="4">${s}</tspan>`;
   const slider = (k, ar, en, min, max, step, val) => `<label class="mk-slider"><span>${tr(ar, en)}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-k="${k}"><b></b></label>`;
-  const taskList = (box, tasks) => { box.innerHTML = `<b>${tr('مهمتك', 'Your tasks')}</b>` + tasks.map(t => `<div class="mk-task${t.done() ? ' is-done' : ''}"><i>${t.done() ? '✓' : '○'}</i><span>${t.text}</span></div>`).join(''); };
+  const taskList = (box, tasks) => { K.putTasks(box, `<b>${tr('مهمتك', 'Your tasks')}</b>` + tasks.map(t => `<div class="mk-task${t.done() ? ' is-done' : ''}"><i>${t.done() ? '✓' : '○'}</i><span>${t.text}</span></div>`).join('')); };
   const ball = (g, p, c, r = 8) => el('circle', { cx: p[0], cy: p[1], r, fill: c, stroke: COL.navy, 'stroke-width': 2.5 }, g);
   /** run fn(t) from 0 to T (seconds of flight), at `rate` × real time */
   function player(fn, rate = 1) {
